@@ -16,23 +16,26 @@ import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.data.gen.Generators;
 import net.brdle.collectorsreap.data.pack.CRFoliagePlacerTypes;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
 
 public class CommonProxy {
-	private static @NotNull List<RegistryObject<? extends ItemLike>> hiddenItems = Collections.emptyList();
+	private static @NotNull List<DeferredHolder<? extends ItemLike, ?>> hiddenItems = Collections.emptyList();
 
-	public void start() {
-		final var modBus = FMLJavaModLoadingContext.get().getModEventBus();
-		final var forgeBus = MinecraftForge.EVENT_BUS;
+	public void start(IEventBus modBus) {
+		net.brdle.collectorsreap.common.block.CRBlockTypes.register(modBus);
+		final var forgeBus = NeoForge.EVENT_BUS;
 		forgeBus.register(new ForgeEvents());
 		modBus.register(new ModEvents());
-		modBus.register(new Generators());
+		// Datagen only runs on the client dist; don't touch its client-side providers on a dedicated server.
+		if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+			modBus.register(new Generators());
+		}
 		CRFluids.create(modBus);
 		CREntities.create(modBus);
 		CRParticleTypes.create(modBus);
@@ -79,9 +82,15 @@ public class CommonProxy {
 				CRBlocks.TRAPPED_LUCUMA_CHEST
 			));
 		}
+		if (!Modid.BL.loaded()) {
+			hiddenItems.addAll(List.of(
+				CRItems.LUCUMA_FURNACE_BOAT,
+				CRItems.LARGE_LUCUMA_BOAT
+			));
+		}
 	}
 
-	public static @NotNull List<RegistryObject<? extends ItemLike>> getHiddenItems() {
+	public static @NotNull List<DeferredHolder<? extends ItemLike, ?>> getHiddenItems() {
 		return hiddenItems;
 	}
 }

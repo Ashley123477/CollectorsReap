@@ -10,22 +10,22 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class CRCreativeTab {
 	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CollectorsReap.MODID);
 
-	public static final RegistryObject<CreativeModeTab> TAB_COLLECTORS_REAP = TABS.register(CollectorsReap.MODID, () ->
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_COLLECTORS_REAP = TABS.register(CollectorsReap.MODID, () ->
 		CreativeModeTab.builder()
 			.title(Component.translatable("itemGroup." + CollectorsReap.MODID))
 			.icon(() -> Util.getStack(CRItems.POMEGRANATE))
 			.displayItems((params, output) ->
 				CRItems.HELPER.getDeferredRegister().getEntries().stream()
-					.filter(RegistryObject::isPresent)
+					.filter(DeferredHolder::isBound)
 					.filter(object -> !CommonProxy.getHiddenItems().contains(object))
-					.map(RegistryObject::get)
+					.map(DeferredHolder::get)
 					.filter(item -> !(item instanceof IConfigured configured) || configured.enabled())
 					.forEach(item -> handleItem(item, output))
 			).build());

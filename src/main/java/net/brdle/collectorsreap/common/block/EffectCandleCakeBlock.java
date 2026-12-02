@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
+import vectorwing.farmersdelight.common.tag.CommonTags;
 import java.util.Map;
 
 public class EffectCandleCakeBlock extends AbstractCandleBlock {
@@ -42,12 +42,16 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 	private static final Iterable<Vec3> PARTICLE_OFFSETS = ImmutableList.of(new Vec3(0.5D, 1D, 0.5D));
 	private static final Map<Pair<Block, Block>, Block> BY_CAKE_CANDLE = Maps.newHashMap();
 	private final EffectCakeBlock cake;
+ private final Block candle;
+ public static final com.mojang.serialization.MapCodec<EffectCandleCakeBlock> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec().fieldOf("cake").forGetter(block -> block.cake), net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec().fieldOf("candle").forGetter(block -> block.candle), propertiesCodec()).apply(instance, EffectCandleCakeBlock::new));
+ @Override public com.mojang.serialization.MapCodec<EffectCandleCakeBlock> codec() { return CODEC; }
 
 	public EffectCandleCakeBlock(Block cake, Block candle, Properties prop) {
 		super(prop);
 		this.registerDefaultState(this.stateDefinition.any().setValue(LIT, Boolean.FALSE));
 		BY_CAKE_CANDLE.put(Pair.of(cake, candle), this);
 		this.cake = (EffectCakeBlock) cake;
+ this.candle = candle;
 	}
 
 	private static boolean candleHit(BlockHitResult pHit) {
@@ -81,14 +85,22 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+ public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+  InteractionResult outcome = useLegacy(state, level, pos, player, hand, result);
+  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ }
+ @Override
+ public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
+ }
+ public InteractionResult useLegacy(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
 		ItemStack itemstack = player.getItemInHand(hand);
 		if (!itemstack.is(Items.FLINT_AND_STEEL) && !itemstack.is(Items.FIRE_CHARGE)) {
 			if (candleHit(result) && player.getItemInHand(hand).isEmpty() && state.getValue(LIT)) {
 				extinguish(player, state, level, pos);
 				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
-			if (itemstack.is(ForgeTags.TOOLS_KNIVES)) {
+			if (itemstack.is(CommonTags.Items.TOOLS_KNIFE)) {
 				return cutSlice(level, pos, state, player);
 			}
 			return eatSlice(level, pos, state, player);
@@ -106,7 +118,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 		player.awardStat(Stats.EAT_CAKE_SLICE);
 		Item slice = this.getCake().getSlice();
 		ItemStack sliceStack = slice.getDefaultInstance();
-		player.getFoodData().eat(slice, sliceStack, player);
+		player.getFoodData().eat(java.util.Objects.requireNonNull(sliceStack.getFoodProperties(player)));
 		EffectCakeBlock.addEatEffect(sliceStack, level, player);
 		level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
 		level.setBlock(pos, this.getCake().defaultBlockState().setValue(EffectCakeBlock.BITES, 1), 3);
@@ -132,7 +144,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull ItemStack getCloneItemStack(@NotNull BlockGetter pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState) {
+	public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState) {
 		return this.getCake().getSlice().getDefaultInstance();
 	}
 
@@ -151,7 +163,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 	@SuppressWarnings("deprecation")
 	@Override
 	public boolean canSurvive(@NotNull BlockState state, LevelReader level, BlockPos pos) {
-		return level.getBlockState(pos.below()).isSolidRender(level, pos);
+		return level.getBlockState(pos.below()).isSolid();
 	}
 
 	/**
@@ -180,7 +192,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public boolean isPathfindable(@NotNull BlockState pState, @NotNull BlockGetter pLevel, @NotNull BlockPos pPos, @NotNull PathComputationType pType) {
+	public boolean isPathfindable(@NotNull BlockState pState, @NotNull PathComputationType pType) {
 		return false;
 	}
 

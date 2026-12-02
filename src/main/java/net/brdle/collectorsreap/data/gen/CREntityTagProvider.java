@@ -7,7 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 
@@ -24,6 +24,10 @@ public class CREntityTagProvider extends EntityTypeTagsProvider {
 			.add(EntityType.WARDEN)
 			.add(EntityType.RAVAGER);
 		this.tag(CREntityTags.VOLATILITY_IMMUNE).add(EntityType.VILLAGER);
+
+		// Minecraft (replaces the pre-1.20.5 MobType.ARTHROPOD)
+		this.tag(net.minecraft.tags.EntityTypeTags.ARTHROPOD).add(CREntities.CHIEFTAIN_CRAB.get());
+		this.tag(net.minecraft.tags.EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS).add(CREntities.CHIEFTAIN_CRAB.get());
 
 		// Let Fish Love
 		this.tag(CREntityTags.BREEDABLE_FISH)

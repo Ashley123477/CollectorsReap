@@ -1,0 +1,32 @@
+{
+  "type": "woodworks:sawmill",
+  "ingredient": {
+    "item": "collectorsreap:lucuma_planks"
+  },
+  "result": {
+    "id": "collectorsreap:lucuma_stairs",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    },
+    {
+      "type": "collectorsreap:optional_mod",
+      "modid": "woodworks",
+      "condition": {
+        "type": "woodworks:config",
+        "value": "sawmill"
+      }
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma_stairs"
+    }
+  ]
+}

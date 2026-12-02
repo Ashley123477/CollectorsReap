@@ -15,23 +15,23 @@ public class NeapolitanCompat {
 		);
 	}
 
-	public static MobEffect getAgility() {
+	public static net.minecraft.core.Holder<MobEffect> getAgility() {
 		return Modid.N.effect("agility", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getVanillaScent() {
+	public static net.minecraft.core.Holder<MobEffect> getVanillaScent() {
 		return Modid.N.effect("vanilla_scent", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getSugarRush() {
+	public static net.minecraft.core.Holder<MobEffect> getSugarRush() {
 		return Modid.N.effect("sugar_rush", MobEffects.MOVEMENT_SPEED);
 	}
 
-	public static MobEffect getBerserking() {
+	public static net.minecraft.core.Holder<MobEffect> getBerserking() {
 		return Modid.N.effect("berserking", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getHarmony() {
+	public static net.minecraft.core.Holder<MobEffect> getHarmony() {
 		return Modid.N.effect("harmony", MobEffects.CONFUSION);
 	}
 }

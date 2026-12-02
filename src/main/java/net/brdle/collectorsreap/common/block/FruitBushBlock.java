@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.common.Tags;
+import net.neoforged.neoforge.common.Tags;
 import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
@@ -72,7 +72,7 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
 		return new ItemStack(this.getSeeds());
 	}
 
@@ -99,7 +99,15 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull InteractionResult use(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+ public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+  InteractionResult outcome = useLegacy(state, level, pos, player, hand, hit);
+  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ }
+ @Override
+ public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
+ }
+ public InteractionResult useLegacy(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
 		if (state.getValue(AGE) != MAX_AGE && player.getItemInHand(hand).is(Items.BONE_MEAL)) {
 			return InteractionResult.PASS;
 		}
@@ -108,7 +116,7 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 			pos = pos.below();
 		}
 		if (state.getValue(AGE) == MAX_AGE) {
-			if (state.getBlock() instanceof PomegranateBushBlock && !player.getItemInHand(hand).is(Tags.Items.SHEARS)) {
+			if (state.getBlock() instanceof PomegranateBushBlock && !player.getItemInHand(hand).is(Tags.Items.TOOLS_SHEAR)) {
 				player.hurt(player.damageSources().sweetBerryBush(), 1F);
 			}
 			this.dropFruit(level, pos);
@@ -118,13 +126,15 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 			level.setBlock(pos.above(), picked.setValue(HALF, DoubleBlockHalf.UPPER), 2); // Revert upper to pre-flowering
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
 			return InteractionResult.sidedSuccess(level.isClientSide());
-		} else if (player.getItemInHand(hand).getItem() instanceof AxeItem && !state.hasProperty(STUNTED)) {
+		} else if (player.getItemInHand(hand).getItem() instanceof AxeItem && !state.getValue(STUNTED)) {
 			BlockState stunted = state.setValue(STUNTED, true);
 			level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1F, 1F);
 			level.setBlockAndUpdate(pos, stunted);
-			level.setBlockAndUpdate(pos.above(), stunted.setValue(HALF, DoubleBlockHalf.UPPER));
+			if (this.isTall(state) && this.isUpper(level.getBlockState(pos.above()))) {
+				level.setBlockAndUpdate(pos.above(), stunted.setValue(HALF, DoubleBlockHalf.UPPER));
+			}
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, stunted));
-			player.getItemInHand(hand).hurtAndBreak(1, player, (b) -> b.broadcastBreakEvent(b.getUsedItemHand()));
+			player.getItemInHand(hand).hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
 			return InteractionResult.sidedSuccess(level.isClientSide());
 		}
 		return InteractionResult.PASS;

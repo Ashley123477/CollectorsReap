@@ -10,10 +10,11 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 public class LootItemEnabledCondition implements LootItemCondition {
+ public static final com.mojang.serialization.MapCodec<LootItemEnabledCondition> CODEC = com.mojang.serialization.Codec.STRING.fieldOf("item").xmap(LootItemEnabledCondition::new, condition -> condition.item);
 	final String item;
 
 	LootItemEnabledCondition(String item) {
@@ -24,7 +25,7 @@ public class LootItemEnabledCondition implements LootItemCondition {
 		return () -> new LootItemEnabledCondition(item);
 	}
 
-	public static LootItemCondition.Builder enabled(RegistryObject<? extends ItemLike> item) {
+	public static LootItemCondition.Builder enabled(DeferredHolder<? extends ItemLike, ?> item) {
 		return enabled(Util.name(item));
 	}
 
@@ -45,15 +46,4 @@ public class LootItemEnabledCondition implements LootItemCondition {
 		return CRConfig.verify(this.item);
 	}
 
-	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<LootItemEnabledCondition> {
-		// Serialize the value by putting its data into the JsonObject.
-		public void serialize(JsonObject object, LootItemEnabledCondition condition, @NotNull JsonSerializationContext context) {
-			object.addProperty("item", condition.item);
-		}
-
-		// Deserialize a value by reading it from the JsonObject.
-		public @NotNull LootItemEnabledCondition deserialize(@NotNull JsonObject object, @NotNull JsonDeserializationContext context) {
-			return new LootItemEnabledCondition(GsonHelper.getAsString(object, "item"));
-		}
-	}
 }

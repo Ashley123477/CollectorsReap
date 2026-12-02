@@ -12,7 +12,7 @@ public class ShakeItem extends CompatDrinkable {
 	}
 
 	@Override
-	public int getUseDuration(@NotNull ItemStack stack) {
+	public int getUseDuration(@NotNull ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
 		return 40;
 	}
 

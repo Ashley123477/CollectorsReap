@@ -1,0 +1,58 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:foods/fruit/lime"
+    },
+    {
+      "tag": "c:foods/fruit/pomegranate"
+    },
+    {
+      "item": "atmospheric:blood_orange"
+    },
+    {
+      "tag": "c:foods/fruit/passion_fruit"
+    }
+  ],
+  "result": {
+    "id": "collectorsreap:reanimators_garden",
+    "amount": 1000
+  },
+  "temperature": 2,
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "reanimators_garden"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "atmospheric:blood_orange"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:foods/fruit/passion_fruit"
+      }
+    }
+  ],
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "fluid": "brewinandchewin:saccharine_rum"
+    },
+    "unit": "millibuckets"
+  },
+  "fermenting_time": 4800,
+  "unit": "millibuckets",
+  "category": "drinks"
+}

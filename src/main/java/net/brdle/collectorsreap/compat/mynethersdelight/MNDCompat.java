@@ -5,7 +5,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 
 public class MNDCompat {
-	public static MobEffect getBeneficialPungent() {
+	public static net.minecraft.core.Holder<MobEffect> getBeneficialPungent() {
 		return Modid.MND.effect("g_pungent", MobEffects.DAMAGE_RESISTANCE);
 	}
 }

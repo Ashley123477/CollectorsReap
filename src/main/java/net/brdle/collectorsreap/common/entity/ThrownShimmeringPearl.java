@@ -20,8 +20,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.ITeleporter;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
@@ -43,8 +43,7 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 	public void onHitEntity(@NotNull EntityHitResult result) {
 		super.onHitEntity(result);
 		result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 1F);
-		this.level().playSound(null, this.getX(), this.getY(), this.getZ(), CRSoundEvents.SHIMMERING_PEARL_BREAK.get(), SoundSource.NEUTRAL, 0.5F, 0.4F / (this.level().getRandom().nextFloat() * 0.4F + 0.8F));
-		this.discard();
+		// onHit teleports the owner, plays the break sound and discards the pearl.
 	}
 
 	private void teleport(Entity entity, double X, double Y, double Z) {
@@ -101,7 +100,7 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 
 			// ThrowableProjectile
 			HitResult hitresult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-			if (hitresult.getType() != HitResult.Type.MISS && !ForgeEventFactory.onProjectileImpact(this, hitresult)) {
+			if (hitresult.getType() != HitResult.Type.MISS && !EventHooks.onProjectileImpact(this, hitresult)) {
 				this.onHit(hitresult);
 			}
 			this.checkInsideBlocks();
@@ -122,12 +121,12 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 	}
 
 	@Nullable
-	public Entity changeDimension(@NotNull ServerLevel server, @NotNull ITeleporter teleporter) {
+	public Entity changeDimension(@NotNull DimensionTransition transition) {
 		Entity entity = this.getOwner();
-		if (entity != null && entity.level().dimension() != server.dimension()) {
+		if (entity != null && entity.level().dimension() != transition.newLevel().dimension()) {
 			this.setOwner(null);
 		}
-		return super.changeDimension(server, teleporter);
+		return super.changeDimension(transition);
 	}
 
 	@Override

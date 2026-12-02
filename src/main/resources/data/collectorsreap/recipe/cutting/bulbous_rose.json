@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:bulbous_rose"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "sunflowerdelight:rosebud",
+        "count": 2
+      }
+    },
+    {
+      "item": {
+        "id": "minecraft:pink_dye",
+        "count": 1
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "bulbous_rose"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "sunflowerdelight:rosebud"
+    }
+  ]
+}

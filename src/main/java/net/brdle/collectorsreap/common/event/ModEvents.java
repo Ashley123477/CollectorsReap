@@ -6,13 +6,17 @@ import net.brdle.collectorsreap.common.crafting.EnabledCondition;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.compat.Modid;
 import net.minecraft.world.level.block.ComposterBlock;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
+
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class ModEvents {
+	@SubscribeEvent
+	public void blockEntityBlocks(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent event) {
+		event.modify(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(), CRBlocks.LUCUMA_CABINET.get());
+	}
 	@SubscribeEvent
 	public void setup(final FMLCommonSetupEvent event) {
 		event.enqueueWork(this::registerCompostables);
@@ -82,8 +86,9 @@ public class ModEvents {
 	// Adds collectorsreap:enabled, etc. conditions
 	@SubscribeEvent
 	public void registerSerializers(RegisterEvent e) {
-		if (e.getRegistryKey() == ForgeRegistries.RECIPE_SERIALIZERS.getRegistryKey()) {
-			CraftingHelper.register(EnabledCondition.Serializer.INSTANCE);
+		if (e.getRegistryKey() == net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS) {
+			e.register(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS, net.brdle.collectorsreap.Util.cr("enabled"), () -> EnabledCondition.CODEC);
+			e.register(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS, net.brdle.collectorsreap.Util.cr("optional_mod"), () -> net.brdle.collectorsreap.common.crafting.OptionalModCondition.CODEC);
 		}
 	}
 }

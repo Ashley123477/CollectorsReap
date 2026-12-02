@@ -1,0 +1,9 @@
+{
+  "values": {
+    "collectorsreap:lucuma_cabinet": { "burn_time": 300 },
+    "collectorsreap:lucuma_ladder": { "burn_time": 300 },
+    "collectorsreap:lucuma_bookshelf": { "burn_time": 300 },
+    "collectorsreap:chiseled_lucuma_bookshelf": { "burn_time": 300 },
+    "collectorsreap:lucuma_boards": { "burn_time": 300 }
+  }
+}

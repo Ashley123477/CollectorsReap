@@ -5,91 +5,91 @@ import net.minecraft.world.effect.MobEffects;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public class CompatEffects {
-	public static MobEffect getCaffeinated() {
+	public static net.minecraft.core.Holder<MobEffect> getCaffeinated() {
 		return Modid.FR.effect("caffeinated", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getSpitting() {
+	public static net.minecraft.core.Holder<MobEffect> getSpitting() {
 		return Modid.AT.effect("spitting", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getPersistence() {
+	public static net.minecraft.core.Holder<MobEffect> getPersistence() {
 		return Modid.AT.effect("persistence", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getRelief() {
+	public static net.minecraft.core.Holder<MobEffect> getRelief() {
 		return Modid.AT.effect("relief", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getStuffed() {
+	public static net.minecraft.core.Holder<MobEffect> getStuffed() {
 		return Modid.SEAS.effect("stuffed", MobEffects.CONFUSION);
 	}
 
-	public static MobEffect getThornResistance() {
+	public static net.minecraft.core.Holder<MobEffect> getThornResistance() {
 		return Modid.SEAS.effect("thorn_resistance", MobEffects.FIRE_RESISTANCE);
 	}
 
-	public static MobEffect getRooted() {
+	public static net.minecraft.core.Holder<MobEffect> getRooted() {
 		return Modid.SEAS.effect("rooted", MobEffects.DAMAGE_RESISTANCE);
 	}
 
-	public static MobEffect getVitality() {
+	public static net.minecraft.core.Holder<MobEffect> getVitality() {
 		return Modid.RF.effect("vitality", MobEffects.DIG_SPEED);
 	}
 
-	public static MobEffect getTenacity() {
+	public static net.minecraft.core.Holder<MobEffect> getTenacity() {
 		return Modid.RF.effect("tenacity", MobEffects.DAMAGE_RESISTANCE);
 	}
 
-	public static MobEffect getMaturity() {
+	public static net.minecraft.core.Holder<MobEffect> getMaturity() {
 		return Modid.RF.effect("maturity", getCaffeinated());
 	}
 
-	public static MobEffect getTipsy() {
+	public static net.minecraft.core.Holder<MobEffect> getTipsy() {
 		return Modid.BC.effect("tipsy", getCaffeinated());
 	}
 
-	public static MobEffect getIntoxication() {
+	public static net.minecraft.core.Holder<MobEffect> getIntoxication() {
 		return Modid.BC.effect("intoxication", getCaffeinated());
 	}
 
-	public static MobEffect getRaging() {
+	public static net.minecraft.core.Holder<MobEffect> getRaging() {
 		return Modid.BC.effect("raging", getCaffeinated());
 	}
 
-	public static MobEffect getSweetHeart() {
+	public static net.minecraft.core.Holder<MobEffect> getSweetHeart() {
 		return Modid.BC.effect("sweet_heart", getCaffeinated());
 	}
 
-	public static MobEffect getTracer() {
+	public static net.minecraft.core.Holder<MobEffect> getTracer() {
 		return Modid.COS.effect("tracer", MobEffects.GLOWING);
 	}
 
-	public static MobEffect getExuberant() {
-		return Modid.COS.effect("exuberant", ModEffects.COMFORT.get());
+	public static net.minecraft.core.Holder<MobEffect> getExuberant() {
+		return Modid.COS.effect("exuberant", ModEffects.COMFORT);
 	}
 
-	public static MobEffect getCarotene() {
+	public static net.minecraft.core.Holder<MobEffect> getCarotene() {
 		return Modid.COS.effect("carotene", MobEffects.NIGHT_VISION);
 	}
 
-	public static MobEffect getSpite() {
+	public static net.minecraft.core.Holder<MobEffect> getSpite() {
 		return Modid.SOB.effect("spite", MobEffects.FIRE_RESISTANCE);
 	}
 
-	public static MobEffect getToughness() {
+	public static net.minecraft.core.Holder<MobEffect> getToughness() {
 		return Modid.SOB.effect("toughness", MobEffects.DAMAGE_RESISTANCE);
 	}
 
-	public static MobEffect getReach() {
+	public static net.minecraft.core.Holder<MobEffect> getReach() {
 		return Modid.SOB.effect("reach", MobEffects.DAMAGE_BOOST);
 	}
 
-	public static MobEffect getPeace() {
+	public static net.minecraft.core.Holder<MobEffect> getPeace() {
 		return Modid.NIRV.effect("peace", MobEffects.GLOWING);
 	}
 
-	public static MobEffect getFrostResistance() {
+	public static net.minecraft.core.Holder<MobEffect> getFrostResistance() {
 		return Modid.WS.effect("frost_resistance", MobEffects.FIRE_RESISTANCE);
 	}
 }

@@ -31,8 +31,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.fluids.FluidType;
 import java.util.UUID;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -56,6 +56,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 				.add(Attributes.MAX_HEALTH, 25D)
 				.add(Attributes.MOVEMENT_SPEED, 0.3D)
 				.add(Attributes.ATTACK_DAMAGE, 2D)
+				.add(Attributes.STEP_HEIGHT, 1.15D)
 		);
 	}
 
@@ -70,6 +71,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, true));
 		this.goalSelector.addGoal(1, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D));
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1D));
@@ -79,20 +81,11 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 	}
 
-	@Override
-	public @NotNull MobType getMobType() {
-		return MobType.ARTHROPOD;
-	}
 
 	@Override
-	public float getStepHeight() {
-		return 1.15F;
-	}
-
-	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(FROM_BUCKET, false);
+	protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(FROM_BUCKET, false);
 	}
 
 	@Override
@@ -114,25 +107,26 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.addAdditionalSaveData(compound);
 		compound.putBoolean("FromBucket", this.fromBucket());
+		this.addPersistentAngerSaveData(compound);
 	}
 
 	@Override
 	public void readAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.readAdditionalSaveData(compound);
 		this.setFromBucket(compound.getBoolean("FromBucket"));
+		this.readPersistentAngerSaveData(this.level(), compound);
 	}
 
 	@Override
 	public void saveToBucketTag(ItemStack bucket) {
-		CompoundTag nbt = bucket.getOrCreateTag();
-		nbt.putFloat("Health", this.getHealth());
+		Bucketable.saveDefaultDataToBucketTag(this, bucket);
+		net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, bucket, nbt ->
+			nbt.putFloat("Health", this.getHealth()));
 	}
 
 	@Override
 	public void loadFromBucketTag(CompoundTag nbt) {
-		if (nbt.contains("Health", 99)) {
-			this.setHealth(nbt.getFloat("Health"));
-		}
+		Bucketable.loadDefaultDataFromBucketTag(this, nbt);
 	}
 
 	@Override
@@ -162,7 +156,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	@Override
 	public void aiStep() {
 		if (this.isInWater() && !this.onGround()) {
-			this.sinkInFluid(ForgeMod.WATER_TYPE.get());
+			this.sinkInFluid(NeoForgeMod.WATER_TYPE.value());
 		}
 		super.aiStep();
 	}
@@ -184,11 +178,8 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	}
 
 	@Override
-	public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag dataTag) {
-		if (dataTag != null && dataTag.contains("Health", 99)) {
-			this.setHealth(dataTag.getFloat("Health"));
-		}
-		return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn, dataTag);
+	public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+		return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
 	}
 
 	@Override
@@ -202,13 +193,9 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	}
 
 	@Override
-	protected float getStandingEyeHeight(@NotNull Pose pose, @NotNull EntityDimensions size) {
-		return this.getBbHeight() * 0.75F;
-	}
-
-	@Override
-	public boolean canBreatheUnderwater() {
-		return true;
+	protected @NotNull EntityDimensions getDefaultDimensions(@NotNull Pose pose) {
+		EntityDimensions dimensions = super.getDefaultDimensions(pose);
+		return dimensions.withEyeHeight(dimensions.height() * 0.75F);
 	}
 
 	@Override
@@ -218,7 +205,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 
 	@Override
 	public boolean canDrownInFluidType(FluidType type) {
-		return type != ForgeMod.WATER_TYPE.get();
+		return type != NeoForgeMod.WATER_TYPE.value();
 	}
 
 	@Override

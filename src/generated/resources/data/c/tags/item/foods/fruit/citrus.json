@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:foods/fruit/lime",
+    {
+      "id": "#c:foods/fruit/lemon",
+      "required": false
+    }
+  ]
+}

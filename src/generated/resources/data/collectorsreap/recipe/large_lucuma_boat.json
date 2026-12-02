@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "boatload"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "large_lucuma_boat"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma_boat"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "large_boat",
+  "key": {
+    "#": {
+      "item": "collectorsreap:lucuma_planks"
+    },
+    "B": {
+      "item": "collectorsreap:lucuma_boat"
+    }
+  },
+  "pattern": [
+    "#B#",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "collectorsreap:large_lucuma_boat"
+  }
+}

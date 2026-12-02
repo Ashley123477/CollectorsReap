@@ -22,10 +22,6 @@ public class BuddingDragonFruitBlock extends BuddingBushBlock implements Bonemea
 		return CRItems.DRAGON_FRUIT_SEEDS.get();
 	}
 
-	@Override
-	public @NotNull BlockState getPlant(@NotNull BlockGetter world, @NotNull BlockPos pos) {
-		return CRBlocks.BUDDING_PINK_DRAGON_FRUIT_CROP.get().defaultBlockState();
-	}
 
 	@Override
 	protected boolean mayPlaceOn(BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
@@ -34,10 +30,12 @@ public class BuddingDragonFruitBlock extends BuddingBushBlock implements Bonemea
 
 	@Override
 	public @NotNull BlockState updateShape(BlockState state, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos currentPos, @NotNull BlockPos facingPos) {
-		if (state.getValue(AGE) == 4) {
-			level.setBlock(currentPos, CRBlocks.PINK_DRAGON_FRUIT_CROP.get().defaultBlockState(), 3);
+		final BlockState updated = super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+		// A fully grown bud turns into the vine crop; return it so the caller places it.
+		if (updated.is(this) && updated.getValue(AGE) == 4) {
+			return CRBlocks.PINK_DRAGON_FRUIT_CROP.get().defaultBlockState();
 		}
-		return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+		return updated;
 	}
 
 	@Override
@@ -51,7 +49,7 @@ public class BuddingDragonFruitBlock extends BuddingBushBlock implements Bonemea
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state, boolean isClient) {
+	public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
 		return true;
 	}
 

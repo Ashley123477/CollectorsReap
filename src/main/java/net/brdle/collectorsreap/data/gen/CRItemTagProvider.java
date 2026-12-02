@@ -16,10 +16,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.registry.ModItems;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
+import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
@@ -32,6 +32,36 @@ public class CRItemTagProvider extends ItemTagsProvider {
 
 	@Override
 	public void addTags(HolderLookup.@NotNull Provider provider) {
+		// Tag every edible item, including optional foods, for common food consumers.
+		CRItems.HELPER.getDeferredRegister().getEntries().forEach(entry -> {
+			if (entry.get().getDefaultInstance().has(net.minecraft.core.component.DataComponents.FOOD)) {
+				this.tag(Tags.Items.FOODS).add(entry.get());
+				Item remainder = entry.get().getCraftingRemainingItem();
+				if (remainder == Items.BOWL || remainder == Modid.MD.item("copper_cup", Items.BOWL)) {
+					this.tag(ModTags.Items.MEALS).add(entry.get());
+				}
+			}
+		});
+		this.addPreparedFoodTags();
+		this.tag(Tags.Items.FOODS).addTag(CRItemTags.FRUITS);
+		this.tag(Tags.Items.FOODS_CANDY).addTag(CRItemTags.GUMMIES).add(CRItems.CANDIED_LIME.get(), CRItems.CHOCOLATE_ARILS.get());
+		this.tag(Tags.Items.FOODS).addTag(CRItemTags.FERMENTED_DRINKS);
+		this.tag(Tags.Items.FOODS_FRUIT).add(CRItems.LIME_SLICE.get(), CRItems.STYGIAN_POMEGRANATE.get(), CRItems.GILDED_LUCUMA.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get());
+		this.tag(Tags.Items.FOODS_GOLDEN).add(CRItems.GILDED_LUCUMA.get());
+		this.tag(Tags.Items.FOODS_BREAD).add(CRItems.LUCUMA_BREAD.get());
+		this.tag(Tags.Items.FOODS_RAW_MEAT).addTag(CRItemTags.RAW_CLAM).addTag(CRItemTags.RAW_PRAWN).addTag(CRItemTags.RAW_URCHIN).addOptionalTag(CRItemTags.RAW_CRAB_MEAT.location());
+		this.tag(Tags.Items.FOODS_COOKED_MEAT).addTag(CRItemTags.COOKED_PRAWN).addTag(CRItemTags.COOKED_CRAB_MEAT);
+		this.tag(Tags.Items.FOODS_RAW_FISH).add(CRItems.PLATINUM_BASS_HEAD.get());
+		this.tag(Tags.Items.FOODS_COOKED_FISH).add(CRItems.COOKED_PLATINUM_BASS_HEAD.get());
+		this.tag(Tags.Items.FOODS_EDIBLE_WHEN_PLACED).add(CRItems.LIME_PIE.get(), CRItems.PORTOBELLO_QUICHE.get(), CRItems.PANETTONE.get(), CRItems.LIME_CAKE.get(), CRItems.POMEGRANATE_CAKE.get(), CRItems.PINK_DRAGON_FRUIT_CAKE.get(), CRItems.LUCUMA_CAKE.get());
+		this.tag(Tags.Items.FOODS_PIE).add(CRItems.LIME_PIE_SLICE.get(), CRItems.PORTOBELLO_QUICHE_SLICE.get());
+		this.tag(Tags.Items.FOODS_SOUP).add(CRItems.PORTOBELLO_RICE_SOUP.get(), CRItems.DRAGON_STEW.get(), CRItems.LUCUMA_GAZPACHO.get(), CRItems.CLAM_CHOWDER.get(), CRItems.CLAM_MEATBALL_STEW.get());
+		this.tag(Tags.Items.DRINKS).addTag(ModTags.Items.DRINKS).addTag(CRItemTags.common("drinks/milkshake"));
+		this.tag(Tags.Items.DRINKS_JUICE).addTag(CRItemTags.JUICES).add(CRItems.BERRY_LIMEADE.get(), CRItems.PINK_LIMEADE.get(), CRItems.MINT_LIMEADE.get(), CRItems.DRAGONS_PASSION.get());
+		this.tag(CRItemTags.common("drinks/milkshake")).add(CRItems.LIME_MILKSHAKE.get(), CRItems.POMEGRANATE_MILKSHAKE.get(), CRItems.PINK_DRAGON_FRUIT_MILKSHAKE.get(), CRItems.LUCUMA_MILKSHAKE.get());
+		// Neapolitan uses flat fruit tags; Delightful and other addons use subtypes.
+		this.tag(CRItemTags.FRUITS_BANANA).addOptionalTag(Util.rl("c:foods/banana"));
+		this.tag(CRItemTags.FRUITS_STRAWBERRY).addOptionalTag(Util.rl("c:foods/strawberry"));
 		// Collector's Reap
 		this.tag(CRItemTags.LUCUMA_LOGS)
 			.add(CRBlocks.LUCUMA_LOG.get().asItem())
@@ -118,8 +148,8 @@ public class CRItemTagProvider extends ItemTagsProvider {
 
 		// Fish
 		this.tag(ItemTags.FISHES).add(CRItems.PLATINUM_BASS.get());
-		this.tag(ForgeTags.RAW_FISHES).addTag(CRItemTags.RAW_FISHES_PLATINUM_BASS);
-		this.tag(ForgeTags.COOKED_FISHES).addTag(CRItemTags.COOKED_FISHES_PLATINUM_BASS);
+		this.tag(net.neoforged.neoforge.common.Tags.Items.FOODS_RAW_FISH).addTag(CRItemTags.RAW_FISHES_PLATINUM_BASS);
+		this.tag(net.neoforged.neoforge.common.Tags.Items.FOODS_COOKED_FISH).addTag(CRItemTags.COOKED_FISHES_PLATINUM_BASS);
 		this.tag(CRItemTags.FISH_ROE)
 			.add(CRItems.PLATINUM_BASS_ROE.get())
 			.addOptional(Modid.LFL.rl("tropical_fish_roe"))
@@ -155,15 +185,10 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRItems.TIGER_PRAWN.get());
 
 		// Farmer's Delight
-		this.tag(ModTags.WOODEN_CABINETS).add(CRBlocks.LUCUMA_CABINET.get().asItem());
-		this.tag(ModTags.WILD_CROPS_ITEM)
+		this.tag(ModTags.Items.CABINETS_WOODEN).add(CRBlocks.LUCUMA_CABINET.get().asItem());
+		this.tag(ModTags.Items.WILD_CROPS)
 			.add(CRBlocks.DRAGON_BUSH.get().asItem());
-		this.tag(ModTags.CABBAGE_ROLL_INGREDIENTS)
-			.addTag(CRItemTags.RAW_CRAB_MEAT)
-			.addTag(CRItemTags.RAW_CLAM)
-			.addTag(CRItemTags.RAW_PRAWN)
-			.addTag(CRItemTags.RAW_URCHIN);
-		this.tag(ModTags.DRINKS)
+		this.tag(ModTags.Items.DRINKS)
 			.addTag(CRItemTags.JUICES)
 			.addTag(CRItemTags.FERMENTED_DRINKS)
 			.add(CRItems.DRAGONS_PASSION.get())
@@ -192,7 +217,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 
 		// Neapolitan
 		this.addSelf(CRItemTags.DRIED_VANILLA_PODS);
-		this.addSelf(CRItemTags.CHOCOLATE_BAR);
+		this.tag(CRItemTags.CHOCOLATE_BAR).addOptional(Modid.N.rl("chocolate_bar"));
 		this.addSelf(CRItemTags.MINT_LEAVES);
 		this.addSelf(CRItemTags.ROASTED_ADZUKI_BEANS);
 		this.tag(CRItemTags.ICE_CREAM)
@@ -202,7 +227,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRItems.LUCUMA_ICE_CREAM.get())
 			.add(CRItems.SUNNY_ICE_CREAM.get());
 
-		// Forge
+		// Common tags
 		this.tag(Tags.Items.FENCE_GATES_WOODEN).add(CRBlocks.LUCUMA_FENCE_GATE.get().asItem());
 		this.tag(CRItemTags.STORAGE_BLOCKS_LIME).add(CRBlocks.LIME_CRATE.get().asItem());
 		this.tag(CRItemTags.STORAGE_BLOCKS_POMEGRANATE).add(CRBlocks.POMEGRANATE_CRATE.get().asItem());
@@ -227,26 +252,33 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.addTag(CRItemTags.CHEESE_MILD)
 			.addTag(CRItemTags.CHEESE_SPICY)
 			.addTag(CRItemTags.CHEESE_SWEET)
-			.addOptionalTag(Modid.BC.rl("cheese_wedges"));
-		this.tag(CRItemTags.forge("fruits/dragonfruit"))
-			.add(CRItems.PINK_DRAGON_FRUIT.get())
+			.addOptionalTag(Modid.BC.rl("foods/cheese_wedge"));
+		this.tag(CRItemTags.common("foods/fruit/dragonfruit"))
+			.add(CRItems.PINK_DRAGON_FRUIT.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get())
 			.addOptional(Modid.AT.rl("dragon_fruit"))
 			.addOptional(Util.rl("pamhc2trees", "dragonfruititem"));
-		this.tag(CRItemTags.FRUITS_DRAGON_FRUIT).addTag(CRItemTags.forge("fruits/dragonfruit"));
-		this.tag(CRItemTags.forge("fruits/prickly_pear"))
+		this.tag(CRItemTags.FRUITS_DRAGON_FRUIT).addTag(CRItemTags.common("foods/fruit/dragonfruit"));
+		this.tag(CRItemTags.common("foods/fruit/prickly_pear"))
 			.addOptional(Modid.SOB.rl("prickly_pear"))
 			.addOptional(Modid.ECO.rl("prickly_pear"));
-		this.tag(CRItemTags.FRUITS_LUCUMA).add(CRItems.LUCUMA.get());
-		this.tag(CRItemTags.FRUITS_POMEGRANATE).add(CRItems.POMEGRANATE_SLICE.get());
-		this.tag(CRItemTags.FRUITS_LIME).add(CRItems.LIME.get());
+		// Match Delightful's one-way hierarchy: flat food tags feed fruit subtypes.
+		this.tag(CRItemTags.common("foods/lime")).add(CRItems.LIME.get(), CRItems.LIME_SLICE.get());
+		this.tag(CRItemTags.common("foods/pomegranate")).add(CRItems.POMEGRANATE.get(), CRItems.POMEGRANATE_SLICE.get(), CRItems.STYGIAN_POMEGRANATE.get());
+		this.tag(CRItemTags.common("foods/lucuma")).add(CRItems.LUCUMA.get(), CRItems.GILDED_LUCUMA.get());
+		this.tag(CRItemTags.common("foods/dragon_fruit")).add(CRItems.PINK_DRAGON_FRUIT.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get());
+		this.tag(CRItemTags.common("foods/apple")).add(CRItems.SHIMMERING_APPLE.get());
+		for (String fruit : new String[]{"lime", "pomegranate", "lucuma", "dragon_fruit", "apple"}) {
+			this.tag(CRItemTags.common("foods/fruit/" + fruit)).addOptionalTag(Util.rl("c", "foods/" + fruit));
+		}
 		this.tag(CRItemTags.FRUITS_CITRUS)
 			.addTag(CRItemTags.FRUITS_LIME)
-			.addOptionalTag(Modid.LOADER.rl("fruits/lemon"));
+			.addOptionalTag(Modid.LOADER.rl("foods/fruit/lemon"));
 		this.tag(CRItemTags.FRUITS)
 			.addTag(CRItemTags.FRUITS_CITRUS)
 			.addTag(CRItemTags.FRUITS_POMEGRANATE)
 			.addTag(CRItemTags.FRUITS_LUCUMA)
-			.addTag(CRItemTags.FRUITS_DRAGON_FRUIT);
+			.addTag(CRItemTags.FRUITS_DRAGON_FRUIT)
+			.addTag(CRItemTags.common("foods/fruit/apple"));
 		this.tag(CRItemTags.SEEDS_LIME).add(CRItems.LIME_SEEDS.get());
 		this.tag(CRItemTags.SEEDS_POMEGRANATE).add(CRItems.POMEGRANATE_SEEDS.get());
 		this.tag(CRItemTags.SEEDS_DRAGON_FRUIT).add(CRItems.DRAGON_FRUIT_SEEDS.get());
@@ -318,10 +350,10 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.addTag(CRItemTags.JUICES_LIME)
 			.add(ModItems.MELON_JUICE.get());
 		this.tag(CRItemTags.CONDENSED_MILK).addOptional(Modid.COS.rl("condensed_milk_bottle"));
-		this.tag(CRItemTags.forge("vegetables/asparagus")).addOptional(Modid.SOB.rl("asparagus"));
-		this.tag(CRItemTags.forge("vegetables/ginger")).addOptional(Modid.WS.rl("ginger_root"));
-		this.tag(CRItemTags.forge("fruits/wild_berries")).addOptional(Modid.WS.rl("wild_berries"));
-		this.tag(CRItemTags.forge("nuts/peanut")).addOptional(Modid.SOB.rl("peanut"));
+		this.tag(CRItemTags.common("foods/asparagus")).addOptional(Modid.SOB.rl("asparagus"));
+		this.tag(CRItemTags.common("foods/ginger")).addOptional(Modid.WS.rl("ginger_root"));
+		this.tag(CRItemTags.common("foods/fruit/wild_berries")).addOptional(Modid.WS.rl("wild_berries"));
+		this.tag(CRItemTags.common("nuts/peanut")).addOptional(Modid.SOB.rl("peanut"));
 		this.tag(CRItemTags.NUTS)
 			.addOptional(Modid.WS.rl("chestnuts"))
 			.addOptional(Modid.SOB.rl("peanut"))
@@ -347,7 +379,9 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(CRItemTags.DIET_FRUITS)
 			.add(CRItems.LIME.get())
 			.add(CRItems.POMEGRANATE.get())
-			.add(CRItems.STYGIAN_POMEGRANATE.get());
+			.add(CRItems.STYGIAN_POMEGRANATE.get(), CRItems.LIME_SLICE.get(), CRItems.POMEGRANATE_SLICE.get(),
+				CRItems.LUCUMA.get(), CRItems.GILDED_LUCUMA.get(), CRItems.PINK_DRAGON_FRUIT.get(),
+				CRItems.DRIED_PINK_DRAGON_FRUIT.get(), CRItems.SHIMMERING_APPLE.get());
 		this.tag(CRItemTags.DIET_PROTEINS)
 			.add(CRItems.PLATINUM_BASS_HEAD.get())
 			.add(CRItems.TIGER_PRAWN.get())
@@ -408,6 +442,29 @@ public class CRItemTagProvider extends ItemTagsProvider {
 
 		// SAS
 		this.addSelf(CRItemTags.BURGER_BUN);
+	}
+
+	private void addPreparedFoodTags() {
+		// Use Farmer's Delight's same categories as Delightful.
+		this.tag(ModTags.Items.SWEETS).addTag(CRItemTags.GUMMIES).addTag(CRItemTags.ICE_CREAM)
+			.add(CRItems.CANDIED_LIME.get(), CRItems.CHOCOLATE_ARILS.get(), CRItems.LIME_COOKIE.get(),
+				CRItems.LIME_POPSICLE.get(), CRItems.LIME_PIE_SLICE.get(), CRItems.LIME_CAKE_SLICE.get(),
+				CRItems.POMEGRANATE_CAKE_SLICE.get(), CRItems.PINK_DRAGON_FRUIT_CAKE_SLICE.get(),
+				CRItems.LUCUMA_CAKE_SLICE.get(), CRItems.PANETTONE_SLICE.get(), CRItems.LUCUMA_BREAD.get(),
+				CRItems.CANNOLI.get(), CRItems.LUCUMA_CANNOLI.get(), CRItems.COFFEE_CANNOLI.get(),
+				CRItems.CHOCOLATE_CANNOLI.get(), CRItems.MINT_CANNOLI.get(), CRItems.STRAWBERRY_CANNOLI.get(),
+				CRItems.VANILLA_CANNOLI.get(), CRItems.STRAWBERRY_JAM_BUN.get(), CRItems.TROPICAL_SHAVED_ICE.get());
+		this.tag(ModTags.Items.SNACKS).add(CRItems.CLAM_ROLL.get(), CRItems.SEA_WRAP.get(), CRItems.UNI_ROLL.get(),
+			CRItems.PORTOBELLO_BURGER.get(), CRItems.LAND_AND_SEA_BURGER.get(), CRItems.BIG_RICE_BALL.get(),
+			CRItems.POTATO_FRITTERS.get(), CRItems.STUFFED_PORTOBELLO_CAP.get(), CRItems.BULLET_PEPPER_POPPER.get());
+		this.tag(ModTags.Items.PIES).add(CRItems.LIME_PIE.get(), CRItems.PORTOBELLO_QUICHE.get());
+		this.tag(ModTags.Items.DRINKS).addTag(CRItemTags.common("drinks/milkshake"));
+		this.tag(Tags.Items.FOODS_SOUP).add(CRItems.PRAWN_STEW.get(), CRItems.PLATINUM_BASS_STEW.get(),
+			CRItems.PORTOBELLO_RICE_SOUP_CUP.get(), CRItems.DRAGON_STEW_CUP.get(), CRItems.LUCUMA_GAZPACHO_CUP.get(),
+			CRItems.CLAM_MEATBALL_STEW_CUP.get(), CRItems.PRAWN_STEW_CUP.get(), CRItems.PLATINUM_BASS_STEW_CUP.get());
+		this.tag(CRItemTags.common("foods/meat/raw")).addTag(Tags.Items.FOODS_RAW_MEAT).addTag(Tags.Items.FOODS_RAW_FISH);
+		this.tag(CRItemTags.common("foods/meat/cooked")).addTag(Tags.Items.FOODS_COOKED_MEAT).addTag(Tags.Items.FOODS_COOKED_FISH);
+		this.tag(CRItemTags.common("foods/meat")).addTag(CRItemTags.common("foods/meat/raw")).addTag(CRItemTags.common("foods/meat/cooked"));
 	}
 
 	@SuppressWarnings("UnusedReturnValue")

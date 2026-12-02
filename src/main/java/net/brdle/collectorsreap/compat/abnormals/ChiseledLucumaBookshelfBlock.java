@@ -9,8 +9,8 @@ public class ChiseledLucumaBookshelfBlock extends BlueprintChiseledBookShelfBloc
 	}
 
 	@Override
-	public int getHitSlot(Vec2 vec2) {
-		return (getSection(vec2.y) * 2) + (vec2.x <= 0.5F ? 0 : 1);
+	public java.util.OptionalInt getHitSlot(Vec2 vec2) {
+		return java.util.OptionalInt.of((getSection(vec2.y) * 2) + (vec2.x <= 0.5F ? 0 : 1));
 	}
 
 	public static int getSection(float y) {

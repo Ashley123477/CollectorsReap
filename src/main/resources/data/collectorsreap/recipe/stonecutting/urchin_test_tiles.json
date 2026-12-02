@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "collectorsreap:urchin_test_block"
+  },
+  "result": {
+    "id": "collectorsreap:urchin_test_tiles",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "urchin_test"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "urchin_test_tiles"
+        }
+      ]
+    }
+  ]
+}

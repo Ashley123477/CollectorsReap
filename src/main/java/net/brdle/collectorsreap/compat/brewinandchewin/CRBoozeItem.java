@@ -5,6 +5,6 @@ import umpaz.brewinandchewin.common.item.BoozeItem;
 
 public class CRBoozeItem extends BoozeItem {
 	public CRBoozeItem(Fluid fluid, Properties properties) {
-		super(fluid, properties);
+		super(() -> fluid, properties);
 	}
 }

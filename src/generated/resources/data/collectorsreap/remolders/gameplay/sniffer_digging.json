@@ -1,0 +1,76 @@
+{
+  "molding": "json",
+  "remolder": [
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "damselflower_seeds"
+          }
+        ],
+        "name": "collectorsreap:damselflower_seeds"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "moontear_seeds"
+          }
+        ],
+        "name": "collectorsreap:moontear_seeds"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "skull_lily_seeds"
+          }
+        ],
+        "name": "collectorsreap:skull_lily_seeds"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "bulbous_rose_seeds"
+          }
+        ],
+        "name": "collectorsreap:bulbous_rose_seeds"
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "heartpetals_seeds"
+          }
+        ],
+        "name": "collectorsreap:heartpetals_seeds"
+      }
+    }
+  ],
+  "selector": "minecraft:loot_table/gameplay/sniffer_digging"
+}

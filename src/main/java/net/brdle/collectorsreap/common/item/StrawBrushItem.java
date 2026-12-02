@@ -35,8 +35,8 @@ public class StrawBrushItem extends Item implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> components, @NotNull TooltipFlag isAdvanced) {
-		super.appendHoverText(stack, level, components, isAdvanced);
+	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag isAdvanced) {
+		super.appendHoverText(stack, context, components, isAdvanced);
 		if (this.enabledText(components)) {
 			if (isPollinated(stack)) {
 				components.add(Util.crTooltip(Util.name(stack) + ".pollinated").withStyle(ChatFormatting.YELLOW));
@@ -46,7 +46,7 @@ public class StrawBrushItem extends Item implements IConfigured {
 
 	@Override
 	public int getMaxDamage(ItemStack stack) {
-		return CRConfig.STRAW_BRUSH_DURABILITY.get();
+		return CRConfig.COMMON.isLoaded() ? CRConfig.STRAW_BRUSH_DURABILITY.get() : CRConfig.STRAW_BRUSH_DURABILITY.getDefault();
 	}
 
 	@Override
@@ -62,7 +62,7 @@ public class StrawBrushItem extends Item implements IConfigured {
 			if (
 				state.is(BlockTags.BEE_GROWABLES) &&
 				state.getBlock() instanceof BonemealableBlock plant &&
-				plant.isValidBonemealTarget(level, pos, state, level.isClientSide())
+				plant.isValidBonemealTarget(level, pos, state)
 			) {
 				level.playSound(
 					null,
@@ -80,7 +80,7 @@ public class StrawBrushItem extends Item implements IConfigured {
 						stack.hurtAndBreak(
 							1,
 							player,
-							p -> p.broadcastBreakEvent(context.getHand())
+							net.minecraft.world.entity.LivingEntity.getSlotForHand(context.getHand())
 						);
 						player.getInventory().setChanged();
 					}
@@ -118,11 +118,11 @@ public class StrawBrushItem extends Item implements IConfigured {
 	}
 
 	public static void setPollinated(@NotNull ItemStack stack, boolean pollinated) {
-		stack.getOrCreateTag().putBoolean(POLLINATED, pollinated);
+		net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(POLLINATED, pollinated));
 	}
 
 	public static boolean isPollinated(@NotNull ItemStack stack) {
-		final CompoundTag tag = stack.getOrCreateTag();
+		final CompoundTag tag = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
 		return tag.contains(POLLINATED) && tag.getBoolean(POLLINATED);
 	}
 
@@ -140,7 +140,7 @@ public class StrawBrushItem extends Item implements IConfigured {
 				BlockState state = server.getBlockState(pos);
 				if (
 					!(state.getBlock() instanceof BonemealableBlock plant) ||
-						!plant.isValidBonemealTarget(server, pos, state, false)
+						!plant.isValidBonemealTarget(server, pos, state)
 				) {
 					break;
 				}

@@ -32,12 +32,20 @@
               {
                 "type": "minecraft:matching_blocks",
                 "blocks": "minecraft:air",
-                "offset": [0, 1, 0]
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
               },
               {
                 "type": "minecraft:matching_block_tag",
                 "tag": "collectorsreap:pomegranate_fast_on",
-                "offset": [0, -1, 0]
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
               }
             ]
           }
@@ -51,7 +59,7 @@
           "to_place": {
             "type": "minecraft:simple_state_provider",
             "state": {
-              "Name": "collectorsreap:warped_roots"
+              "Name": "minecraft:warped_roots"
             }
           }
         }
@@ -69,7 +77,11 @@
               {
                 "type": "minecraft:matching_block_tag",
                 "tag": "minecraft:nylium",
-                "offset": [0, -1, 0]
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ]
               }
             ]
           }

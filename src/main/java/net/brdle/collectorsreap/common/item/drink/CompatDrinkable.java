@@ -28,9 +28,9 @@ public class CompatDrinkable extends DrinkableItem implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
 		if (this.enabledText(comps)) {
-			super.appendHoverText(stack, level, comps, isAdvanced);
+			super.appendHoverText(stack, context, comps, isAdvanced);
 		}
 	}
 }

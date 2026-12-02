@@ -62,8 +62,9 @@ public abstract class WaterCreature extends WaterAnimal implements Bucketable {
 	}
 
 	@Override
-	protected float getStandingEyeHeight(@NotNull Pose pPose, EntityDimensions pSize) {
-		return pSize.height * 0.65F;
+	protected @NotNull EntityDimensions getDefaultDimensions(@NotNull Pose pose) {
+		EntityDimensions dimensions = super.getDefaultDimensions(pose);
+		return dimensions.withEyeHeight(dimensions.height() * 0.65F);
 	}
 
 	@Override
@@ -92,9 +93,9 @@ public abstract class WaterCreature extends WaterAnimal implements Bucketable {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(FROM_BUCKET, false);
+	protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(FROM_BUCKET, false);
 	}
 
 	@Override

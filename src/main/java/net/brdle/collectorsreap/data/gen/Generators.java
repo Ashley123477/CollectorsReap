@@ -5,10 +5,10 @@ import net.brdle.collectorsreap.data.pack.CRRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
-import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import java.util.concurrent.CompletableFuture;
 
 public class Generators {
@@ -28,14 +28,14 @@ public class Generators {
 		gen.addProvider(e.includeServer(), new CREntityTagProvider(output, lookup, helper));
 		gen.addProvider(e.includeServer(), new CRMobEffectTagProvider(output, lookup, helper));
 		gen.addProvider(e.includeServer(), new CRBiomeTagProvider(output, lookup, helper));
-		gen.addProvider(e.includeServer(), new CRRecipeProvider(output));
-		gen.addProvider(e.includeServer(), new CRLootTableProvider(output));
+		gen.addProvider(e.includeServer(), new CRRecipeProvider(output, lookup));
+		gen.addProvider(e.includeServer(), new CRLootTableProvider(output, lookup));
 		gen.addProvider(e.includeServer(), new CRLootModifierProvider(output, lookup));
 		gen.addProvider(e.includeServer(), new CRTrimMaterialTagProvider(output, lookup, helper));
 
 		gen.addProvider(e.includeClient(), new CRBlockModelProvider(output, helper));
 		gen.addProvider(e.includeClient(), new CRItemModelProvider(output, helper));
 		gen.addProvider(e.includeClient(), new CRLanguageProvider(output));
-		gen.addProvider(e.includeClient(), new CRSpriteSourceProvider(output, helper));
+		gen.addProvider(e.includeClient(), new CRSpriteSourceProvider(output, lookup, helper));
 	}
 }

@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "collectorsreap:lime_pie"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "collectorsreap:lime_pie_slice",
+        "count": 4
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime_pie"
+        },
+        {
+          "type": "collectorsreap:enabled",
+          "value": "lime_pie_slice"
+        }
+      ]
+    }
+  ]
+}
