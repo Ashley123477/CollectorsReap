@@ -8,6 +8,12 @@ import net.brdle.collectorsreap.client.particle.ShockwaveParticle;
 import net.brdle.collectorsreap.client.particle.SurgeParticle;
 import net.brdle.collectorsreap.client.renderer.*;
 import net.brdle.collectorsreap.common.CRParticleTypes;
+import net.brdle.collectorsreap.common.fluid.CRFluids;
+import net.brdle.collectorsreap.common.fluid.CreamCheeseFluidType;
+import net.brdle.collectorsreap.common.fluid.DrinkFluidType;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.brdle.collectorsreap.common.block.CRBlocks;
 import net.brdle.collectorsreap.common.entity.CREntities;
 import net.brdle.collectorsreap.common.item.CRItems;
@@ -19,19 +25,35 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 public class ClientEvents {
-	private static final List<RegistryObject<Block>> FOLIAGE_COLOR_BLOCKS = Arrays.asList(CRBlocks.LUCUMA_LEAVES, CRBlocks.LUCUMA_LEAF_PILE);
-	private static final List<RegistryObject<Block>> GRASS_COLOR_BLOCKS = Collections.emptyList();
+	@SubscribeEvent
+	public void registerFluidExtensions(RegisterClientExtensionsEvent event) {
+		CRFluids.TYPES.getEntries().forEach(entry -> {
+			boolean cheese = entry.get() instanceof CreamCheeseFluidType;
+			int tint = entry.get() instanceof DrinkFluidType drink ? drink.getTintColor() : 0xFFFFFFFF;
+			event.registerFluidType(new IClientFluidTypeExtensions() {
+				@Override public ResourceLocation getStillTexture() {
+					return cheese ? CreamCheeseFluidType.CREAM_CHEESE_STILL_TEXTURE : DrinkFluidType.FLUID_STILL_TEXTURE;
+				}
+				@Override public ResourceLocation getFlowingTexture() {
+					return cheese ? CreamCheeseFluidType.CREAM_CHEESE_FLOWING_TEXTURE : DrinkFluidType.FLUID_FLOWING_TEXTURE;
+				}
+				@Override public int getTintColor() { return tint; }
+			}, entry.get());
+		});
+	}
+	private static final List<DeferredHolder<Block, Block>> FOLIAGE_COLOR_BLOCKS = Arrays.asList(CRBlocks.LUCUMA_LEAVES, CRBlocks.LUCUMA_LEAF_PILE);
+	private static final List<DeferredHolder<Block, Block>> GRASS_COLOR_BLOCKS = Collections.emptyList();
 
 	@SubscribeEvent
 	public void setupClient(FMLClientSetupEvent e){
@@ -48,17 +70,17 @@ public class ClientEvents {
 	@SubscribeEvent
 	public void registerBlockColors(RegisterColorHandlersEvent.Block e) {
 		if (!FOLIAGE_COLOR_BLOCKS.isEmpty()) {
-			DataUtil.registerBlockColor(e.getBlockColors(), (state, tint, pos, u) -> pos != null && tint != null ? BiomeColors.getAverageFoliageColor(tint, pos) : FoliageColor.getDefaultColor(), FOLIAGE_COLOR_BLOCKS);
+			e.register( (state, tint, pos, u) -> pos != null && tint != null ? BiomeColors.getAverageFoliageColor(tint, pos) : FoliageColor.getDefaultColor(), FOLIAGE_COLOR_BLOCKS.stream().map(DeferredHolder::get).toArray(Block[]::new));
 		}
 		if (!GRASS_COLOR_BLOCKS.isEmpty()) {
-			DataUtil.registerBlockColor(e.getBlockColors(), (state, tint, pos, u) -> pos != null && tint != null ? BiomeColors.getAverageGrassColor(tint, pos) : GrassColor.getDefaultColor(), GRASS_COLOR_BLOCKS);
+			e.register( (state, tint, pos, u) -> pos != null && tint != null ? BiomeColors.getAverageGrassColor(tint, pos) : GrassColor.getDefaultColor(), GRASS_COLOR_BLOCKS.stream().map(DeferredHolder::get).toArray(Block[]::new));
 		}
 	}
 
 	@SubscribeEvent
 	public void registerItemColors(RegisterColorHandlersEvent.Item event) {
 		if (!FOLIAGE_COLOR_BLOCKS.isEmpty()) {
-			DataUtil.registerBlockItemColor(event.getItemColors(), (stack, c) -> event.getBlockColors().getColor(((BlockItem) stack.getItem()).getBlock().defaultBlockState(), null, null, c), FOLIAGE_COLOR_BLOCKS);
+			event.register( (stack, c) -> event.getBlockColors().getColor(((BlockItem) stack.getItem()).getBlock().defaultBlockState(), null, null, c), FOLIAGE_COLOR_BLOCKS.stream().map(DeferredHolder::get).toArray(Block[]::new));
 		}
 	}
 

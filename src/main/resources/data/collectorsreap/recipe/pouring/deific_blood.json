@@ -1,0 +1,21 @@
+{
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "id": "collectorsreap:deific_blood",
+    "amount": 250
+  },
+  "output": {
+    "id": "collectorsreap:deific_blood"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "deific_blood"
+    }
+  ],
+  "unit": "millibuckets"
+}

@@ -16,6 +16,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import org.jetbrains.annotations.NotNull;
 
 public class LootItemBlockIsTagCondition implements LootItemCondition {
+ public static final com.mojang.serialization.MapCodec<LootItemBlockIsTagCondition> CODEC = net.minecraft.tags.TagKey.codec(net.minecraft.core.registries.Registries.BLOCK).fieldOf("tag").xmap(LootItemBlockIsTagCondition::new, condition -> condition.tag);
 
 	final TagKey<Block> tag;
 
@@ -45,19 +46,4 @@ public class LootItemBlockIsTagCondition implements LootItemCondition {
 		return state != null && state.is(this.tag);
 	}
 
-	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<LootItemBlockIsTagCondition> {
-		/**
-		 * Serialize the value by putting its data into the JsonObject.
-		 */
-		public void serialize(JsonObject object, LootItemBlockIsTagCondition cond, @NotNull JsonSerializationContext context) {
-			object.addProperty("tag", cond.tag.location().toString());
-		}
-
-		/**
-		 * Deserialize a value by reading it from the JsonObject.
-		 */
-		public @NotNull LootItemBlockIsTagCondition deserialize(@NotNull JsonObject object, @NotNull JsonDeserializationContext context) {
-			return new LootItemBlockIsTagCondition(BlockTags.create(Util.rl(GsonHelper.getAsString(object, "tag"))));
-		}
-	}
 }

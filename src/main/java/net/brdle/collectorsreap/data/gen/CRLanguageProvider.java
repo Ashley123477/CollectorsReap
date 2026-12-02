@@ -9,7 +9,7 @@ import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.data.CRItemTags;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
-import net.minecraftforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.common.data.LanguageProvider;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.FarmersDelight;
 
@@ -100,13 +100,13 @@ public class CRLanguageProvider extends LanguageProvider {
 
 	private void addEffects() {
 		addEffect(CREffects.CORROSION, "Corrosion");
-		add(CREffects.CORROSION.get().getDescriptionId() + ".description", "A defensive acid shield that corrodes incoming projectiles and weapons.");
+		add(CREffects.CORROSION.value().getDescriptionId() + ".description", "A defensive acid shield that corrodes incoming projectiles and weapons.");
 		addEffect(CREffects.VOLATILITY, "Volatility");
-		add(CREffects.VOLATILITY.get().getDescriptionId() + ".description", "Striking an enemy creates a shockwave of splash damage.");
+		add(CREffects.VOLATILITY.value().getDescriptionId() + ".description", "Striking an enemy creates a shockwave of splash damage.");
 		addEffect(CREffects.SURGE, "Surge");
-		add(CREffects.SURGE.get().getDescriptionId() + ".description", "Increases melee damage; gaining amplifier with successful strikes. Resets upon landing a hit at maximum amplifier.");
+		add(CREffects.SURGE.value().getDescriptionId() + ".description", "Increases melee damage; gaining amplifier with successful strikes. Resets upon landing a hit at maximum amplifier.");
 		addEffect(CREffects.REBOUND, "Rebound");
-		add(CREffects.REBOUND.get().getDescriptionId() + ".description", "Provides a chance to recover health when taking damage.");
+		add(CREffects.REBOUND.value().getDescriptionId() + ".description", "Provides a chance to recover health when taking damage.");
 	}
 
 	private void addBlocks() {
@@ -455,7 +455,7 @@ public class CRLanguageProvider extends LanguageProvider {
 	}
 
 	private void addTags() {
-		// Forge
+		// Common tags
 		addItemTag(CRItemTags.COOKED_MUSHROOMS, "Cooked Mushrooms");
 		addItemTag(CRItemTags.FRUITS_DRAGON_FRUIT, "Dragon Fruit");
 		addItemTag(CRItemTags.ROE, "Roe");

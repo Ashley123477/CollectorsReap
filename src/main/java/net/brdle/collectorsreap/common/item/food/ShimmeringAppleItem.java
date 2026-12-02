@@ -9,7 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -30,47 +30,47 @@ public class ShimmeringAppleItem extends ConsumableItem {
 	@Override
 	public void affectConsumer(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity consumer) {
 		super.affectConsumer(stack, level, consumer);
-		final Map<MobEffect, MobEffectInstance> active = new HashMap<>(consumer.getActiveEffectsMap());
+		final Map<net.minecraft.core.Holder<MobEffect>, MobEffectInstance> active = new HashMap<>(consumer.getActiveEffectsMap());
 		if (active.isEmpty()) {
 			consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 1));
 			return;
 		}
-		final List<MobEffect> allBuffs = new ArrayList<>();
-		final List<MobEffect> allDebuffs = new ArrayList<>();
-		ForgeRegistries.MOB_EFFECTS.getValues().forEach(mobEffect -> {
-			if (!mobEffect.isInstantenous()) {
-				if (mobEffect.getCategory() == MobEffectCategory.BENEFICIAL) {
+		final List<net.minecraft.core.Holder<MobEffect>> allBuffs = new ArrayList<>();
+		final List<net.minecraft.core.Holder<MobEffect>> allDebuffs = new ArrayList<>();
+		BuiltInRegistries.MOB_EFFECT.holders().forEach(mobEffect -> {
+			if (!mobEffect.value().isInstantenous()) {
+				if (mobEffect.value().getCategory() == MobEffectCategory.BENEFICIAL) {
 					allBuffs.add(mobEffect);
-				} else if (mobEffect.getCategory() == MobEffectCategory.HARMFUL) {
+				} else if (mobEffect.value().getCategory() == MobEffectCategory.HARMFUL) {
 					allDebuffs.add(mobEffect);
 				}
 			}
 		});
-		final List<MobEffect> activeBuffs = Util.getBeneficialEffects(consumer);
+		final List<net.minecraft.core.Holder<MobEffect>> activeBuffs = Util.getBeneficialEffects(consumer);
 		allBuffs.removeAll(activeBuffs);
-		final List<MobEffect> activeDebuffs = Util.getCurableEffects(consumer);
+		final List<net.minecraft.core.Holder<MobEffect>> activeDebuffs = Util.getCurableEffects(consumer);
 		allDebuffs.removeAll(activeDebuffs);
 		final RandomSource random = consumer.getRandom();
 		active.entrySet().stream()
 			.filter(pair ->
-				!pair.getKey().isInstantenous() &&
+				!pair.getKey().value().isInstantenous() &&
 				!pair.getValue().isAmbient() &&
 				!pair.getValue().isInfiniteDuration() &&
 				pair.getValue().getDuration() > 200 &&
 				pair.getValue().showIcon()
 			).forEach(entry -> {
-				List<MobEffect> effectList;
-				final MobEffect effect = entry.getKey();
+				List<net.minecraft.core.Holder<MobEffect>> effectList;
+				final net.minecraft.core.Holder<MobEffect> effect = entry.getKey();
 				final MobEffectInstance instance = entry.getValue();
-				if (effect.getCategory() == MobEffectCategory.BENEFICIAL) {
+				if (effect.value().getCategory() == MobEffectCategory.BENEFICIAL) {
 					effectList = allBuffs;
-				} else if (effect.getCategory() == MobEffectCategory.HARMFUL) {
+				} else if (effect.value().getCategory() == MobEffectCategory.HARMFUL) {
 					effectList = allDebuffs;
 				} else {
 					return;
 				}
 				if (!effectList.isEmpty()) {
-					final MobEffect selectedEffect = effectList.remove(random.nextInt(effectList.size()));
+					final net.minecraft.core.Holder<MobEffect> selectedEffect = effectList.remove(random.nextInt(effectList.size()));
 					final int duration = Math.min(instance.getDuration(), random.nextIntBetweenInclusive(800, 2400));
 					final int amp = Math.min(instance.getAmplifier(), 2);
 					if (Util.removeEffect(consumer, effect)) {

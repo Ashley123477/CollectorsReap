@@ -20,13 +20,13 @@ public class CRBlockTags {
 	public static final TagKey<Block> LUCUMA_LOGS = bind(CollectorsReap.MODID, "lucuma_logs");
 	public static final TagKey<Block> LUCUMA_ROOTS_CAN_GROW_THROUGH = bind(CollectorsReap.MODID, "lucuma_roots_can_grow_through");
 
-	// Forge
-	public static final TagKey<Block> STORAGE_BLOCKS_LIME = forge("storage_blocks/lime");
-	public static final TagKey<Block> STORAGE_BLOCKS_POMEGRANATE = forge("storage_blocks/pomegranate");
-	public static final TagKey<Block> STORAGE_BLOCKS_STYGIAN_POMEGRANATE = forge("storage_blocks/stygian_pomegranate");
-	public static final TagKey<Block> STORAGE_BLOCKS_PINK_DRAGON_FRUIT = forge("storage_blocks/pink_dragon_fruit");
-	public static final TagKey<Block> STORAGE_BLOCKS_LUCUMA = forge("storage_blocks/lucuma");
-	public static final TagKey<Block> STORAGE_BLOCKS_GILDED_LUCUMA = forge("storage_blocks/gilded_lucuma");
+	// Common tags
+	public static final TagKey<Block> STORAGE_BLOCKS_LIME = common("storage_blocks/lime");
+	public static final TagKey<Block> STORAGE_BLOCKS_POMEGRANATE = common("storage_blocks/pomegranate");
+	public static final TagKey<Block> STORAGE_BLOCKS_STYGIAN_POMEGRANATE = common("storage_blocks/stygian_pomegranate");
+	public static final TagKey<Block> STORAGE_BLOCKS_PINK_DRAGON_FRUIT = common("storage_blocks/pink_dragon_fruit");
+	public static final TagKey<Block> STORAGE_BLOCKS_LUCUMA = common("storage_blocks/lucuma");
+	public static final TagKey<Block> STORAGE_BLOCKS_GILDED_LUCUMA = common("storage_blocks/gilded_lucuma");
 
 	// Serene Seasons
 	public static final TagKey<Block> WINTER_CROPS = bind("sereneseasons", "winter_crops");
@@ -51,7 +51,7 @@ public class CRBlockTags {
 		return BlockTags.create(Util.rl(modid, name));
 	}
 
-	private static TagKey<Block> forge(@NotNull String name) {
-		return bind("forge", name);
+	private static TagKey<Block> common(@NotNull String name) {
+		return bind(Util.LOADER, name);
 	}
 }

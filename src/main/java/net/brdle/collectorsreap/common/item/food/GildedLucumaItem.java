@@ -6,11 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class GildedLucumaItem extends LucumaItem {
 	public GildedLucumaItem(Properties properties) {
-		super(properties);
+		super(properties.rarity(Rarity.RARE));
 	}
 
-	@Override
-	public @NotNull Rarity getRarity(@NotNull ItemStack stack) {
-		return Rarity.RARE;
-	}
 }

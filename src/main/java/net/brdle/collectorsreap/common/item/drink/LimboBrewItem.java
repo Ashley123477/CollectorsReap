@@ -26,13 +26,14 @@ public class LimboBrewItem extends CompatDrinkable {
 	@Override
 	public void affectConsumer(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity consumer) {
 		super.affectConsumer(stack, level, consumer);
-		for (final MobEffect effect : Util.getBeneficialEffects(consumer)) {
+		for (final net.minecraft.core.Holder<MobEffect> effect : Util.getBeneficialEffects(consumer)) {
 			if (consumer.hasEffect(effect)) {
 				final @NotNull MobEffectInstance current = Objects.requireNonNull(consumer.getEffect(effect));
 				final MobEffectInstance extended = new MobEffectInstance(
 					effect,
-					current.getDuration() + this.getBuffExtension(),
+					current.isInfiniteDuration() ? MobEffectInstance.INFINITE_DURATION : current.getDuration() + this.getBuffExtension(),
 					current.getAmplifier(),
+					current.isAmbient(),
 					current.isVisible(),
 					current.showIcon()
 				);

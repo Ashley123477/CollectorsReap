@@ -35,14 +35,14 @@ public class UrchinDartItem extends Item {
 	}
 
 	@Override
-	public int getUseDuration(@NotNull ItemStack stack) {
+	public int getUseDuration(@NotNull ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
 		return 36000;
 	}
 
 	@Override
 	public void releaseUsing(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity, int timeLeft) {
 		if (entity instanceof Player player) {
-			if (this.getUseDuration(stack) - timeLeft >= 10) {
+			if (this.getUseDuration(stack, entity) - timeLeft >= 10) {
 				player.getCooldowns().addCooldown(this, 20);
 				if (!level.isClientSide()) {
 					boolean holdingShooter = player.getItemInHand(InteractionHand.OFF_HAND).is(CRItemTags.DART_SHOOTERS);

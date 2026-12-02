@@ -5,29 +5,29 @@ import net.brdle.collectorsreap.common.config.CRConfig;
 import net.brdle.collectorsreap.common.item.CRItemSubRegistryHelper;
 import net.brdle.collectorsreap.proxy.ClientProxy;
 import net.brdle.collectorsreap.proxy.CommonProxy;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 @Mod(CollectorsReap.MODID)
 public class CollectorsReap {
 	public static final String MODID = "collectorsreap";
 	public static final RegistryHelper REGISTRY_HELPER = RegistryHelper.create(MODID, helper -> {
-		helper.putSubHelper(ForgeRegistries.ITEMS, new CRItemSubRegistryHelper(helper));
+		helper.putSubHelper(Registries.ITEM, new CRItemSubRegistryHelper(helper));
 	});
 	public static CommonProxy proxy;
 
-	public CollectorsReap() {
-		final IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+	public CollectorsReap(IEventBus modBus, ModContainer container) {
 		REGISTRY_HELPER.register(modBus);
 
-		proxy = DistExecutor.safeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
-		proxy.start();
+		proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
+		proxy.start(modBus);
 
-		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CRConfig.COMMON);
+		container.registerConfig(ModConfig.Type.COMMON, CRConfig.COMMON);
 	}
 }

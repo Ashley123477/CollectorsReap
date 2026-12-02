@@ -27,27 +27,27 @@ public class GummyItem extends CompatConsumable {
 	}
 
 	@Override
-	public int getUseDuration(@NotNull ItemStack stack) {
+	public int getUseDuration(@NotNull ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
 		return 14;
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
-		super.appendHoverText(stack, level, comps, isAdvanced);
+	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+		super.appendHoverText(stack, context, comps, isAdvanced);
 		if (this.enabled() && stack.is(CRItemTags.MOB_FEEDABLE_GUMMIES)) {
 			comps.add(Component.empty());
 			comps.add(Util.crTooltip(Util.name(this) + ".when_feeding").withStyle(ChatFormatting.GRAY));
 			for (MobEffectInstance effectInstance : this.getEffects(stack, null)) {
 				MutableComponent effectDescription = Component.literal(" ");
 				effectDescription.append(Component.translatable(effectInstance.getDescriptionId()));
-				MobEffect effect = effectInstance.getEffect();
+				net.minecraft.core.Holder<MobEffect> effect = effectInstance.getEffect();
 				if (effectInstance.getAmplifier() > 0) {
 					effectDescription.append(" ").append(Component.translatable("potion.potency." + effectInstance.getAmplifier()));
 				}
 				if (effectInstance.getDuration() > 20) {
-					effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F)).append(")");
+					effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F, 20F)).append(")");
 				}
-				comps.add(effectDescription.withStyle(effect.getCategory().getTooltipFormatting()));
+				comps.add(effectDescription.withStyle(effect.value().getCategory().getTooltipFormatting()));
 			}
 		}
 	}

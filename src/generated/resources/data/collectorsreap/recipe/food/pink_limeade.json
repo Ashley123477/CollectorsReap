@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "pink_limeade"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "collectorsreap:limeade"
+    },
+    {
+      "tag": "c:foods/fruit/pomegranate"
+    },
+    {
+      "tag": "c:foods/fruit/pomegranate"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "collectorsreap:pink_limeade"
+  }
+}

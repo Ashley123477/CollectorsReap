@@ -16,10 +16,10 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.*;
-import net.minecraftforge.client.model.generators.ConfiguredModel;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
@@ -47,7 +47,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		this.crateBlock(CRBlocks.PINK_DRAGON_FRUIT_CRATE.get(), "pink_dragon_fruit", false);
 		this.crateBlock(CRBlocks.LUCUMA_CRATE.get(), "lucuma", true);
 		this.crateBlock(CRBlocks.GILDED_LUCUMA_CRATE.get(), "gilded_lucuma", true);
-		this.customStageBlock(CRBlocks.BUDDING_PINK_DRAGON_FRUIT_CROP.get(), Util.rl(FarmersDelight.MODID, "crop_cross"), "cross", BuddingDragonFruitBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
+		this.customStageBlock(CRBlocks.BUDDING_PINK_DRAGON_FRUIT_CROP.get(), Util.rl(FarmersDelight.MODID, "template_crop_cross"), "cross", BuddingDragonFruitBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
 		this.cakeBlock(CRBlocks.LIME_CAKE);
 		this.candleCakeBlock(CRBlocks.CANDLE_LIME_CAKE, CRBlocks.LIME_CAKE);
 		this.candleCakeBlock(CRBlocks.WHITE_CANDLE_LIME_CAKE, CRBlocks.LIME_CAKE);
@@ -184,65 +184,65 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		this.roeBlock(CRBlocks.TIGER_PRAWN_ROE.get());
 	}
 
-	private void stairs(RegistryObject<Block> stairs, ResourceLocation texture) {
+	private void stairs(DeferredHolder<Block, Block> stairs, ResourceLocation texture) {
 		this.stairsBlock((StairBlock) stairs.get(), texture);
 	}
 
-	private void slab(RegistryObject<Block> slab, ResourceLocation texture) {
+	private void slab(DeferredHolder<Block, Block> slab, ResourceLocation texture) {
 		this.slabBlock((SlabBlock) slab.get(), texture, texture);
 	}
 
-	private void wall(RegistryObject<Block> wall, ResourceLocation texture) {
+	private void wall(DeferredHolder<Block, Block> wall, ResourceLocation texture) {
 		this.wallBlock((WallBlock) wall.get(), texture);
 	}
 
-	private void wood(RegistryObject<Block> log, ResourceLocation texture) {
+	private void wood(DeferredHolder<Block, Block> log, ResourceLocation texture) {
 		this.axisBlock((RotatedPillarBlock) log.get(), texture, texture);
 	}
 
-	private void pillar(RegistryObject<Block> pillar) {
+	private void pillar(DeferredHolder<Block, Block> pillar) {
 		this.axisBlock((RotatedPillarBlock) pillar.get(), this.blockTexture(pillar.get()), this.modLoc("block/" + Util.name(pillar) + "_top"));
 	}
 
-	private void fence(RegistryObject<Block> fence, ResourceLocation texture) {
+	private void fence(DeferredHolder<Block, Block> fence, ResourceLocation texture) {
 		this.fenceBlock((FenceBlock) fence.get(), texture);
 	}
 
-	private void fenceGate(RegistryObject<Block> gate, ResourceLocation texture) {
+	private void fenceGate(DeferredHolder<Block, Block> gate, ResourceLocation texture) {
 		this.fenceGateBlock((FenceGateBlock) gate.get(), texture);
 	}
 
-	private void door(RegistryObject<Block> door) {
+	private void door(DeferredHolder<Block, Block> door) {
 		String name = Util.name(door);
 		this.doorBlock((DoorBlock) door.get(), name.replace("_door", ""), this.modLoc("block/" + name + "_bottom"), this.modLoc("block/" + name + "_top"));
 	}
 
-	private void doorCutout(RegistryObject<Block> door) {
+	private void doorCutout(DeferredHolder<Block, Block> door) {
 		String name = Util.name(door);
 		this.doorBlockWithRenderType((DoorBlock) door.get(), name.replace("_door", ""), this.modLoc("block/" + name + "_bottom"), this.modLoc("block/" + name + "_top"), "cutout");
 	}
 
-	private void trapdoor(RegistryObject<Block> trapdoor) {
+	private void trapdoor(DeferredHolder<Block, Block> trapdoor) {
 		this.trapdoorBlock((TrapDoorBlock) trapdoor.get(), this.blockTexture(trapdoor.get()), true);
 	}
 
-	private void trapdoorCutout(RegistryObject<Block> trapdoor) {
+	private void trapdoorCutout(DeferredHolder<Block, Block> trapdoor) {
 		this.trapdoorBlockWithRenderType((TrapDoorBlock) trapdoor.get(), this.blockTexture(trapdoor.get()), true, "cutout");
 	}
 
-	private void pressurePlate(RegistryObject<Block> pressurePlate, ResourceLocation texture) {
+	private void pressurePlate(DeferredHolder<Block, Block> pressurePlate, ResourceLocation texture) {
 		this.pressurePlateBlock((PressurePlateBlock) pressurePlate.get(), texture);
 	}
 
-	private void button(RegistryObject<Block> button, ResourceLocation texture) {
+	private void button(DeferredHolder<Block, Block> button, ResourceLocation texture) {
 		this.buttonBlock((ButtonBlock) button.get(), texture);
 	}
 
-	private void signs(Pair<RegistryObject<BlueprintStandingSignBlock>, RegistryObject<BlueprintWallSignBlock>> signs, Supplier<Block> planks) {
+	private void signs(Pair<net.neoforged.neoforge.registries.DeferredBlock<BlueprintStandingSignBlock>, net.neoforged.neoforge.registries.DeferredBlock<BlueprintWallSignBlock>> signs, Supplier<Block> planks) {
 		this.signBlock(signs.getFirst().get(), signs.getSecond().get(), this.blockTexture(planks.get()));
 	}
 
-	private void leafPile(RegistryObject<Block> leafPile, ResourceLocation texture, boolean tinted) {
+	private void leafPile(DeferredHolder<Block, Block> leafPile, ResourceLocation texture, boolean tinted) {
 		ModelFile model = this.models().withExistingParent(Util.name(leafPile), "blueprint:block/" + (tinted ? "tinted_" : "") + "leaf_pile").texture("all", texture).renderType("cutout");
 		this.getMultipartBuilder(leafPile.get())
 			.part().modelFile(model).uvLock(true).rotationX(270).addModel().condition(BlockStateProperties.UP, true).end()
@@ -253,7 +253,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 			.part().modelFile(model).uvLock(true).rotationY(270).addModel().condition(BlockStateProperties.WEST, true).end();
 	}
 
-	private void tallPlant(RegistryObject<Block> flower) {
+	private void tallPlant(DeferredHolder<Block, Block> flower) {
 		String name = Util.name(flower);
 		Function<String, ModelFile> model = s -> this.models().cross(name + "_" + s, this.modLoc("block/" + name + "_" + s)).renderType("cutout");
 		this.itemModels().withExistingParent(name, "item/generated").texture("layer0", this.modLoc("block/" + name + "_top"));
@@ -262,17 +262,17 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 			.partialState().with(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER).addModels(new ConfiguredModel(model.apply("bottom")));
 	}
 
-	private void pottedPlant(RegistryObject<Block> plant, RegistryObject<Block> pot) {
+	private void pottedPlant(DeferredHolder<Block, Block> plant, DeferredHolder<Block, Block> pot) {
 		this.pot(pot, this.blockTexture(plant.get()));
 		this.simpleCross(plant);
 	}
 
-	private void pot(RegistryObject<Block> pot, ResourceLocation texture) {
+	private void pot(DeferredHolder<Block, Block> pot, ResourceLocation texture) {
 		ModelFile model = this.models().withExistingParent(Util.name(pot), "block/flower_pot_cross").texture("plant", texture).renderType("cutout");
 		this.simpleBlock(pot.get(), model);
 	}
 
-	private void simpleCross(RegistryObject<Block> block) {
+	private void simpleCross(DeferredHolder<Block, Block> block) {
 		this.simpleBlock(block.get(), this.models().cross(Util.name(block), this.blockTexture(block.get())).renderType("cutout"));
 	}
 
@@ -297,23 +297,23 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		});
 	}
 
-	private void beehive(RegistryObject<Block> beehive) {
+	private void beehive(DeferredHolder<Block, Block> beehive) {
 		String name = Util.name(beehive);
 		ModelFile model = this.models().orientable(name, this.modLoc("block/" + name + "_side"), this.modLoc("block/" + name + "_front"), this.modLoc("block/" + name + "_end"));
 		ModelFile model_honey = this.models().orientable(name + "_honey", this.modLoc("block/" + name + "_side"), this.modLoc("block/" + name + "_front_honey"), this.modLoc("block/" + name + "_end"));
 		this.horizontalBlock(beehive.get(), s -> s.getValue(BeehiveBlock.HONEY_LEVEL) == 5 ? model_honey : model);
 	}
 
-	private void ladder(RegistryObject<Block> ladder) {
+	private void ladder(DeferredHolder<Block, Block> ladder) {
 		ResourceLocation texture = this.blockTexture(ladder.get());
 		this.horizontalBlock(ladder.get(), this.models().withExistingParent(Util.name(ladder), "block/ladder").texture("particle", texture).renderType("cutout").texture("texture", texture));
 	}
 
-	private void bookshelf(RegistryObject<Block> bookshelf, Supplier<Block> planks) {
+	private void bookshelf(DeferredHolder<Block, Block> bookshelf, Supplier<Block> planks) {
 		this.simpleBlock(bookshelf.get(), this.models().cubeColumn(Util.name(bookshelf), this.blockTexture(bookshelf.get()), this.blockTexture(planks.get())));
 	}
 
-	private void boards(RegistryObject<Block> boards) {
+	private void boards(DeferredHolder<Block, Block> boards) {
 		ResourceLocation texture = this.blockTexture(boards.get());
 		ModelFile boardsModel = this.models().getBuilder(Util.name(boards)).parent(new ModelFile.UncheckedModelFile(Modid.BP.rl("block/template_boards"))).texture("all", texture);
 		ModelFile boardsHorizontalModel = this.models().getBuilder(Util.name(boards) + "_horizontal").parent(new ModelFile.UncheckedModelFile(Modid.BP.rl("block/template_boards_horizontal"))).texture("all", texture);
@@ -323,7 +323,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 			.partialState().with(RotatedPillarBlock.AXIS, Direction.Axis.X).modelForState().modelFile(boardsHorizontalModel).rotationY(270).addModel();
 	}
 
-	private void chests(RegistryObject<BlueprintChestBlock> chest, RegistryObject<BlueprintTrappedChestBlock> trapped, ResourceLocation texture) {
+	private void chests(DeferredHolder<Block, BlueprintChestBlock> chest, DeferredHolder<Block, BlueprintTrappedChestBlock> trapped, ResourceLocation texture) {
 		ModelFile model = this.models().getBuilder(Util.name(chest)).texture("particle", texture);
 		this.simpleBlock(chest.get(), model);
 		this.simpleBlock(trapped.get(), model);
@@ -375,13 +375,13 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 	}
 
 	// Adapted from: https://github.com/vectorwing/FarmersDelight/blob/1.19/src/main/java/vectorwing/farmersdelight/data/BlockStates.java
-	private void pieBlock(RegistryObject<Block> block) {
+	private void pieBlock(DeferredHolder<Block, Block> block) {
 		getVariantBuilder(block.get()).forAllStates(state -> {
 				int bites = state.getValue(PieBlock.BITES);
 				String name = Util.name(block);
 				String suffix = bites > 0 ? "_slice" + bites : "";
 				var mod = models()
-					.withExistingParent("block/" + name + suffix, Util.rl(FarmersDelight.MODID, "pie" + suffix))
+					.withExistingParent("block/" + name + suffix, Util.rl(FarmersDelight.MODID, "template_pie" + suffix))
 					.texture("top", resourceBlock(name + "_top"))
 					.texture("bottom", resourceBlock(name + "_bottom"))
 					.texture("side", resourceBlock(name + "_side"))
@@ -395,7 +395,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		);
 	}
 
-	private void cakeBlock(RegistryObject<Block> block) {
+	private void cakeBlock(DeferredHolder<Block, Block> block) {
 		getVariantBuilder(block.get()).forAllStates(state -> {
 				int bites = state.getValue(CakeBlock.BITES);
 				String name = Util.name(block);
@@ -414,7 +414,7 @@ public class CRBlockModelProvider extends BlueprintBlockStateProvider {
 		);
 	}
 
-	private void candleCakeBlock(RegistryObject<Block> block, RegistryObject<Block> cake) {
+	private void candleCakeBlock(DeferredHolder<Block, Block> block, DeferredHolder<Block, Block> cake) {
 		getVariantBuilder(block.get()).forAllStates(state -> {
 			String lit = state.getValue(AbstractCandleBlock.LIT) ? "_lit" : "";
 			String name = Util.name(block);

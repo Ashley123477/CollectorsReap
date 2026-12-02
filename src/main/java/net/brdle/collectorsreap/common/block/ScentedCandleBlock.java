@@ -31,6 +31,8 @@ import java.util.function.ToIntFunction;
 
 @SuppressWarnings("deprecation")
 public class ScentedCandleBlock extends AbstractCandleBlock implements SimpleWaterloggedBlock {
+ public static final com.mojang.serialization.MapCodec<ScentedCandleBlock> CODEC = simpleCodec(ScentedCandleBlock::new);
+ @Override public com.mojang.serialization.MapCodec<ScentedCandleBlock> codec() { return CODEC; }
 	public static final BooleanProperty LIT = AbstractCandleBlock.LIT;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final ToIntFunction<BlockState> LIGHT_EMISSION = (c) -> c.getValue(LIT) ? 3 : 0;
@@ -48,7 +50,15 @@ public class ScentedCandleBlock extends AbstractCandleBlock implements SimpleWat
 	}
 
 	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHit) {
+ public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHit) {
+  InteractionResult outcome = useLegacy(pState, pLevel, pPos, pPlayer, pHand, pHit);
+  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ }
+ @Override
+ public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
+ }
+ public InteractionResult useLegacy(@NotNull BlockState pState, @NotNull Level pLevel, @NotNull BlockPos pPos, Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHit) {
 		if (pPlayer.getAbilities().mayBuild && pPlayer.getItemInHand(pHand).isEmpty() && pState.getValue(LIT)) {
 			extinguish(pPlayer, pState, pLevel, pPos);
 			return InteractionResult.sidedSuccess(pLevel.isClientSide);

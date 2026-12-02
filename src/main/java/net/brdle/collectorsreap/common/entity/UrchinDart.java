@@ -17,16 +17,14 @@ import org.jetbrains.annotations.Nullable;
 public class UrchinDart extends AbstractArrow {
 	public UrchinDart(EntityType<? extends UrchinDart> type, Level level) {
 		super(type, level);
+		this.setBaseDamage(1.5D);
 	}
 
 	public UrchinDart(LivingEntity shooter, Level level) {
-		super(CREntities.URCHIN_DART.get(), shooter, level);
+		super(CREntities.URCHIN_DART.get(), shooter, level, new ItemStack(CRItems.URCHIN_DART.get()), null);
+		this.setBaseDamage(1.5D);
 	}
 
-	@Override
-	public double getBaseDamage() {
-		return 1.5D;
-	}
 
 	@Override
 	public void doPostHurtEffects(@NotNull LivingEntity target) {
@@ -40,14 +38,14 @@ public class UrchinDart extends AbstractArrow {
 	}
 
 	@Override
-	public @NotNull ItemStack getPickupItem() {
+	public @NotNull ItemStack getDefaultPickupItem() {
 		return new ItemStack(CRItems.URCHIN_DART.get());
 	}
 
 	@Nullable
 	@Override
 	public ItemStack getPickResult() {
-		return this.getPickupItem();
+		return this.getDefaultPickupItem();
 	}
 
 	@Override

@@ -7,7 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 
 public class CREntityTags {
-	// Forge
+	// Common tags
 
 	// Collector's Reap
 	public static final TagKey<EntityType<?>> CORROSION_IMMUNE = cr("corrosion_immune");

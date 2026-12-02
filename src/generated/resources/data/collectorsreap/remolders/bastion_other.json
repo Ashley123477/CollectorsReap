@@ -1,0 +1,30 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "pools[0].entries[]",
+    "value": {
+      "type": "minecraft:item",
+      "conditions": [
+        {
+          "condition": "collectorsreap:enabled",
+          "item": "pomegranate_slice"
+        }
+      ],
+      "functions": [
+        {
+          "add": false,
+          "count": {
+            "type": "minecraft:uniform",
+            "max": 16.0,
+            "min": 6.0
+          },
+          "function": "minecraft:set_count"
+        }
+      ],
+      "name": "collectorsreap:pomegranate_slice",
+      "weight": 10
+    }
+  },
+  "selector": "minecraft:loot_table/chests/bastion_other"
+}

@@ -10,13 +10,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class StygianPomegranateItem extends CompatConsumable {
 	public StygianPomegranateItem(Properties properties) {
-		super(properties, false, true, 1F, Modid.MND);
+		super(properties.rarity(Rarity.RARE), false, true, 1F, Modid.MND);
 	}
 
-	@Override
-	public @NotNull Rarity getRarity(@NotNull ItemStack stack) {
-		return Rarity.RARE;
-	}
 
 	@Override
 	public void affectConsumer(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity consumer) {

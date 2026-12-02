@@ -1,5 +1,5 @@
 {
-  "parent": "farmersdelight:block/pie",
+  "parent": "farmersdelight:block/template_pie",
   "textures": {
     "bottom": "collectorsreap:block/lime_pie_bottom",
     "particle": "collectorsreap:block/lime_pie_top",

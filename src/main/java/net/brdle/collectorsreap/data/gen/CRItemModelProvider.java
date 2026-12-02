@@ -10,9 +10,9 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class CRItemModelProvider extends BlueprintItemModelProvider {
 	public CRItemModelProvider(final PackOutput output, final ExistingFileHelper helper) {
@@ -330,23 +330,23 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 		this.generatedItem(CRItems.TIGER_PRAWN_ROE);
 	}
 
-	private void blockItem(RegistryObject<Block> block, String path) {
-		this.getBuilder(BlueprintBlockStateProvider.name(block.get())).parent(new ModelFile.UncheckedModelFile(new ResourceLocation(this.modid, "block/" + path)));
+	private void blockItem(DeferredHolder<Block, Block> block, String path) {
+		this.getBuilder(BlueprintBlockStateProvider.name(block.get())).parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath(this.modid, "block/" + path)));
 	}
 
-	private void flatBlock(RegistryObject<?> blockItem, String blockPath) {
+	private void flatBlock(DeferredHolder<?, ?> blockItem, String blockPath) {
 		this.withExistingParent(Util.name(blockItem), "item/generated").texture("layer0", resourceBlock(blockPath));
 	}
 
-	private void flatBlock(RegistryObject<?> blockItem) {
+	private void flatBlock(DeferredHolder<?, ?> blockItem) {
 		this.withExistingParent(Util.name(blockItem), "item/generated").texture("layer0", resourceBlock(Util.name(blockItem)));
 	}
 
-	private void chest(RegistryObject<?> chestItem) {
+	private void chest(DeferredHolder<?, ?> chestItem) {
 		this.withExistingParent(Util.name(chestItem), "blueprint:item/template_chest");
 	}
 
-	private void strawBrush(RegistryObject<?> brushItem) {
+	private void strawBrush(DeferredHolder<?, ?> brushItem) {
 		this.withExistingParent(Util.name(brushItem), mcLoc("item/handheld"))
 			.texture("layer0", modLoc("item/straw_brush"))
 			.override()
@@ -357,7 +357,7 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 			).end();
 	}
 
-	private void otherTexture(RegistryObject<? extends ItemLike> item, RegistryObject<? extends ItemLike> textureItem) {
+	private void otherTexture(DeferredHolder<? extends ItemLike, ?> item, DeferredHolder<? extends ItemLike, ?> textureItem) {
 		this.item(item, Util.name(textureItem), "generated");
 	}
 
@@ -365,7 +365,7 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 		return Util.cr("item/" + path);
 	}
 
-	public static ResourceLocation resourceItem(RegistryObject<?> item) {
+	public static ResourceLocation resourceItem(DeferredHolder<?, ?> item) {
 		return resourceItem(item.getId().getPath());
 	}
 
@@ -373,7 +373,7 @@ public class CRItemModelProvider extends BlueprintItemModelProvider {
 		return Util.cr("block/" + path);
 	}
 
-	public static ResourceLocation resourceBlock(RegistryObject<?> block) {
+	public static ResourceLocation resourceBlock(DeferredHolder<?, ?> block) {
 		return resourceBlock(block.getId().getPath());
 	}
 }

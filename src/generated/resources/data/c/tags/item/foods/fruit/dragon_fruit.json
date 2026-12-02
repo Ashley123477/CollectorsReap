@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:foods/fruit/dragonfruit",
+    {
+      "id": "#c:foods/dragon_fruit",
+      "required": false
+    }
+  ]
+}

@@ -23,6 +23,12 @@
     },
     "age=4,half=upper": {
       "model": "collectorsreap:block/pomegranate_bush_upper_stage4"
+    },
+    "age=0,half=upper": {
+      "model": "collectorsreap:block/pomegranate_bush_stage0"
+    },
+    "age=1,half=upper": {
+      "model": "collectorsreap:block/pomegranate_bush_stage1"
     }
   }
 }

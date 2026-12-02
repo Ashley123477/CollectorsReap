@@ -3,7 +3,7 @@ package net.brdle.collectorsreap.compat;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import net.brdle.collectorsreap.CollectorsReap;
@@ -17,10 +17,10 @@ import net.brdle.collectorsreap.proxy.CommonProxy;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import javax.annotation.ParametersAreNonnullByDefault;
 import org.jetbrains.annotations.NotNull;
 
@@ -69,13 +69,13 @@ public class JEIPlugin implements IModPlugin {
 		if (!CommonProxy.getHiddenItems().isEmpty()) {
 			manager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,
 				CommonProxy.getHiddenItems().stream()
-					.map(RegistryObject::get)
+					.map(DeferredHolder::get)
 					.map(ItemStack::new)
 					.toList()
 			);
 		}
 		if (!hiddenFluids.isEmpty()) {
-			manager.removeIngredientsAtRuntime(ForgeTypes.FLUID_STACK, hiddenFluids);
+			manager.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, hiddenFluids);
 		}
 
 		// Portobello

@@ -49,8 +49,8 @@ public class PlatinumBassModel extends HierarchicalModel<PlatinumBass> {
 	}
 
 	@Override
-	public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-		this.body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+	public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
+		this.body.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
 	}
 
 	@Override

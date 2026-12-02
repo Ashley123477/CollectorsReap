@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.PlantType;
+
 import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
@@ -39,10 +39,6 @@ public class PomegranateBushBlock extends FruitBushBlock {
 		return super.mayPlaceOn(state, level, pos) || state.is(CRBlockTags.POMEGRANATE_FAST_ON);
 	}
 
-	@Override
-	public PlantType getPlantType(BlockGetter level, BlockPos pos) {
-		return PlantType.NETHER;
-	}
 
 	@SuppressWarnings("deprecation")
 	@Override
@@ -81,15 +77,13 @@ public class PomegranateBushBlock extends FruitBushBlock {
 
 	@Override
 	public boolean isRandomlyTicking(@NotNull BlockState state) {
-		return (
-			!(CRConfig.POMEGRANATE_POLLINATION.get() && state.getValue(this.getAgeProperty()) >= this.getMaxAge() - 1) &&
-			super.isRandomlyTicking(state)
-		);
+		return super.isRandomlyTicking(state);
 	}
 
 	// Can receive boost from Nether or block below.
 	@Override
 	public void randomTick(@NotNull BlockState state, @NotNull ServerLevel server, @NotNull BlockPos pos, @NotNull RandomSource random) {
+		if (CRConfig.POMEGRANATE_POLLINATION.get() && state.getValue(this.getAgeProperty()) >= this.getMaxAge() - 1 && server.dimension() != Level.NETHER) return;
 		int growthRate = (server.getBlockState(pos.below()).is(CRBlockTags.POMEGRANATE_FAST_ON)) ? 8 : 12;
 		if (server.dimension() == Level.NETHER) {
 			growthRate -= 4;

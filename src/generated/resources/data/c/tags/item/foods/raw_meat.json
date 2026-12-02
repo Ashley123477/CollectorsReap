@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:raw_clam",
+    "#c:raw_prawn",
+    "#c:raw_urchin",
+    {
+      "id": "#c:raw_crab_meat",
+      "required": false
+    }
+  ]
+}

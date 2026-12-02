@@ -5,6 +5,7 @@ bin
 .metadata
 .classpath
 .project
+eclipse
 
 # idea
 out
@@ -17,9 +18,25 @@ out
 build
 .gradle
 
-# other
-eclipse
+# runs and logs
 run
+run-*/
+logs/
+*.log
+
+# jars (the Gradle wrapper is kept)
+jars
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # Files from Forge MDK
 forge*changelog.txt
+
+# secrets and local settings
+.env
+.env.*
+*.local.*
+local.properties
+
+# Never commit executables
+*.exe

@@ -64,14 +64,12 @@ public class LimeBushBlock extends FruitBushBlock {
 
 	@Override
 	public boolean isRandomlyTicking(@NotNull BlockState state) {
-		return (
-			!(CRConfig.LIME_POLLINATION.get() && state.getValue(this.getAgeProperty()) >= this.getMaxAge() - 1) &&
-			super.isRandomlyTicking(state)
-		);
+		return super.isRandomlyTicking(state);
 	}
 
 	@Override
 	public void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+		if (CRConfig.LIME_POLLINATION.get() && state.getValue(this.getAgeProperty()) >= this.getMaxAge() - 1) return;
 		if (level.getRawBrightness(pos.above().above(), 0) >= 9 && random.nextInt(9) == 0) {
 			this.grow(level, state, pos, 1);
 		}

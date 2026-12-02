@@ -1,0 +1,35 @@
+{
+  "molding": "json",
+  "remolder": [
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "lucuma_sapling"
+          }
+        ],
+        "name": "collectorsreap:lucuma_sapling",
+        "weight": 4
+      }
+    },
+    {
+      "type": "add",
+      "target": "pools[0].entries[]",
+      "value": {
+        "type": "minecraft:item",
+        "conditions": [
+          {
+            "condition": "collectorsreap:enabled",
+            "item": "gilded_lucuma"
+          }
+        ],
+        "name": "collectorsreap:gilded_lucuma"
+      }
+    }
+  ],
+  "selector": "minecraft:loot_table/chests/ancient_city"
+}

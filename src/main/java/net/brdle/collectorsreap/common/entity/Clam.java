@@ -15,7 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,9 +43,9 @@ public class Clam extends WaterGroundCreature {
 	}
 
 	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(VARIANT, 0);
+	protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(VARIANT, 0);
 	}
 
 	@Override
@@ -62,18 +62,16 @@ public class Clam extends WaterGroundCreature {
 
 	@Override
 	public void saveToBucketTag(ItemStack bucket) {
-		CompoundTag nbt = bucket.getOrCreateTag();
-		nbt.putInt("Variant", this.getVariant());
-		nbt.putFloat("Health", this.getHealth());
+		net.minecraft.world.entity.animal.Bucketable.saveDefaultDataToBucketTag(this, bucket);
+		net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, bucket, nbt ->
+			nbt.putInt("Variant", this.getVariant()));
 	}
 
 	@Override
 	public void loadFromBucketTag(CompoundTag nbt) {
+		net.minecraft.world.entity.animal.Bucketable.loadDefaultDataFromBucketTag(this, nbt);
 		if (nbt.contains("Variant")) {
-			this.setVariant(nbt.getInt("Variant"));
-		}
-		if (nbt.contains("Health", 99)) {
-			this.setHealth(nbt.getFloat("Health"));
+			this.setVariant(Mth.clamp(nbt.getInt("Variant"), 0, VARIANTS - 1));
 		}
 	}
 
@@ -88,16 +86,10 @@ public class Clam extends WaterGroundCreature {
 	}
 
 	@Override
-	public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag dataTag) {
-		if (dataTag == null) {
-			setVariant(getRandom().nextInt(VARIANTS));
-		} else if (dataTag.contains("Variant", 3)) {
-			this.setVariant(dataTag.getInt("Variant"));
-		} else if (dataTag.contains("Health", 99)) {
-			this.setHealth(dataTag.getFloat("Health"));
-		}
+	public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+		setVariant(getRandom().nextInt(VARIANTS));
 		this.setXRot(this.getRandom().nextFloat());
-		return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn, dataTag);
+		return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
 	}
 
 	@Override
@@ -108,7 +100,7 @@ public class Clam extends WaterGroundCreature {
 	@Override
 	public void aiStep() {
 		if (this.isInWater() && !this.onGround()) {
-			this.sinkInFluid(ForgeMod.WATER_TYPE.get());
+			this.sinkInFluid(NeoForgeMod.WATER_TYPE.value());
 		}
 		super.aiStep();
 	}

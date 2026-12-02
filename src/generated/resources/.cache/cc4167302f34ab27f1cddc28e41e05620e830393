@@ -1,4 +1,6 @@
-// 1.20.1	2026-05-23T22:39:54.2451572	Tags for minecraft:entity_type mod id collectorsreap
-ddd907b6cb1b03c93f42247088b1f1fa5a81084f data/collectorsreap/tags/entity_types/involatile.json
-01c3f5cebabec10bf259b13ce1d6ce40be8bda20 data/collectorsreap/tags/entity_types/volatility_immune.json
-cc85023075ea714ad81b0001edc14edeb2203f97 data/letfishlove/tags/entity_types/breedable_fish.json
+// 1.21.1	2026-11-23T21:41:09.8650023	Tags for minecraft:entity_type mod id collectorsreap
+ddd907b6cb1b03c93f42247088b1f1fa5a81084f data/collectorsreap/tags/entity_type/involatile.json
+01c3f5cebabec10bf259b13ce1d6ce40be8bda20 data/collectorsreap/tags/entity_type/volatility_immune.json
+cc85023075ea714ad81b0001edc14edeb2203f97 data/letfishlove/tags/entity_type/breedable_fish.json
+5242ecb5b55aa411c2c6fd459033ffd276d98e70 data/minecraft/tags/entity_type/arthropod.json
+5242ecb5b55aa411c2c6fd459033ffd276d98e70 data/minecraft/tags/entity_type/sensitive_to_bane_of_arthropods.json

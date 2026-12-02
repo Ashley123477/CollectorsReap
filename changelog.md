@@ -1,5 +1,49 @@
-## Version History
+# Changelog
+## Bug fixes — 1.21.1-1.5.7
+- Fixed the access transformer not being applied outside the development environment.
+- Chieftain Crabs now attack when angered, stay angry after a world reload, and count as arthropods for Bane of Arthropods.
+- Bucketed Chieftain Crabs and Clams now keep their name and other details when released.
+- Urchin Darts now deal their intended damage.
+- Shimmering Pearls now teleport the thrower when they hit a mob.
+- Corrosion now damages weapons and tridents according to its level, and fully corroded tridents break properly.
+- Limbo Brew now keeps infinite effects infinite and keeps each effect's icon and particle settings.
+- Budding Dragon Fruit now grows into a Dragon Fruit vine reliably.
+- Tall bushes no longer leave a floating or orphaned half when stunted with an axe or when the top is broken.
+- Portobello mushrooms and colonies now follow soil placement rules correctly.
+- Effect candle cakes now break when the block beneath them is removed.
+- All Urchin Test blocks now share the same hardness and blast resistance.
+- Lucuma cabinets, ladders, bookshelves and boards work as furnace fuel again.
+- Optional-mod recipes are now skipped instead of erroring when another mod changes its recipe conditions.
+- Lucuma Furnace Boats and Large Lucuma Boats are now hidden when Boatload is not installed.
+- Fixed client-only data generation code being registered on dedicated servers.
+- Miner's Delight now loads before Collector's Reap when installed.
+### Requirements
+- NeoForge 21.1.257+
+- Farmer’s Delight 1.3.4+
+- Blueprint 8.2.0+
+- Java 21
+### Known limitations
+- Legacy Nirvana enhanced-gummy and fish-roe mechanics are not implemented.
+- Farmer’s Respite, Nirvana, Let Fish Love, and Let More Fish Love integrations are unverified.
+- Forge 1.20.1 world migration is not guaranteed.
+## Initial unofficial NeoForge release — 1.21.1-1.5.6
+- Ported Collector’s Reap to Minecraft 1.21.1 and NeoForge.
+- Updated item data, entity buckets, recipes, loot tables, world generation, and event handling.
+- Migrated resources and common tags to Minecraft 1.21 conventions.
+- Updated compatibility data for Brewin’ and Chewin’, Create, Woodworks, Botany Pots, and Miner’s Delight.
+- Updated food and ingredient tags for Farmer’s Delight and supported addons.
+- Preserved the original MIT license and credits.
+### Requirements
+- NeoForge 21.1.257+
+- Farmer’s Delight 1.3.4+
+- Blueprint 8.2.0+
+- Java 21
+### Known limitations
+- Legacy Nirvana enhanced-gummy and fish-roe mechanics are not implemented.
+- Farmer’s Respite, Nirvana, Let Fish Love, and Let More Fish Love integrations are unverified.
+- Forge 1.20.1 world migration is not guaranteed.
 
+## Original Collector's Reap history (Forge, 1.20.1 and older)
 
 # 1.5.6
 

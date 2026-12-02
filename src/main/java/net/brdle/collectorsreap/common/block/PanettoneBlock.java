@@ -33,11 +33,11 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.tags.ITagManager;
-import vectorwing.farmersdelight.common.tag.ForgeTags;
+import net.neoforged.neoforge.event.EventHooks;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+
+import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import java.util.List;
 import java.util.function.Supplier;
@@ -84,10 +84,18 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
-	public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+ public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+  InteractionResult outcome = useLegacy(state, level, pos, player, hand, hit);
+  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ }
+ @Override
+ public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, InteractionHand.MAIN_HAND, hit);
+ }
+ public InteractionResult useLegacy(@NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
 		ItemStack heldStack = player.getItemInHand(hand);
 		if (level.isClientSide()) {
-			if (heldStack.is(ForgeTags.TOOLS_KNIVES)) {
+			if (heldStack.is(CommonTags.Items.TOOLS_KNIFE)) {
 				return cutSlice(level, pos, state, player);
 			}
 			if (this.consumeBite(level, pos, state, player) == InteractionResult.SUCCESS) {
@@ -97,7 +105,7 @@ public class PanettoneBlock extends Block {
 				return InteractionResult.CONSUME;
 			}
 		}
-		if (heldStack.is(ForgeTags.TOOLS_KNIVES)) {
+		if (heldStack.is(CommonTags.Items.TOOLS_KNIFE)) {
 			return cutSlice(level, pos, state, player);
 		}
 		return this.consumeBite(level, pos, state, player);
@@ -112,19 +120,19 @@ public class PanettoneBlock extends Block {
 		} else {
 			ItemStack sliceStack = this.getSliceItem();
 			ItemStack sliceCopy = sliceStack.copy();
-			FoodProperties sliceFood = sliceStack.getItem().getFoodProperties();
+			FoodProperties sliceFood = sliceStack.getFoodProperties(player);
 
-			player.getFoodData().eat(sliceStack.getItem(), sliceStack);
+			player.getFoodData().eat(sliceFood);
 			// Fire an event for food-tracking mods like Spice of Life, but ignore the result.
-			ForgeEventFactory.onItemUseFinish(player, sliceCopy, 0, ItemStack.EMPTY);
-			if (this.getSliceItem().getItem().isEdible() && sliceFood != null) {
-				for (Pair<MobEffectInstance, Float> pair : sliceFood.getEffects()) {
+			EventHooks.onItemUseFinish(player, sliceCopy, 0, ItemStack.EMPTY);
+			if (sliceFood != null) {
+				for (FoodProperties.PossibleEffect pair : sliceFood.effects()) {
 					if (
 						!level.isClientSide() &&
-						pair.getFirst() != null &&
-						level.getRandom().nextFloat() < pair.getSecond()
+						pair.effect() != null &&
+						level.getRandom().nextFloat() < pair.probability()
 					) {
-						player.addEffect(new MobEffectInstance(pair.getFirst()));
+						player.addEffect(new MobEffectInstance(pair.effect()));
 					}
 				}
 			}
@@ -185,7 +193,7 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
-	public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull PathComputationType type) {
+	public boolean isPathfindable(@NotNull BlockState state, @NotNull PathComputationType type) {
 		return false;
 	}
 
@@ -193,14 +201,12 @@ public class PanettoneBlock extends Block {
 		if (!consumer.level().isClientSide()) {
 			final int BUFF_LENGTH = CRConfig.PANETTONE_DURATION.get(); // Length in seconds
 			if (BUFF_LENGTH > 0) {
-				final IForgeRegistry<MobEffect> mobEffectRegistry = ForgeRegistries.MOB_EFFECTS;
-				final ITagManager<MobEffect> mobEffectTags = mobEffectRegistry.tags();
-				final List<MobEffect> buffs = mobEffectRegistry.getValues().stream()
+				final List<? extends net.minecraft.core.Holder<MobEffect>> buffs = BuiltInRegistries.MOB_EFFECT.holders()
 					.filter(effect -> (
-						!mobEffectTags.getTag(CRMobEffectTags.UNOBTAINABLE_FROM_PANETTONE).contains(effect) &&
+						!effect.is(CRMobEffectTags.UNOBTAINABLE_FROM_PANETTONE) &&
 						!consumer.hasEffect(effect) &&
-						effect.isBeneficial() &&
-						!effect.isInstantenous()
+						effect.value().isBeneficial() &&
+						!effect.value().isInstantenous()
 					)).toList();
 				if (buffs.isEmpty()) {
 					consumer.heal(1F);

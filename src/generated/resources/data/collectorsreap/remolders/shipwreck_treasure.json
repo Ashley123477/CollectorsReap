@@ -1,0 +1,30 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "pools[0].entries[]",
+    "value": {
+      "type": "minecraft:item",
+      "conditions": [
+        {
+          "condition": "collectorsreap:enabled",
+          "item": "lunar_pearl"
+        }
+      ],
+      "functions": [
+        {
+          "add": false,
+          "count": {
+            "type": "minecraft:uniform",
+            "max": 8.0,
+            "min": 4.0
+          },
+          "function": "minecraft:set_count"
+        }
+      ],
+      "name": "collectorsreap:lunar_pearl",
+      "weight": 14
+    }
+  },
+  "selector": "minecraft:loot_table/chests/shipwreck_treasure"
+}
