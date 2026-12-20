@@ -49,6 +49,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class CRBlockModelProvider extends ModelProvider {
 	private static final TextureSlot INNER = TextureSlot.create("inner");
+	private static final TextureSlot[] CAKE_SLOTS = {TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE, TextureSlot.PARTICLE};
+	private static final TextureSlot[] CAKE_INNER_SLOTS = {TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE, TextureSlot.PARTICLE, INNER};
+	private static final TextureSlot[] CAKE_INSIDE_SLOTS = {TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE, TextureSlot.PARTICLE, TextureSlot.INSIDE};
 	private static final int FOLIAGE_TINT = -12012264;
 	private static final List<String> SLOT_POSITIONS = List.of("top_left", "top_right", "mid_left", "mid_right", "bottom_left", "bottom_right");
 
@@ -256,7 +259,7 @@ public class CRBlockModelProvider extends ModelProvider {
 				if (bites > 0) {
 					mapping.put(INNER, block(name + "_inner"));
 				}
-				return BlockModelGenerators.plainVariant(template(Util.rl(FarmersDelight.MODID, "block/template_pie" + suffix))
+				return BlockModelGenerators.plainVariant(template(Util.rl(FarmersDelight.MODID, "block/template_pie" + suffix), bites > 0 ? CAKE_INNER_SLOTS : CAKE_SLOTS)
 					.create(modelId(name + suffix), mapping, this.gen.modelOutput));
 			}))
 			.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
@@ -274,7 +277,7 @@ public class CRBlockModelProvider extends ModelProvider {
 			if (bites > 0) {
 				mapping.put(TextureSlot.INSIDE, block(name + "_inner"));
 			}
-			return BlockModelGenerators.plainVariant(template(Identifier.withDefaultNamespace("block/cake" + suffix))
+			return BlockModelGenerators.plainVariant(template(Identifier.withDefaultNamespace("block/cake" + suffix), bites > 0 ? CAKE_INSIDE_SLOTS : CAKE_SLOTS)
 				.create(modelId(name + suffix), mapping, this.gen.modelOutput));
 		})));
 	}
@@ -282,7 +285,8 @@ public class CRBlockModelProvider extends ModelProvider {
 	private void candleCakeBlock(String name, String cakeName) {
 		Block block = BuiltInRegistries.BLOCK.getValue(Util.cr(name));
 		String candle = name.replace("_" + cakeName, "");
-		ModelTemplate candleTemplate = template(Identifier.withDefaultNamespace("block/template_cake_with_candle"));
+		ModelTemplate candleTemplate = template(Identifier.withDefaultNamespace("block/template_cake_with_candle"),
+			TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.SIDE, TextureSlot.PARTICLE, TextureSlot.CANDLE);
 		this.gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(AbstractCandleBlock.LIT).generate(lit -> {
 			String suffix = lit ? "_lit" : "";
 			TextureMapping mapping = new TextureMapping()
