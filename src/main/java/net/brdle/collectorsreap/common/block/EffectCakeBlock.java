@@ -35,11 +35,14 @@ public class EffectCakeBlock extends CakeBlock {
 	}
 
 	public static void addEatEffect(ItemStack pFood, Level pLevel, Player p) {
-		Item item = pFood.getItem();
-		if (pFood.getFoodProperties(p) != null) {
-			for (net.minecraft.world.food.FoodProperties.PossibleEffect pair : Objects.requireNonNull(pFood.getFoodProperties(p)).effects()) {
-				if (!pLevel.isClientSide && pair.effect() != null && pLevel.random.nextFloat() < pair.probability()) {
-					p.addEffect(new MobEffectInstance(pair.effect()));
+		net.minecraft.world.item.component.Consumable consumable = pFood.get(net.minecraft.core.component.DataComponents.CONSUMABLE);
+		if (consumable != null && !pLevel.isClientSide()) {
+			for (net.minecraft.world.item.consume_effects.ConsumeEffect effect : consumable.onConsumeEffects()) {
+				if (effect instanceof net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect statusEffects
+					&& pLevel.getRandom().nextFloat() < statusEffects.probability()) {
+					for (MobEffectInstance instance : statusEffects.effects()) {
+						p.addEffect(new MobEffectInstance(instance));
+					}
 				}
 			}
 		}
@@ -50,9 +53,8 @@ public class EffectCakeBlock extends CakeBlock {
 	}
 
 	@Override
- public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
-  InteractionResult outcome = useLegacy(state, level, pos, player, hand, result);
-  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ public InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+  return useLegacy(state, level, pos, player, hand, result);
  }
  @Override
  public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -102,7 +104,7 @@ public class EffectCakeBlock extends CakeBlock {
 		player.awardStat(Stats.EAT_CAKE_SLICE);
 		Item slice = this.getSlice();
 		ItemStack sliceStack = slice.getDefaultInstance();
-		player.getFoodData().eat(java.util.Objects.requireNonNull(sliceStack.getFoodProperties(player)));
+		player.getFoodData().eat(java.util.Objects.requireNonNull(sliceStack.get(net.minecraft.core.component.DataComponents.FOOD)));
 		EffectCakeBlock.addEatEffect(sliceStack, level, player);
 		level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
 		int bites = state.getValue(BITES);

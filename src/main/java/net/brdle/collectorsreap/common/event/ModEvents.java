@@ -18,6 +18,11 @@ public class ModEvents {
 		event.modify(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(), CRBlocks.LUCUMA_CABINET.get());
 	}
 	@SubscribeEvent
+	public void registerCauldronDispatchers(net.neoforged.neoforge.event.RegisterCauldronInteractionEvent.Dispatcher event) {
+		CRCauldronInteractions.registerDispatchers(event);
+	}
+
+	@SubscribeEvent
 	public void setup(final FMLCommonSetupEvent event) {
 		event.enqueueWork(this::registerCompostables);
 		event.enqueueWork(() -> {

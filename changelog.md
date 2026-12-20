@@ -1,4 +1,23 @@
 # Changelog
+## Port to Minecraft 26.1.2 (26.1.2-1.5.7)
+- Ported Collector's Reap to Minecraft 26.1.2 and NeoForge 26.1.2. The content is the same as 1.21.1-1.5.7.
+- Blueprint is no longer required. It has no 26.1 build, so the lucuma wood set (signs, hanging signs, chests, trapped chests, boats, chest boats, beehive, chiseled bookshelf, leaf pile and stripping) now runs on the mod's own code.
+- Some ids changed because of this. Existing worlds are converted when Blueprint is not installed:
+  - Lucuma chests and trapped chests now use the block entities `collectorsreap:chest` and `collectorsreap:trapped_chest` (were `blueprint:chest` and `blueprint:trapped_chest`).
+  - Lucuma signs, hanging signs, beehives and chiseled bookshelves now use the vanilla block entities (were `blueprint:sign`, `blueprint:hanging_sign`, `blueprint:beehive` and `blueprint:chiseled_bookshelf`).
+  - Lucuma boats and chest boats are now the entities `collectorsreap:lucuma_boat` and `collectorsreap:lucuma_chest_boat` (were `blueprint:boat` and `blueprint:chest_boat`).
+  - Sign text saved by Blueprint signs in 1.21.1 is converted to the new text format when the chunk loads.
+- Integrations that need code from mods without a 26.1 build are off for now: Boatload (furnace and large lucuma boats are placeholders), Neapolitan (ice cream sound, milkshake cauldrons, effects), Woodworks and Brewin' and Chewin' (drinks are placeholders). Their recipes and tags stay and load once those mods update.
+- Extra chest, archaeology and fishing loot is now added on top of the normal loot instead of replacing one of its rolls. The chances are about the same as before.
+- Wandering trader trades are now data driven. The config options still apply and are checked when the data pack loads.
+- Tag changes: lucuma tall plants are in `minecraft:flowers` (`minecraft:tall_flowers` no longer exists), and mushroom soil uses `#minecraft:overrides_mushroom_light_requirement`.
+- Spawn eggs now have their own textures, made from their old colours.
+- Cooking pot recipe unlock advancements moved from `advancement/recipes/food/food/` to `advancement/recipes/food/`, and crab noodles now has one.
+- Nether's Delight compat needs Nether's Delight 4.0 or newer, and the raw strider entry now points at its `nethersdelight:raw_strider` item tag.
+### Requirements
+- NeoForge 26.1.2.130+
+- Farmer's Delight 26.1.2-1.3.4+
+- Java 25
 ## Bug fixes — 1.21.1-1.5.7
 - Fixed the access transformer not being applied outside the development environment.
 - Chieftain Crabs now attack when angered, stay angry after a world reload, and count as arthropods for Bane of Arthropods.

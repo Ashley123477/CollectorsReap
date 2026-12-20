@@ -13,15 +13,12 @@
   "category": "redstone",
   "group": "wooden_pressure_plate",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_planks"
-    }
+    "#": "collectorsreap:lucuma_planks"
   },
   "pattern": [
     "##"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_pressure_plate"
   }
 }

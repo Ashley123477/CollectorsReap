@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "portobello"
+    }
+  ],
+  "wants": {
+    "count": 4,
+    "id": "minecraft:brown_mushroom"
+  },
+  "gives": {
+    "id": "collectorsreap:portobello"
+  },
+  "max_uses": 10,
+  "xp": 1,
+  "reputation_discount": 1.0
+}

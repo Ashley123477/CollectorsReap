@@ -13,9 +13,7 @@
   "category": "redstone",
   "group": "wooden_trapdoor",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_planks"
-    }
+    "#": "collectorsreap:lucuma_planks"
   },
   "pattern": [
     "###",

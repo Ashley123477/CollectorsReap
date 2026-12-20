@@ -1,8 +1,13 @@
 {
   "parent": "minecraft:block/frogspawn",
-  "render_type": "minecraft:translucent",
   "textures": {
-    "particle": "collectorsreap:block/platinum_bass_roe_block",
-    "texture": "collectorsreap:block/platinum_bass_roe_block"
+    "particle": {
+      "force_translucent": true,
+      "sprite": "collectorsreap:block/platinum_bass_roe_block"
+    },
+    "texture": {
+      "force_translucent": true,
+      "sprite": "collectorsreap:block/platinum_bass_roe_block"
+    }
   }
 }

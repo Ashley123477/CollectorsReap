@@ -12,15 +12,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "tag": "c:crops/grain"
-    },
-    {
-      "tag": "c:crops/grain"
-    }
+    "#c:foods/fruit/lime",
+    "#c:crops/grain",
+    "#c:crops/grain"
   ],
   "result": {
     "count": 8,

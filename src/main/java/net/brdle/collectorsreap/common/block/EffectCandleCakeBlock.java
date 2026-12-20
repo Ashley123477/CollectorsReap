@@ -1,5 +1,7 @@
 package net.brdle.collectorsreap.common.block;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 import net.minecraft.core.BlockPos;
@@ -85,9 +87,8 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
- public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
-  InteractionResult outcome = useLegacy(state, level, pos, player, hand, result);
-  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ public InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+  return useLegacy(state, level, pos, player, hand, result);
  }
  @Override
  public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -98,7 +99,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 		if (!itemstack.is(Items.FLINT_AND_STEEL) && !itemstack.is(Items.FIRE_CHARGE)) {
 			if (candleHit(result) && player.getItemInHand(hand).isEmpty() && state.getValue(LIT)) {
 				extinguish(player, state, level, pos);
-				return InteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.SUCCESS;
 			}
 			if (itemstack.is(CommonTags.Items.TOOLS_KNIFE)) {
 				return cutSlice(level, pos, state, player);
@@ -118,7 +119,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 		player.awardStat(Stats.EAT_CAKE_SLICE);
 		Item slice = this.getCake().getSlice();
 		ItemStack sliceStack = slice.getDefaultInstance();
-		player.getFoodData().eat(java.util.Objects.requireNonNull(sliceStack.getFoodProperties(player)));
+		player.getFoodData().eat(java.util.Objects.requireNonNull(sliceStack.get(net.minecraft.core.component.DataComponents.FOOD)));
 		EffectCakeBlock.addEatEffect(sliceStack, level, player);
 		level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
 		level.setBlock(pos, this.getCake().defaultBlockState().setValue(EffectCakeBlock.BITES, 1), 3);
@@ -144,7 +145,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState) {
+	public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader pLevel, @NotNull BlockPos pPos, @NotNull BlockState pState, boolean includeData) {
 		return this.getCake().getSlice().getDefaultInstance();
 	}
 
@@ -156,8 +157,8 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 	 */
 	@SuppressWarnings("deprecation")
 	@Override
-	public @NotNull BlockState updateShape(@NotNull BlockState pState, @NotNull Direction pDirection, @NotNull BlockState pNeighborState, @NotNull LevelAccessor pLevel, @NotNull BlockPos pCurrentPos, @NotNull BlockPos pNeighborPos) {
-		return pDirection == Direction.DOWN && !pState.canSurvive(pLevel, pCurrentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(pState, pDirection, pNeighborState, pLevel, pCurrentPos, pNeighborPos);
+	public @NotNull BlockState updateShape(@NotNull BlockState pState, @NotNull LevelReader pLevel, @NotNull ScheduledTickAccess ticks, @NotNull BlockPos pCurrentPos, @NotNull Direction pDirection, @NotNull BlockPos pNeighborPos, @NotNull BlockState pNeighborState, @NotNull RandomSource random) {
+		return pDirection == Direction.DOWN && !pState.canSurvive(pLevel, pCurrentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(pState, pLevel, ticks, pCurrentPos, pDirection, pNeighborPos, pNeighborState, random);
 	}
 
 	@SuppressWarnings("deprecation")
@@ -174,7 +175,7 @@ public class EffectCandleCakeBlock extends AbstractCandleBlock {
 	@SuppressWarnings("deprecation")
 	@Deprecated
 	@Override
-	public int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+	public int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Direction direction) {
 		return CakeBlock.FULL_CAKE_SIGNAL;
 	}
 

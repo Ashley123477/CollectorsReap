@@ -9,12 +9,9 @@
   "category": "misc",
   "group": "light_blue_dye",
   "ingredients": [
-    {
-      "item": "collectorsreap:moontear"
-    }
+    "collectorsreap:moontear"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:light_blue_dye"
   }
 }

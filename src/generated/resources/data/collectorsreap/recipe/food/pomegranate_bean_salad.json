@@ -19,24 +19,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "neapolitan:roasted_adzuki_beans"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "#c:foods/fruit/pomegranate",
+    "#neapolitan:roasted_adzuki_beans",
+    "#c:foods/tomato",
+    "#c:foods/onion",
+    "minecraft:bowl"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_bean_salad"
   }
 }

@@ -1,20 +1,20 @@
 package net.brdle.collectorsreap.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.brdle.collectorsreap.client.animation.ClamAnimation;
-import net.brdle.collectorsreap.common.entity.Clam;
-import net.minecraft.client.model.HierarchicalModel;
+import net.brdle.collectorsreap.client.renderer.state.ClamRenderState;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import org.jetbrains.annotations.NotNull;
 
-public class ClamModel extends HierarchicalModel<Clam> {
-	private final ModelPart Main;
+public class ClamModel extends EntityModel<ClamRenderState> {
+	private final KeyframeAnimation idleAnimation;
 
 	public ClamModel(ModelPart root) {
-		this.Main = root.getChild("Main");
+		super(root);
+		this.idleAnimation = ClamAnimation.CLAM_IDLE.bake(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -31,18 +31,8 @@ public class ClamModel extends HierarchicalModel<Clam> {
 	}
 
 	@Override
-	public void setupAnim(@NotNull Clam entity, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(entity.openAnimationState, ClamAnimation.CLAM_IDLE, age);
-	}
-
-	@Override
-	public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		this.root().render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-	}
-
-	@Override
-	public @NotNull ModelPart root() {
-		return this.Main;
+	public void setupAnim(@NotNull ClamRenderState state) {
+		super.setupAnim(state);
+		this.idleAnimation.apply(state.openAnimationState, state.ageInTicks);
 	}
 }

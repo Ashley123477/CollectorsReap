@@ -1,5 +1,6 @@
 package net.brdle.collectorsreap.common.event;
 
+import net.brdle.collectorsreap.common.registry.CRRegistries;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.item.CRItems;
@@ -22,7 +23,7 @@ public class CRCreativeTab {
 			.title(Component.translatable("itemGroup." + CollectorsReap.MODID))
 			.icon(() -> Util.getStack(CRItems.POMEGRANATE))
 			.displayItems((params, output) ->
-				CRItems.HELPER.getDeferredRegister().getEntries().stream()
+				CRRegistries.ITEMS.getEntries().stream()
 					.filter(DeferredHolder::isBound)
 					.filter(object -> !CommonProxy.getHiddenItems().contains(object))
 					.map(DeferredHolder::get)

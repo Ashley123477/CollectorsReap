@@ -12,7 +12,8 @@ public class CRLootTableProvider extends LootTableProvider {
 	public CRLootTableProvider(PackOutput output, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> lookup) {
 		super(output, Collections.emptySet(), ImmutableList.of(
 			new LootTableProvider.SubProviderEntry(CRBlockLoot::new, LootContextParamSets.BLOCK),
-			new LootTableProvider.SubProviderEntry(CREntityLoot::new, LootContextParamSets.ENTITY)
+			new LootTableProvider.SubProviderEntry(CREntityLoot::new, LootContextParamSets.ENTITY),
+			new LootTableProvider.SubProviderEntry(CRLootModifierProvider.Injects::new, LootContextParamSets.ALL_PARAMS)
 		), lookup);
 	}
 }

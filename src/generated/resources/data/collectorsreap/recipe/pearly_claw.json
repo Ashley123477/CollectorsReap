@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "c": {
-      "item": "collectorsreap:chieftain_claw"
-    },
-    "h": {
-      "item": "minecraft:heart_of_the_sea"
-    },
-    "p": {
-      "item": "collectorsreap:lunar_pearl"
-    }
+    "c": "collectorsreap:chieftain_claw",
+    "h": "minecraft:heart_of_the_sea",
+    "p": "collectorsreap:lunar_pearl"
   },
   "pattern": [
     " p ",
@@ -24,7 +18,6 @@
     " h "
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pearly_claw"
   }
 }

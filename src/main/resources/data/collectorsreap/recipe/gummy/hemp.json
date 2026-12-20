@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "nirvana:weed"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "nirvana:weed",
+    "minecraft:sugar",
+    "minecraft:honey_bottle",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "collectorsreap:hemp_gummy"
@@ -25,8 +17,8 @@
       "value": "hemp_gummy"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "nirvana:weed"
+      "type": "neoforge:registered",
+      "value": "nirvana:weed"
     }
   ]
 }

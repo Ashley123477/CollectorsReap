@@ -16,27 +16,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:cooked_prawn"
-    },
-    {
-      "item": "collectorsreap:lime_slice"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "#c:cooked_prawn",
+    "collectorsreap:lime_slice",
+    "#c:foods/cabbage",
+    "#c:foods/tomato",
+    "#c:foods/onion",
+    "minecraft:bowl"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:prawn_ceviche"
   }
 }

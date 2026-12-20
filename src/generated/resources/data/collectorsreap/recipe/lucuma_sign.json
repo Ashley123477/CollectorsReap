@@ -13,12 +13,8 @@
   "category": "misc",
   "group": "wooden_sign",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_planks"
-    },
-    "X": {
-      "tag": "c:rods/wooden"
-    }
+    "#": "collectorsreap:lucuma_planks",
+    "X": "#c:rods/wooden"
   },
   "pattern": [
     "###",

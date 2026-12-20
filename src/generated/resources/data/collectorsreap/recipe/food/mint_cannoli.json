@@ -31,21 +31,12 @@
   "type": "farmersdelight:cooking",
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "neapolitan:mint_leaves"
-    }
+    "#c:foods/dough",
+    "#c:cheese/mild/cream",
+    "minecraft:sugar",
+    "#neapolitan:mint_leaves"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:mint_cannoli"
   }
 }

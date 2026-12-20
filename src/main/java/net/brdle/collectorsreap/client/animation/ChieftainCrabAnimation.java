@@ -4,10 +4,7 @@ import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-@OnlyIn(Dist.CLIENT)
 public class ChieftainCrabAnimation {
 	public static final AnimationDefinition IDLE = AnimationDefinition.Builder.withLength(1.88f).looping()
 		.addAnimation("SmallClaw",
@@ -55,14 +52,6 @@ public class ChieftainCrabAnimation {
 				new Keyframe(1.44f, KeyframeAnimations.degreeVec(0f, 0f, 0f),
 					AnimationChannel.Interpolations.LINEAR))).build();
 	public static final AnimationDefinition WALK = AnimationDefinition.Builder.withLength(0.24f).looping()
-		.addAnimation("Main",
-			new AnimationChannel(AnimationChannel.Targets.POSITION,
-				new Keyframe(0f, KeyframeAnimations.posVec(0f, 0f, 0f),
-					AnimationChannel.Interpolations.LINEAR),
-				new Keyframe(0.12f, KeyframeAnimations.posVec(0f, -1f, 0f),
-					AnimationChannel.Interpolations.LINEAR),
-				new Keyframe(0.24f, KeyframeAnimations.posVec(0f, 0f, 0f),
-					AnimationChannel.Interpolations.LINEAR)))
 		.addAnimation("SmallClaw",
 			new AnimationChannel(AnimationChannel.Targets.ROTATION,
 				new Keyframe(0f, KeyframeAnimations.degreeVec(-15.82f, -12.36f, -76.77f),

@@ -12,21 +12,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "b": {
-      "tag": "c:foods/berry"
-    },
-    "c": {
-      "tag": "c:foods/fruit/citrus"
-    },
-    "d": {
-      "tag": "c:foods/dough"
-    },
-    "m": {
-      "tag": "c:drinks/milk"
-    },
-    "s": {
-      "item": "minecraft:sugar"
-    }
+    "b": "#c:foods/berry",
+    "c": "#c:foods/fruit/citrus",
+    "d": "#c:foods/dough",
+    "m": "#c:drinks/milk",
+    "s": "minecraft:sugar"
   },
   "pattern": [
     "bbb",
@@ -34,7 +24,6 @@
     "mds"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:panettone"
   }
 }

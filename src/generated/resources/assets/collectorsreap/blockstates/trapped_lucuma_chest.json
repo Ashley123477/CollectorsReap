@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "collectorsreap:block/lucuma_chest"
+      "model": "collectorsreap:block/trapped_lucuma_chest"
     }
   }
 }

@@ -1,5 +1,6 @@
 package net.brdle.collectorsreap.common.config;
 
+import net.brdle.collectorsreap.common.registry.CRRegistries;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.minecraft.world.item.Item;
@@ -68,7 +69,7 @@ public class CRConfig {
 
 		ITEM_VALUES = new HashMap<>();
 		BUILDER.push("Items");
-		CRItems.HELPER.getDeferredRegister().getEntries().stream()
+		CRRegistries.ITEMS.getEntries().stream()
 			.map(obj -> obj.getId().getPath())
 			.sorted()
 			.forEach(name -> defineItem(BUILDER, name));

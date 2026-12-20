@@ -15,8 +15,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_0_occupied": "true"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_0_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -25,8 +31,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_0_occupied": "false"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_0_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -35,8 +47,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_1_occupied": "true"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_1_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -45,8 +63,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_1_occupied": "false"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_1_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -55,8 +79,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_2_occupied": "true"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_2_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -65,8 +95,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_2_occupied": "false"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_2_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -75,8 +111,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_3_occupied": "true"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_3_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -85,8 +127,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_3_occupied": "false"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_3_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -95,8 +143,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_4_occupied": "true"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_4_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -105,8 +159,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_4_occupied": "false"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_4_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -115,8 +175,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_5_occupied": "true"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_5_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -125,8 +191,14 @@
         "uvlock": true
       },
       "when": {
-        "facing": "north",
-        "slot_5_occupied": "false"
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "slot_5_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -146,8 +218,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_0_occupied": "true"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_0_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -157,8 +235,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_0_occupied": "false"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_0_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -168,8 +252,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_1_occupied": "true"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_1_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -179,8 +269,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_1_occupied": "false"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_1_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -190,8 +286,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_2_occupied": "true"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_2_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -201,8 +303,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_2_occupied": "false"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_2_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -212,8 +320,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_3_occupied": "true"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_3_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -223,8 +337,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_3_occupied": "false"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_3_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -234,8 +354,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_4_occupied": "true"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_4_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -245,8 +371,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_4_occupied": "false"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_4_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -256,8 +388,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_5_occupied": "true"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_5_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -267,8 +405,14 @@
         "y": 90
       },
       "when": {
-        "facing": "east",
-        "slot_5_occupied": "false"
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "slot_5_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -288,8 +432,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_0_occupied": "true"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_0_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -299,8 +449,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_0_occupied": "false"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_0_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -310,8 +466,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_1_occupied": "true"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_1_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -321,8 +483,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_1_occupied": "false"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_1_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -332,8 +500,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_2_occupied": "true"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_2_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -343,8 +517,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_2_occupied": "false"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_2_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -354,8 +534,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_3_occupied": "true"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_3_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -365,8 +551,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_3_occupied": "false"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_3_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -376,8 +568,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_4_occupied": "true"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_4_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -387,8 +585,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_4_occupied": "false"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_4_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -398,8 +602,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_5_occupied": "true"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_5_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -409,8 +619,14 @@
         "y": 180
       },
       "when": {
-        "facing": "south",
-        "slot_5_occupied": "false"
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "slot_5_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -430,8 +646,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_0_occupied": "true"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_0_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -441,8 +663,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_0_occupied": "false"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_0_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -452,8 +680,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_1_occupied": "true"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_1_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -463,8 +697,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_1_occupied": "false"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_1_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -474,8 +714,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_2_occupied": "true"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_2_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -485,8 +731,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_2_occupied": "false"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_2_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -496,8 +748,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_3_occupied": "true"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_3_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -507,8 +765,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_3_occupied": "false"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_3_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -518,8 +782,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_4_occupied": "true"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_4_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -529,8 +799,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_4_occupied": "false"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_4_occupied": "false"
+          }
+        ]
       }
     },
     {
@@ -540,8 +816,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_5_occupied": "true"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_5_occupied": "true"
+          }
+        ]
       }
     },
     {
@@ -551,8 +833,14 @@
         "y": 270
       },
       "when": {
-        "facing": "west",
-        "slot_5_occupied": "false"
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "slot_5_occupied": "false"
+          }
+        ]
       }
     }
   ]

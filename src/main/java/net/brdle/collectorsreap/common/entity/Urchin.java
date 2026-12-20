@@ -1,5 +1,6 @@
 package net.brdle.collectorsreap.common.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -54,16 +55,16 @@ public class Urchin extends WaterGroundCreature {
 	}
 
 	@Override
-	public boolean hurt(@NotNull DamageSource source, float amount) {
-		final boolean superHurt = super.hurt(source, amount); // Also checks !clientSide and isInvulnerableTo
+	public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float amount) {
+		final boolean superHurt = super.hurtServer(level, source, amount); // Also checks isInvulnerableTo
 		if (
 			superHurt &&
 			source.getDirectEntity() == source.getEntity() &&
 			source.getEntity() instanceof final LivingEntity attacker
 		) {
 			final DamageSource thorns = this.damageSources().thorns(this);
-			if (!attacker.isDeadOrDying() && !attacker.isInvulnerableTo(thorns)) {
-				attacker.hurt(thorns, 2F);
+			if (!attacker.isDeadOrDying() && !attacker.isInvulnerableTo(level, thorns)) {
+				attacker.hurtServer(level, thorns, 2F);
 				attacker.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), this);
 			}
 		}

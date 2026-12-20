@@ -9,9 +9,7 @@
   "category": "misc",
   "group": "pink_dye",
   "ingredients": [
-    {
-      "item": "collectorsreap:bulbous_rose"
-    }
+    "collectorsreap:bulbous_rose"
   ],
   "result": {
     "count": 2,

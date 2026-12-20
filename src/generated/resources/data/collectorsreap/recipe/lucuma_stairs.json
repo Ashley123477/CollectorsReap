@@ -13,9 +13,7 @@
   "category": "building",
   "group": "wooden_stairs",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_planks"
-    }
+    "#": "collectorsreap:lucuma_planks"
   },
   "pattern": [
     "#  ",

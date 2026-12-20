@@ -1,8 +1,6 @@
 package net.brdle.collectorsreap.common.item.drink;
 
 import net.brdle.collectorsreap.compat.Modid;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,15 +12,5 @@ public class ShakeItem extends CompatDrinkable {
 	@Override
 	public int getUseDuration(@NotNull ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
 		return 40;
-	}
-
-	@Override
-	public @NotNull SoundEvent getDrinkingSound() {
-		return SoundEvents.HONEY_DRINK;
-	}
-
-	@Override
-	public @NotNull SoundEvent getEatingSound() {
-		return SoundEvents.HONEY_DRINK;
 	}
 }

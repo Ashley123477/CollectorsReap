@@ -8,18 +8,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:limeade"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    }
+    "collectorsreap:limeade",
+    "#c:foods/fruit/pomegranate",
+    "#c:foods/fruit/pomegranate"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pink_limeade"
   }
 }

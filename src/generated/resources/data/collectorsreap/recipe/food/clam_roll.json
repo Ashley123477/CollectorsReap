@@ -8,18 +8,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:raw_clam"
-    },
-    {
-      "tag": "c:raw_clam"
-    },
-    {
-      "item": "farmersdelight:cooked_rice"
-    }
+    "#c:raw_clam",
+    "#c:raw_clam",
+    "farmersdelight:cooked_rice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:clam_roll"
   }
 }

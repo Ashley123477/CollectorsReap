@@ -1,5 +1,50 @@
 {
-  "parent": "blueprint:block/template_boards_horizontal",
+  "parent": "minecraft:block/cube_all",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#all"
+        },
+        "east": {
+          "cullface": "east",
+          "rotation": 90,
+          "texture": "#all"
+        },
+        "north": {
+          "cullface": "north",
+          "rotation": 90,
+          "texture": "#all"
+        },
+        "south": {
+          "cullface": "south",
+          "rotation": 90,
+          "texture": "#all"
+        },
+        "up": {
+          "cullface": "up",
+          "rotation": 180,
+          "texture": "#all"
+        },
+        "west": {
+          "cullface": "west",
+          "rotation": 90,
+          "texture": "#all"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
   "textures": {
     "all": "collectorsreap:block/lucuma_boards"
   }

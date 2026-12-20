@@ -1,18 +1,13 @@
 package net.brdle.collectorsreap.common.loot;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
 import net.brdle.collectorsreap.Util;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import org.jetbrains.annotations.NotNull;
 
 public class LootItemBlockIsTagCondition implements LootItemCondition {
@@ -29,8 +24,8 @@ public class LootItemBlockIsTagCondition implements LootItemCondition {
 	}
 
 	@Override
-	public @NotNull LootItemConditionType getType() {
-		return CRLootItemConditions.IS_TAG.get();
+	public @NotNull com.mojang.serialization.MapCodec<LootItemBlockIsTagCondition> codec() {
+		return CODEC;
 	}
 
 	/**
@@ -42,7 +37,7 @@ public class LootItemBlockIsTagCondition implements LootItemCondition {
 	 */
 	@Override
 	public boolean test(LootContext lootContext) {
-		BlockState state = lootContext.getParamOrNull(LootContextParams.BLOCK_STATE);
+		BlockState state = lootContext.getOptionalParameter(LootContextParams.BLOCK_STATE);
 		return state != null && state.is(this.tag);
 	}
 

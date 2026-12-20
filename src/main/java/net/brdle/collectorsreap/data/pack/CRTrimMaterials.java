@@ -1,38 +1,31 @@
 package net.brdle.collectorsreap.data.pack;
 
 import net.brdle.collectorsreap.Util;
-import net.brdle.collectorsreap.common.item.CRItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ArmorMaterials;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.core.registries.BuiltInRegistries;
-import java.util.Map;
+import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
 public class CRTrimMaterials {
 	public static final ResourceKey<TrimMaterial> PEARL = registerKey("pearl");
 
 	public static void bootstrap(final BootstrapContext<TrimMaterial> context) {
-		register(context, PEARL, CRItems.LUNAR_PEARL.get().asItem(), Style.EMPTY.withColor(15715308), Map.of());
+		register(context, PEARL, Style.EMPTY.withColor(15715308));
 	}
 
 	private static ResourceKey<TrimMaterial> registerKey(final String name) {
 		return ResourceKey.create(Registries.TRIM_MATERIAL, Util.cr(name));
 	}
 
-	private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> key, Item item, Style style, Map<net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial>, String> overrides) {
-		final ResourceLocation rl = key.location();
+	private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> key, Style style) {
+		final Identifier id = key.identifier();
 		context.register(key, new TrimMaterial(
-			rl.getNamespace() + "_" + rl.getPath(),
-			item.builtInRegistryHolder(),
-			-1.0F,
-			overrides,
-			Component.translatable("trim_material." + rl.toLanguageKey()).withStyle(style)
+			MaterialAssetGroup.create(id.getNamespace() + "_" + id.getPath()),
+			Component.translatable(net.minecraft.util.Util.makeDescriptionId("trim_material", id)).withStyle(style)
 		));
 	}
 }

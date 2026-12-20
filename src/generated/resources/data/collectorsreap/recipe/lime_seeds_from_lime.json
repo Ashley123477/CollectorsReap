@@ -12,12 +12,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:lime"
-    }
+    "collectorsreap:lime"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lime_seeds"
   }
 }

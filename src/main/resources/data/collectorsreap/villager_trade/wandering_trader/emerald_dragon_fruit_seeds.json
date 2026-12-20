@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "pink_dragon_fruit"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "dragon_fruit_seeds"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "collectorsreap:dragon_fruit_seeds"
+  },
+  "max_uses": 5,
+  "xp": 1,
+  "reputation_discount": 1.0
+}

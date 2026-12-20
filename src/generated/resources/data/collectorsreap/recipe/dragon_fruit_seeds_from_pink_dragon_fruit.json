@@ -12,12 +12,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:pink_dragon_fruit"
-    }
+    "collectorsreap:pink_dragon_fruit"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:dragon_fruit_seeds"
   }
 }

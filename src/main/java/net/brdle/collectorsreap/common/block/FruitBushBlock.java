@@ -72,7 +72,7 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		return new ItemStack(this.getSeeds());
 	}
 
@@ -99,9 +99,8 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 
 	@SuppressWarnings("deprecation")
 	@Override
- public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-  InteractionResult outcome = useLegacy(state, level, pos, player, hand, hit);
-  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ public InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, hand, hit);
  }
  @Override
  public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -125,7 +124,7 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 			level.setBlock(pos, picked, 2); // Revert to pre-flowering
 			level.setBlock(pos.above(), picked.setValue(HALF, DoubleBlockHalf.UPPER), 2); // Revert upper to pre-flowering
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		} else if (player.getItemInHand(hand).getItem() instanceof AxeItem && !state.getValue(STUNTED)) {
 			BlockState stunted = state.setValue(STUNTED, true);
 			level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1F, 1F);
@@ -134,8 +133,8 @@ public abstract class FruitBushBlock extends TallBushCropBlock {
 				level.setBlockAndUpdate(pos.above(), stunted.setValue(HALF, DoubleBlockHalf.UPPER));
 			}
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, stunted));
-			player.getItemInHand(hand).hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			player.getItemInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;
 	}

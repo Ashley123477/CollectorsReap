@@ -15,33 +15,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:tortilla"
-    },
-    {
-      "item": "collectorsreap:chieftain_claw"
-    },
-    {
-      "tag": "c:raw_clam"
-    },
-    {
-      "tag": "c:foods/cooked_cod"
-    },
-    {
-      "tag": "c:foods/cooked_salmon"
-    },
-    {
-      "tag": "c:cooked_prawn"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    },
-    {
-      "item": "farmersdelight:cooked_rice"
-    }
+    "#c:tortilla",
+    "collectorsreap:chieftain_claw",
+    "#c:raw_clam",
+    "#c:foods/cooked_cod",
+    "#c:foods/cooked_salmon",
+    "#c:cooked_prawn",
+    "minecraft:dried_kelp",
+    "farmersdelight:cooked_rice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:sea_wrap"
   }
 }

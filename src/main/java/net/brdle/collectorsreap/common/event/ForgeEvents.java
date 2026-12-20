@@ -27,14 +27,12 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.animal.Bee;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownTrident;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -43,7 +41,6 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import vectorwing.farmersdelight.common.registry.ModParticleTypes;
@@ -67,30 +64,7 @@ public class ForgeEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public void onWanderingTrader(WandererTradesEvent e) {
-		final List<VillagerTrades.ItemListing> trades = e.getGenericTrades();
-		if (Util.enabled(CRBlocks.PORTOBELLO)) {
-			trades.add((ent, r) -> new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.BROWN_MUSHROOM, 4),
-				Util.getStack(CRBlocks.PORTOBELLO), 10, 1, 1));
-		}
-		if (Util.enabled(CRItems.LIME) && Util.enabled(CRItems.LIME_SEEDS)) {
-			trades.add((ent, r) -> new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, 1),
-				Util.getStack(CRItems.LIME_SEEDS), 5, 1, 1));
-		}
-		if (Util.enabled(CRItems.PINK_DRAGON_FRUIT) && Util.enabled(CRItems.DRAGON_FRUIT_SEEDS)) {
-			trades.add((ent, r) -> new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, 1),
-				Util.getStack(CRItems.DRAGON_FRUIT_SEEDS), 5, 1, 1));
-		}
-		if (Util.enabled(CRItems.LUCUMA)) {
-			trades.add((ent, r) -> new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, 3),
-				Util.getStack(CRItems.LUCUMA, 3), 5, 1, 1));
-			if (Util.enabled(CRItems.GILDED_LUCUMA)) {
-				trades.add((ent, r) -> new MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD, 10),
-					Util.getStack(CRItems.GILDED_LUCUMA, 1), 5, 1, 1));
-			}
-		}
-	}
+	// Wandering trader trades are in data/collectorsreap/villager_trade now
 
 	// Rebound
 	@SubscribeEvent(priority = EventPriority.HIGHEST) // Apply damage modifiers early
@@ -200,7 +174,7 @@ public class ForgeEvents {
 	public void onCorrodeProjectile(ProjectileImpactEvent e) {
 		final Projectile projectile = e.getProjectile();
 		if (
-			!projectile.getType().is(CREntityTags.CORROSION_IMMUNE) &&
+			!projectile.is(CREntityTags.CORROSION_IMMUNE) &&
 			e.getRayTraceResult() instanceof EntityHitResult result &&
 			result.getEntity() instanceof LivingEntity victim &&
 			victim.hasEffect(CREffects.CORROSION)
@@ -232,7 +206,7 @@ public class ForgeEvents {
 		return (
 			attacker != null &&
 			attacker.hasEffect(CREffects.VOLATILITY) &&
-			!attacker.getType().is(CREntityTags.INVOLATILE) &&
+			!attacker.is(CREntityTags.INVOLATILE) &&
 			!(attacker instanceof Player p && p.getAttackStrengthScale(0F) != 1F)
 		);
 	}
@@ -245,7 +219,7 @@ public class ForgeEvents {
 			e.getSource().getEntity() != null &&
 			!victim.level().isClientSide() &&
 			victim.level() instanceof ServerLevel server &&
-			!victim.hasEffect(MobEffects.DAMAGE_RESISTANCE) &&
+			!victim.hasEffect(MobEffects.RESISTANCE) &&
 			e.getSource().getEntity() instanceof LivingEntity attacker &&
 			attacker != victim &&
 			validateVolatile(attacker)
@@ -253,10 +227,10 @@ public class ForgeEvents {
 			server.sendParticles(CRParticleTypes.SHOCKWAVE.get(), victim.getX(), victim.getY(), victim.getZ(), 1, 0D, 0D, 0D, 0D);
 			int level = Objects.requireNonNull(attacker.getEffect(CREffects.VOLATILITY)).getAmplifier();
 			List<Mob> mobs = server.getNearbyEntities(Mob.class,
-					TargetingConditions.DEFAULT.selector(mob -> (
+					TargetingConditions.DEFAULT.selector((mob, selectorLevel) -> (
 						mob != attacker &&
 						mob != victim &&
-						!mob.getType().is(CREntityTags.VOLATILITY_IMMUNE) &&
+						!mob.is(CREntityTags.VOLATILITY_IMMUNE) &&
 						!(mob instanceof TamableAnimal tame && tame.isTame())
 					)),
 					victim, victim.getBoundingBox().inflate(4D + ((double) level), 2D, 4D + ((double) level)))
@@ -264,7 +238,7 @@ public class ForgeEvents {
 			if (!mobs.isEmpty()) {
 				float hurtAmount = Math.round(((e.getNewDamage() + ((level + 2F) * 0.85F)) / (mobs.size() + 1)) * 2F) / 2F;
 				mobs.forEach(mob -> {
-					mob.forceAddEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, 0), null);
+					mob.forceAddEffect(new MobEffectInstance(MobEffects.RESISTANCE, 10, 0), null);
 					Vec3 vec32 = mob.getEyePosition().subtract(victim.position().add(0D, 1F, 0D)).normalize();
 					mob.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.2F, 1.75F);
 					mob.hurt(e.getSource(), hurtAmount);
@@ -288,7 +262,7 @@ public class ForgeEvents {
 		) {
 			if (player.level() instanceof final ServerLevel server) {
 				gummy.addEffects(heldStack, mob);
-				server.playSound(null, mob.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.65F, 0.65F);
+				server.playSound(null, mob.blockPosition(), SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.65F, 0.65F);
 				for (int i = 0; i < 4; ++i) {
 					server.sendParticles(
 						ModParticleTypes.STAR.get(),
@@ -306,7 +280,7 @@ public class ForgeEvents {
 					heldStack.shrink(1);
 				}
 			}
-			e.setCancellationResult(InteractionResult.sidedSuccess(player.level().isClientSide()));
+			e.setCancellationResult(InteractionResult.SUCCESS);
 			e.setCanceled(true);
 		}
 	}

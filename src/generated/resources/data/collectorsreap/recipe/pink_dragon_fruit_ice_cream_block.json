@@ -16,12 +16,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "i": {
-      "item": "collectorsreap:pink_dragon_fruit_ice_cream"
-    },
-    "s": {
-      "item": "minecraft:snow_block"
-    }
+    "i": "collectorsreap:pink_dragon_fruit_ice_cream",
+    "s": "minecraft:snow_block"
   },
   "pattern": [
     "sss",

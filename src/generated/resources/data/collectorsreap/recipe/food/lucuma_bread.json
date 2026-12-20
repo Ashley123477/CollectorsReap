@@ -12,18 +12,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:foods/fruit/lucuma"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/dough",
+    "#c:foods/fruit/lucuma",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_bread"
   }
 }

@@ -12,9 +12,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "collectorsreap:pink_dragon_fruit_crate"
-    }
+    "collectorsreap:pink_dragon_fruit_crate"
   ],
   "result": {
     "count": 9,

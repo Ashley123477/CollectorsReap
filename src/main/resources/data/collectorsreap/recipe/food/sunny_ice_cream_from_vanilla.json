@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "neapolitan:vanilla_ice_cream"
-    },
-    {
-      "tag": "c:foods/fruit/lucuma"
-    },
-    {
-      "tag": "c:foods/fruit/strawberry"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "neapolitan:vanilla_ice_cream",
+    "#c:foods/fruit/lucuma",
+    "#c:foods/fruit/strawberry",
+    "minecraft:bowl"
   ],
   "result": {
     "id": "collectorsreap:sunny_ice_cream"
@@ -31,8 +23,8 @@
           "modid": "neapolitan"
         },
         {
-          "type": "neoforge:item_exists",
-          "item": "neapolitan:vanilla_ice_cream"
+          "type": "neoforge:registered",
+          "value": "neapolitan:vanilla_ice_cream"
         },
         {
           "type": "neoforge:not",

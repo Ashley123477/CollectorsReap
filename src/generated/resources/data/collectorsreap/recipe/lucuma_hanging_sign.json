@@ -13,12 +13,8 @@
   "category": "misc",
   "group": "hanging_sign",
   "key": {
-    "#": {
-      "item": "collectorsreap:stripped_lucuma_log"
-    },
-    "X": {
-      "item": "minecraft:chain"
-    }
+    "#": "collectorsreap:stripped_lucuma_log",
+    "X": "minecraft:iron_chain"
   },
   "pattern": [
     "X X",

@@ -23,15 +23,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "item": "farmersdelight:pie_crust"
-    },
-    "l": {
-      "item": "collectorsreap:lime_slice"
-    },
-    "m": {
-      "tag": "c:condensed_milk"
-    }
+    "c": "farmersdelight:pie_crust",
+    "l": "collectorsreap:lime_slice",
+    "m": "#c:condensed_milk"
   },
   "pattern": [
     "lll",
@@ -39,7 +33,6 @@
     "mcm"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lime_pie"
   }
 }

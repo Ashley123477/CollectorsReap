@@ -15,24 +15,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "some_assembly_required:burger_bun"
-    },
-    {
-      "item": "collectorsreap:baked_portobello_cap"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    }
+    "#some_assembly_required:burger_bun",
+    "collectorsreap:baked_portobello_cap",
+    "#c:foods/cabbage",
+    "#c:foods/tomato",
+    "#c:foods/onion"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:portobello_burger"
   }
 }

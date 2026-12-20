@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:lime_cake"
-    }
+    "collectorsreap:lime_cake"
   ],
   "result": [
     {
@@ -13,9 +11,7 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "neoforge:and",

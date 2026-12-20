@@ -1,6 +1,6 @@
 package net.brdle.collectorsreap.data.gen;
 
-import com.teamabnormals.blueprint.core.other.tags.BlueprintItemTags;
+import net.brdle.collectorsreap.common.registry.CRRegistries;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.block.CRBlocks;
@@ -9,33 +9,52 @@ import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.data.CRItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.tags.TagAppender;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagEntry;
+import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-public class CRItemTagProvider extends ItemTagsProvider {
-	public CRItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, CompletableFuture<TagLookup<Block>> blockTagProvider, @Nullable ExistingFileHelper existingFileHelper) {
-		super(output, provider, blockTagProvider, CollectorsReap.MODID, existingFileHelper);
+public class CRItemTagProvider extends BlockTagCopyingItemTagProvider {
+	// Blueprint, Woodworks, Boatload
+	private static final TagKey<Item> FURNACE_BOATS = tag("boatload", "furnace_boats");
+	private static final TagKey<Item> LARGE_BOATS = tag("boatload", "large_boats");
+	private static final TagKey<Item> LEAF_PILES = tag("woodworks", "leaf_piles");
+	private static final TagKey<Item> WOODEN_BOARDS = tag("woodworks", "wooden_boards");
+	private static final TagKey<Item> WOODEN_BEEHIVES = tag("blueprint", "wooden_beehives");
+	private static final TagKey<Item> WOODEN_LADDERS = tag("blueprint", "wooden_ladders");
+	private static final TagKey<Item> WOODEN_BOOKSHELVES = tag("blueprint", "wooden_bookshelves");
+	private static final TagKey<Item> WOODEN_CHISELED_BOOKSHELVES = tag("blueprint", "wooden_chiseled_bookshelves");
+	private static final TagKey<Item> WOODEN_CHESTS = tag("blueprint", "wooden_chests");
+	private static final TagKey<Item> WOODEN_TRAPPED_CHESTS = tag("blueprint", "wooden_trapped_chests");
+
+	public CRItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTagProvider) {
+		super(output, provider, blockTagProvider, CollectorsReap.MODID);
+	}
+
+	private static TagKey<Item> tag(String namespace, String path) {
+		return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, path));
 	}
 
 	@Override
-	public void addTags(HolderLookup.@NotNull Provider provider) {
-		CRItems.HELPER.getDeferredRegister().getEntries().forEach(entry -> {
-			if (entry.get().getDefaultInstance().has(net.minecraft.core.component.DataComponents.FOOD)) {
+	protected void addTags(HolderLookup.@NotNull Provider provider) {
+		CRRegistries.ITEMS.getEntries().forEach(entry -> {
+			if (CRRegistries.isFood(entry.getKey())) {
 				this.tag(Tags.Items.FOODS).add(entry.get());
-				Item remainder = entry.get().getCraftingRemainingItem();
+				net.minecraft.world.item.ItemStackTemplate template = entry.get().getCraftingRemainder();
+				Item remainder = template == null ? null : template.item().value();
 				if (remainder == Items.BOWL || remainder == Modid.MD.item("copper_cup", Items.BOWL)) {
 					this.tag(ModTags.Items.MEALS).add(entry.get());
 				}
@@ -48,7 +67,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(Tags.Items.FOODS_FRUIT).add(CRItems.LIME_SLICE.get(), CRItems.STYGIAN_POMEGRANATE.get(), CRItems.GILDED_LUCUMA.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get());
 		this.tag(Tags.Items.FOODS_GOLDEN).add(CRItems.GILDED_LUCUMA.get());
 		this.tag(Tags.Items.FOODS_BREAD).add(CRItems.LUCUMA_BREAD.get());
-		this.tag(Tags.Items.FOODS_RAW_MEAT).addTag(CRItemTags.RAW_CLAM).addTag(CRItemTags.RAW_PRAWN).addTag(CRItemTags.RAW_URCHIN).addOptionalTag(CRItemTags.RAW_CRAB_MEAT.location());
+		this.tag(Tags.Items.FOODS_RAW_MEAT).addTag(CRItemTags.RAW_CLAM).addTag(CRItemTags.RAW_PRAWN).addTag(CRItemTags.RAW_URCHIN).add(TagEntry.optionalTag(CRItemTags.RAW_CRAB_MEAT.location()));
 		this.tag(Tags.Items.FOODS_COOKED_MEAT).addTag(CRItemTags.COOKED_PRAWN).addTag(CRItemTags.COOKED_CRAB_MEAT);
 		this.tag(Tags.Items.FOODS_RAW_FISH).add(CRItems.PLATINUM_BASS_HEAD.get());
 		this.tag(Tags.Items.FOODS_COOKED_FISH).add(CRItems.COOKED_PLATINUM_BASS_HEAD.get());
@@ -59,8 +78,8 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(Tags.Items.DRINKS_JUICE).addTag(CRItemTags.JUICES).add(CRItems.BERRY_LIMEADE.get(), CRItems.PINK_LIMEADE.get(), CRItems.MINT_LIMEADE.get(), CRItems.DRAGONS_PASSION.get());
 		this.tag(CRItemTags.common("drinks/milkshake")).add(CRItems.LIME_MILKSHAKE.get(), CRItems.POMEGRANATE_MILKSHAKE.get(), CRItems.PINK_DRAGON_FRUIT_MILKSHAKE.get(), CRItems.LUCUMA_MILKSHAKE.get());
 		// Neapolitan uses flat fruit tags, Delightful uses subtypes
-		this.tag(CRItemTags.FRUITS_BANANA).addOptionalTag(Util.rl("c:foods/banana"));
-		this.tag(CRItemTags.FRUITS_STRAWBERRY).addOptionalTag(Util.rl("c:foods/strawberry"));
+		this.tag(CRItemTags.FRUITS_BANANA).add(TagEntry.optionalTag(Util.rl("c:foods/banana")));
+		this.tag(CRItemTags.FRUITS_STRAWBERRY).add(TagEntry.optionalTag(Util.rl("c:foods/strawberry")));
 		// Collector's Reap
 		this.tag(CRItemTags.LUCUMA_LOGS)
 			.add(CRBlocks.LUCUMA_LOG.get().asItem())
@@ -69,7 +88,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRBlocks.STRIPPED_LUCUMA_WOOD.get().asItem());
 		this.tag(CRItemTags.DART_SHOOTERS)
 			.add(Items.BAMBOO)
-			.addOptional(Modid.MND.rl("powder_cannon"));
+			.add(TagEntry.optionalElement(Modid.MND.rl("powder_cannon")));
 		this.tag(CRItemTags.MOB_FEEDABLE_GUMMIES)
 			.add(CRItems.HEMP_GUMMY.get());
 		this.tag(CRItemTags.GUMMIES)
@@ -130,7 +149,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRBlocks.DAMSELFLOWER.get().asItem())
 			.add(CRBlocks.MOONTEAR.get().asItem())
 			.add(CRBlocks.SKULL_LILY.get().asItem());
-		this.tag(ItemTags.TALL_FLOWERS)
+		this.tag(ItemTags.FLOWERS)
 			.add(CRBlocks.BULBOUS_ROSE.get().asItem())
 			.add(CRBlocks.HEARTPETALS.get().asItem());
 		this.tag(ItemTags.TRIM_MATERIALS).add(CRItems.LUNAR_PEARL.get());
@@ -151,16 +170,16 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(net.neoforged.neoforge.common.Tags.Items.FOODS_COOKED_FISH).addTag(CRItemTags.COOKED_FISHES_PLATINUM_BASS);
 		this.tag(CRItemTags.FISH_ROE)
 			.add(CRItems.PLATINUM_BASS_ROE.get())
-			.addOptional(Modid.LFL.rl("tropical_fish_roe"))
-			.addOptional(Modid.LFL.rl("salmon_roe"))
-			.addOptional(Modid.LFL.rl("pufferfish_roe"))
-			.addOptional(Modid.LFL.rl("cod_roe"))
-			.addOptional(Modid.LMFL.rl("lanternfish_roe"))
-			.addOptional(Modid.LMFL.rl("catfish_roe"))
-			.addOptional(Modid.LMFL.rl("bass_roe"))
-			.addOptional(Modid.LMFL.rl("pike_roe"))
-			.addOptional(Modid.LMFL.rl("lionfish_roe"))
-			.addOptional(Modid.LMFL.rl("perch_roe"));
+			.add(TagEntry.optionalElement(Modid.LFL.rl("tropical_fish_roe")))
+			.add(TagEntry.optionalElement(Modid.LFL.rl("salmon_roe")))
+			.add(TagEntry.optionalElement(Modid.LFL.rl("pufferfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LFL.rl("cod_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("lanternfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("catfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("bass_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("pike_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("lionfish_roe")))
+			.add(TagEntry.optionalElement(Modid.LMFL.rl("perch_roe")));
 		this.tag(CRItemTags.PRAWN_ROE)
 			.add(CRItems.TIGER_PRAWN_ROE.get());
 		this.tag(CRItemTags.ROE)
@@ -168,16 +187,16 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.addTag(CRItemTags.PRAWN_ROE);
 
 		// Blueprint
-		this.tag(BlueprintItemTags.FURNACE_BOATS).add(CRItems.LUCUMA_FURNACE_BOAT.get());
-		this.tag(BlueprintItemTags.LARGE_BOATS).add(CRItems.LARGE_LUCUMA_BOAT.get());
-		this.tag(BlueprintItemTags.LEAF_PILES).add(CRBlocks.LUCUMA_LEAF_PILE.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_BEEHIVES).add(CRBlocks.LUCUMA_BEEHIVE.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_LADDERS).add(CRBlocks.LUCUMA_LADDER.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_BOOKSHELVES).add(CRBlocks.LUCUMA_BOOKSHELF.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_CHISELED_BOOKSHELVES).add(CRBlocks.CHISELED_LUCUMA_BOOKSHELF.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_BOARDS).add(CRBlocks.LUCUMA_BOARDS.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_CHESTS).add(CRBlocks.LUCUMA_CHEST.get().asItem());
-		this.tag(BlueprintItemTags.WOODEN_TRAPPED_CHESTS).add(CRBlocks.TRAPPED_LUCUMA_CHEST.get().asItem());
+		this.tag(FURNACE_BOATS).add(CRItems.LUCUMA_FURNACE_BOAT.get());
+		this.tag(LARGE_BOATS).add(CRItems.LARGE_LUCUMA_BOAT.get());
+		this.tag(LEAF_PILES).add(CRBlocks.LUCUMA_LEAF_PILE.get().asItem());
+		this.tag(WOODEN_BEEHIVES).add(CRBlocks.LUCUMA_BEEHIVE.get().asItem());
+		this.tag(WOODEN_LADDERS).add(CRBlocks.LUCUMA_LADDER.get().asItem());
+		this.tag(WOODEN_BOOKSHELVES).add(CRBlocks.LUCUMA_BOOKSHELF.get().asItem());
+		this.tag(WOODEN_CHISELED_BOOKSHELVES).add(CRBlocks.CHISELED_LUCUMA_BOOKSHELF.get().asItem());
+		this.tag(WOODEN_BOARDS).add(CRBlocks.LUCUMA_BOARDS.get().asItem());
+		this.tag(WOODEN_CHESTS).add(CRBlocks.LUCUMA_CHEST.get().asItem());
+		this.tag(WOODEN_TRAPPED_CHESTS).add(CRBlocks.TRAPPED_LUCUMA_CHEST.get().asItem());
 
 		// Stardew Fishing
 		this.tag(Modid.SF.it("starts_minigame"))
@@ -216,7 +235,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 
 		// Neapolitan
 		this.addSelf(CRItemTags.DRIED_VANILLA_PODS);
-		this.tag(CRItemTags.CHOCOLATE_BAR).addOptional(Modid.N.rl("chocolate_bar"));
+		this.tag(CRItemTags.CHOCOLATE_BAR).add(TagEntry.optionalElement(Modid.N.rl("chocolate_bar")));
 		this.addSelf(CRItemTags.MINT_LEAVES);
 		this.addSelf(CRItemTags.ROASTED_ADZUKI_BEANS);
 		this.tag(CRItemTags.ICE_CREAM)
@@ -244,34 +263,33 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(CRItemTags.CHEESE_MILD_CREAM).add(CRItems.CREAM_CHEESE.get());
 		this.tag(CRItemTags.CHEESE_MILD)
 			.addTag(CRItemTags.CHEESE_MILD_CREAM)
-			.addOptional(Modid.BC.rl("flaxen_cheese_wedge"));
-		this.tag(CRItemTags.CHEESE_SPICY).addOptional(Modid.BC.rl("scarlet_cheese_wedge"));
-		this.tag(CRItemTags.CHEESE_SWEET).addOptional(Modid.SOB.rl("eumozz_cheese_wedge"));
+			.add(TagEntry.optionalElement(Modid.BC.rl("flaxen_cheese_wedge")));
+		this.tag(CRItemTags.CHEESE_SPICY).add(TagEntry.optionalElement(Modid.BC.rl("scarlet_cheese_wedge")));
+		this.tag(CRItemTags.CHEESE_SWEET).add(TagEntry.optionalElement(Modid.SOB.rl("eumozz_cheese_wedge")));
 		this.tag(CRItemTags.CHEESE)
 			.addTag(CRItemTags.CHEESE_MILD)
 			.addTag(CRItemTags.CHEESE_SPICY)
 			.addTag(CRItemTags.CHEESE_SWEET)
-			.addOptionalTag(Modid.BC.rl("foods/cheese_wedge"));
+			.add(TagEntry.optionalTag(Modid.BC.rl("foods/cheese_wedge")));
 		this.tag(CRItemTags.common("foods/fruit/dragonfruit"))
 			.add(CRItems.PINK_DRAGON_FRUIT.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get())
-			.addOptional(Modid.AT.rl("dragon_fruit"))
-			.addOptional(Util.rl("pamhc2trees", "dragonfruititem"));
+			.add(TagEntry.optionalElement(Modid.AT.rl("dragon_fruit")))
+			.add(TagEntry.optionalElement(Util.rl("pamhc2trees", "dragonfruititem")));
 		this.tag(CRItemTags.FRUITS_DRAGON_FRUIT).addTag(CRItemTags.common("foods/fruit/dragonfruit"));
 		this.tag(CRItemTags.common("foods/fruit/prickly_pear"))
-			.addOptional(Modid.SOB.rl("prickly_pear"))
-			.addOptional(Modid.ECO.rl("prickly_pear"));
-		// Same way round as Delightful, or the tags loop
+			.add(TagEntry.optionalElement(Modid.SOB.rl("prickly_pear")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("prickly_pear")));
 		this.tag(CRItemTags.common("foods/lime")).add(CRItems.LIME.get(), CRItems.LIME_SLICE.get());
 		this.tag(CRItemTags.common("foods/pomegranate")).add(CRItems.POMEGRANATE.get(), CRItems.POMEGRANATE_SLICE.get(), CRItems.STYGIAN_POMEGRANATE.get());
 		this.tag(CRItemTags.common("foods/lucuma")).add(CRItems.LUCUMA.get(), CRItems.GILDED_LUCUMA.get());
 		this.tag(CRItemTags.common("foods/dragon_fruit")).add(CRItems.PINK_DRAGON_FRUIT.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get());
 		this.tag(CRItemTags.common("foods/apple")).add(CRItems.SHIMMERING_APPLE.get());
 		for (String fruit : new String[]{"lime", "pomegranate", "lucuma", "dragon_fruit", "apple"}) {
-			this.tag(CRItemTags.common("foods/fruit/" + fruit)).addOptionalTag(Util.rl("c", "foods/" + fruit));
+			this.tag(CRItemTags.common("foods/fruit/" + fruit)).add(TagEntry.optionalTag(Util.rl("c", "foods/" + fruit)));
 		}
 		this.tag(CRItemTags.FRUITS_CITRUS)
 			.addTag(CRItemTags.FRUITS_LIME)
-			.addOptionalTag(Modid.LOADER.rl("foods/fruit/lemon"));
+			.add(TagEntry.optionalTag(Modid.LOADER.rl("foods/fruit/lemon")));
 		this.tag(CRItemTags.FRUITS)
 			.addTag(CRItemTags.FRUITS_CITRUS)
 			.addTag(CRItemTags.FRUITS_POMEGRANATE)
@@ -290,22 +308,22 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRItems.SKULL_LILY_SEEDS.get())
 			.add(CRItems.BULBOUS_ROSE_SEEDS.get())
 			.add(CRItems.HEARTPETALS_SEEDS.get());
-		this.tag(CRItemTags.VEGETABLES_BULLET_PEPPER).addOptional(Modid.MND.rl("bullet_pepper"));
-		this.tag(CRItemTags.TORTILLA).addOptional(Modid.CD.rl("tortilla"));
+		this.tag(CRItemTags.VEGETABLES_BULLET_PEPPER).add(TagEntry.optionalElement(Modid.MND.rl("bullet_pepper")));
+		this.tag(CRItemTags.TORTILLA).add(TagEntry.optionalElement(Modid.CD.rl("tortilla")));
 		this.tag(CRItemTags.RAW_CRAB_MEAT)
-			.addOptional(Modid.Q.rl("crab_leg"));
+			.add(TagEntry.optionalElement(Modid.Q.rl("crab_leg")));
 		this.tag(CRItemTags.COOKED_CRAB_MEAT)
 			.add(CRItems.CHIEFTAIN_CRAB_MEAT.get())
 			.add(CRItems.CHIEFTAIN_LEG.get())
-			.addOptional(Modid.CRAB.rl("crab_legs"))
-			.addOptional(Modid.ECO.rl("crab_meat"))
-			.addOptional(Modid.Q.rl("cooked_crab_leg"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("crab_legs")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("crab_meat")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("cooked_crab_leg")));
 		this.tag(CRItemTags.CLAM)
 			.add(CRItems.CLAM.get())
-			.addOptional(Modid.CRAB.rl("clam"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("clam")));
 		this.tag(CRItemTags.RAW_CLAM)
 			.add(CRItems.CLAM_MEAT.get())
-			.addOptional(Modid.CRAB.rl("raw_clam_meat"));
+			.add(TagEntry.optionalElement(Modid.CRAB.rl("raw_clam_meat")));
 		this.tag(CRItemTags.RAW_URCHIN).add(CRItems.UNI.get());
 		this.tag(CRItemTags.RAW_PRAWN)
 			.add(CRItems.TIGER_PRAWN.get());
@@ -318,15 +336,15 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.add(CRItems.COOKED_PLATINUM_BASS.get())
 			.add(CRItems.COOKED_PLATINUM_BASS_SLICE.get());
 		this.tag(CRItemTags.HOT_NETHER_FRUITS)
-			.addOptionalTag(Modid.MND.rl("bullet_pepper"))
-			.addOptional(Modid.ND.rl("propelpearl"));
+			.add(TagEntry.optionalTag(Modid.MND.rl("bullet_pepper")))
+			.add(TagEntry.optionalElement(Modid.ND.rl("propelpearl")));
 		this.tag(CRItemTags.RAW_HOGLIN)
-			.addOptionalTag(Modid.LOADER.rl("hoglin_loin"))
-			.addOptionalTag(Modid.MND.rl("raw_hoglin"))
-			.addOptional(Modid.ND.rl("hoglin_loin"));
+			.add(TagEntry.optionalTag(Modid.LOADER.rl("hoglin_loin")))
+			.add(TagEntry.optionalTag(Modid.MND.rl("raw_hoglin")))
+			.add(TagEntry.optionalElement(Modid.ND.rl("hoglin_loin")));
 		this.tag(CRItemTags.RAW_STRIDER)
-			.addOptionalTag(Modid.MND.rl("strider_meats"))
-			.addOptional(Modid.ND.rl("raw_strider"));
+			.add(TagEntry.optionalTag(Modid.MND.rl("strider_meats")))
+			.add(TagEntry.optionalTag(Modid.ND.rl("raw_strider")));
 		this.tag(CRItemTags.COOKIES)
 			.add(Items.COOKIE)
 			.add(ModItems.HONEY_COOKIE.get())
@@ -336,43 +354,43 @@ public class CRItemTagProvider extends ItemTagsProvider {
 			.addTag(CRItemTags.COOKIES);
 		this.tag(Tags.Items.EGGS)
 			.add(Items.TURTLE_EGG)
-			.addOptional(Modid.SM.rl("tortoise_egg"))
-			.addOptional(Modid.NA.rl("tortoise_egg"))
-			.addOptional(Modid.NA.rl("duck_egg"))
-			.addOptional(Modid.AUT.rl("turkey_egg"))
-			.addOptional(Modid.DA.rl("quail_egg"));
+			.add(TagEntry.optionalElement(Modid.SM.rl("tortoise_egg")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("tortoise_egg")))
+			.add(TagEntry.optionalElement(Modid.NA.rl("duck_egg")))
+			.add(TagEntry.optionalElement(Modid.AUT.rl("turkey_egg")))
+			.add(TagEntry.optionalElement(Modid.DA.rl("quail_egg")));
 		this.tag(CRItemTags.JUICES_LIME)
 			.add(CRItems.LIMEADE.get())
 			.add(CRItems.STRONG_LIMEADE.get())
-			.addOptionalTag(Modid.LOADER.rl("juices/lime_juice"));
+			.add(TagEntry.optionalTag(Modid.LOADER.rl("juices/lime_juice")));
 		this.tag(CRItemTags.JUICES)
 			.addTag(CRItemTags.JUICES_LIME)
 			.add(ModItems.MELON_JUICE.get());
-		this.tag(CRItemTags.CONDENSED_MILK).addOptional(Modid.COS.rl("condensed_milk_bottle"));
-		this.tag(CRItemTags.common("foods/asparagus")).addOptional(Modid.SOB.rl("asparagus"));
-		this.tag(CRItemTags.common("foods/ginger")).addOptional(Modid.WS.rl("ginger_root"));
-		this.tag(CRItemTags.common("foods/fruit/wild_berries")).addOptional(Modid.WS.rl("wild_berries"));
-		this.tag(CRItemTags.common("nuts/peanut")).addOptional(Modid.SOB.rl("peanut"));
+		this.tag(CRItemTags.CONDENSED_MILK).add(TagEntry.optionalElement(Modid.COS.rl("condensed_milk_bottle")));
+		this.tag(CRItemTags.common("foods/asparagus")).add(TagEntry.optionalElement(Modid.SOB.rl("asparagus")));
+		this.tag(CRItemTags.common("foods/ginger")).add(TagEntry.optionalElement(Modid.WS.rl("ginger_root")));
+		this.tag(CRItemTags.common("foods/fruit/wild_berries")).add(TagEntry.optionalElement(Modid.WS.rl("wild_berries")));
+		this.tag(CRItemTags.common("nuts/peanut")).add(TagEntry.optionalElement(Modid.SOB.rl("peanut")));
 		this.tag(CRItemTags.NUTS)
-			.addOptional(Modid.WS.rl("chestnuts"))
-			.addOptional(Modid.SOB.rl("peanut"))
-			.addOptional(Modid.ECO.rl("walnut"));
+			.add(TagEntry.optionalElement(Modid.WS.rl("chestnuts")))
+			.add(TagEntry.optionalElement(Modid.SOB.rl("peanut")))
+			.add(TagEntry.optionalElement(Modid.ECO.rl("walnut")));
 		this.tag(CRItemTags.COOKED_NUTS)
-			.addOptional(Modid.WS.rl("roasted_chestnuts"))
-			.addOptional(Modid.SOB.rl("roasted_peanuts"));
+			.add(TagEntry.optionalElement(Modid.WS.rl("roasted_chestnuts")))
+			.add(TagEntry.optionalElement(Modid.SOB.rl("roasted_peanuts")));
 		this.tag(CRItemTags.ROPES)
 			.add(ModItems.ROPE.get())
-			.addOptional(Modid.SUP.rl("rope"))
-			.addOptional(Modid.Q.rl("rope"));
+			.add(TagEntry.optionalElement(Modid.SUP.rl("rope")))
+			.add(TagEntry.optionalElement(Modid.Q.rl("rope")));
 		this.tag(CRItemTags.STRAW)
 			.add(ModItems.STRAW.get())
-			.addOptionalTag(Modid.SUP.rl("straw"))
-			.addOptional(Modid.SUP.rl("flax"));
+			.add(TagEntry.optionalTag(Modid.SUP.rl("straw")))
+			.add(TagEntry.optionalElement(Modid.SUP.rl("flax")));
 		this.tag(CRItemTags.MUSHROOMS_PORTOBELLO).add(CRItems.PORTOBELLO.get());
 		this.tag(Tags.Items.MUSHROOMS).addTag(CRItemTags.MUSHROOMS_PORTOBELLO);
 		this.tag(CRItemTags.COOKED_MUSHROOMS)
 			.add(CRItems.BAKED_PORTOBELLO_CAP.get())
-			.addOptional(Modid.COS.rl("roasted_mushroom"));
+			.add(TagEntry.optionalElement(Modid.COS.rl("roasted_mushroom")));
 
 		// Diet
 		this.tag(CRItemTags.DIET_FRUITS)
@@ -421,16 +439,16 @@ public class CRItemTagProvider extends ItemTagsProvider {
 		this.tag(CRItemTags.SPRING_CROPS).add(CRItems.LIME_SEEDS.get());
 
 		// Tea and Coffee
-		this.tag(CRItemTags.TEA_LEAVES_GREEN).addOptional(Modid.FR.rl("green_tea_leaves"));
-		this.tag(CRItemTags.TEA_LEAVES_YELLOW).addOptional(Modid.FR.rl("yellow_tea_leaves"));
-		this.tag(CRItemTags.TEA_LEAVES_BLACK).addOptional(Modid.FR.rl("black_tea_leaves"));
-		this.tag(CRItemTags.COFFEE_BEANS).addOptional(Modid.FR.rl("coffee_beans"));
+		this.tag(CRItemTags.TEA_LEAVES_GREEN).add(TagEntry.optionalElement(Modid.FR.rl("green_tea_leaves")));
+		this.tag(CRItemTags.TEA_LEAVES_YELLOW).add(TagEntry.optionalElement(Modid.FR.rl("yellow_tea_leaves")));
+		this.tag(CRItemTags.TEA_LEAVES_BLACK).add(TagEntry.optionalElement(Modid.FR.rl("black_tea_leaves")));
+		this.tag(CRItemTags.COFFEE_BEANS).add(TagEntry.optionalElement(Modid.FR.rl("coffee_beans")));
 
 		// Supplementaries
 		this.tag(CRItemTags.FLOWER_BOX_PLANTABLE)
 			.add(CRItems.PORTOBELLO_COLONY.get())
-			.addOptional(Modid.MND.rl("warped_fungus_colony"))
-			.addOptional(Modid.MND.rl("crimson_fungus_colony"));
+			.add(TagEntry.optionalElement(Modid.MND.rl("warped_fungus_colony")))
+			.add(TagEntry.optionalElement(Modid.MND.rl("crimson_fungus_colony")));
 
 		// Let Fish Love
 		this.tag(CRItemTags.FISH_FOOD_PLATINUM_BASS).add(CRItems.TIGER_PRAWN.get());
@@ -466,7 +484,7 @@ public class CRItemTagProvider extends ItemTagsProvider {
 	}
 
 	@SuppressWarnings("UnusedReturnValue")
-	private TagsProvider.TagAppender<Item> addSelf(TagKey<Item> item) {
-		return this.tag(item).addOptional(item.location());
+	private TagAppender<Item, Item> addSelf(TagKey<Item> item) {
+		return this.tag(item).add(TagEntry.optionalElement(item.location()));
 	}
 }

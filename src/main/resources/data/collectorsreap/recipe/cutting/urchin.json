@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:urchin"
-    }
+    "collectorsreap:urchin"
   ],
   "result": [
     {
@@ -25,9 +23,7 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "neoforge:and",

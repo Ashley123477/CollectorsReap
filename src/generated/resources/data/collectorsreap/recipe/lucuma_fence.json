@@ -13,12 +13,8 @@
   "category": "misc",
   "group": "wooden_fence",
   "key": {
-    "#": {
-      "tag": "c:rods/wooden"
-    },
-    "W": {
-      "item": "collectorsreap:lucuma_planks"
-    }
+    "#": "#c:rods/wooden",
+    "W": "collectorsreap:lucuma_planks"
   },
   "pattern": [
     "W#W",

@@ -18,29 +18,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "collectorsreap:hot_nether_fruits"
-    },
-    {
-      "tag": "collectorsreap:hot_nether_fruits"
-    },
-    {
-      "item": "minecraft:magma_cream"
-    },
-    {
-      "item": "minecraft:magma_cream"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    }
+    "#collectorsreap:hot_nether_fruits",
+    "#collectorsreap:hot_nether_fruits",
+    "minecraft:magma_cream",
+    "minecraft:magma_cream",
+    "#c:foods/fruit/pomegranate"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:spicy_grenadine_jelly"
   }
 }

@@ -11,26 +11,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "collectorsreap:pink_dragon_fruit"
-    },
-    {
-      "tag": "c:foods/raw_pork"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:crops/carrot"
-    }
+    "collectorsreap:pink_dragon_fruit",
+    "#c:foods/raw_pork",
+    "#c:foods/tomato",
+    "#c:crops/carrot"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:dragon_stew"
   }
 }

@@ -13,9 +13,7 @@
   "category": "building",
   "group": "planks",
   "ingredients": [
-    {
-      "tag": "collectorsreap:lucuma_logs"
-    }
+    "#collectorsreap:lucuma_logs"
   ],
   "result": {
     "count": 4,

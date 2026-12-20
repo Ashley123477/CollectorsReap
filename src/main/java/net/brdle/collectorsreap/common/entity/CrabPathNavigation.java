@@ -38,6 +38,11 @@ public class CrabPathNavigation extends PathNavigation {
 		return !this.mob.isInLiquid() || isClearForMovementBetween(this.mob, p_217796_, p_217797_, true);
 	}
 
+	@Override
+	public boolean canNavigateGround() {
+		return true;
+	}
+
 	public boolean isStableDestination(@NotNull BlockPos p_217799_) {
 		return true;
 	}

@@ -1,35 +1,22 @@
 package net.brdle.collectorsreap.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.brdle.collectorsreap.client.animation.TigerPrawnAnimation;
-import net.brdle.collectorsreap.common.entity.TigerPrawn;
-import net.minecraft.client.model.HierarchicalModel;
+import net.brdle.collectorsreap.client.renderer.state.SwimmingRenderState;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.RenderType;
 import org.jetbrains.annotations.NotNull;
 
-public class TigerPrawnModel extends HierarchicalModel<TigerPrawn> {
-	private final ModelPart body;
-	private final ModelPart bone;
-	private final ModelPart frontLegs;
-	private final ModelPart tail1;
-	private final ModelPart smallLegs;
-	private final ModelPart tail2;
-	private final ModelPart tailTip;
-
+public class TigerPrawnModel extends EntityModel<SwimmingRenderState> {
+	private final KeyframeAnimation swimAnimation;
+	private final KeyframeAnimation drownAnimation;
 
 	public TigerPrawnModel(ModelPart root) {
-		super(RenderType::entityCutoutNoCull);
-		this.body = root.getChild("Whole");
-		this.bone = this.body.getChild("bone");
-		this.frontLegs = this.body.getChild("FrontLegs");
-		this.tail1 = this.body.getChild("Tail1");
-		this.smallLegs = this.tail1.getChild("SmallLegs");
-		this.tail2 = this.tail1.getChild("Tail2");
-		this.tailTip = this.tail2.getChild("TailTip");
+		super(root);
+		this.swimAnimation = TigerPrawnAnimation.MODEL_SWIM.bake(root);
+		this.drownAnimation = TigerPrawnAnimation.MODEL_DROWN.bake(root);
 	}
 
 	@SuppressWarnings("unused")
@@ -47,25 +34,9 @@ public class TigerPrawnModel extends HierarchicalModel<TigerPrawn> {
 	}
 
 	@Override
-	public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-	}
-
-	@Override
-	public @NotNull ModelPart root() {
-		return body;
-	}
-
-	@Override
-	public void setupAnim(@NotNull TigerPrawn entity, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
-		/*float f = 1F;
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
-		this.tail1.yRot = -f * 0.45F * Mth.sin(0.6F * age);
-		 */
-		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(entity.swimAnimationState, TigerPrawnAnimation.MODEL_SWIM, age);
-		this.animate(entity.drownAnimationState, TigerPrawnAnimation.MODEL_DROWN, age);
+	public void setupAnim(@NotNull SwimmingRenderState state) {
+		super.setupAnim(state);
+		this.swimAnimation.apply(state.swimAnimationState, state.ageInTicks);
+		this.drownAnimation.apply(state.drownAnimationState, state.ageInTicks);
 	}
 }

@@ -4,7 +4,7 @@ import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.block.TallBushCropBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
@@ -13,7 +13,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 public enum CRCropProgress implements IBlockComponentProvider {
 	INSTANCE;
-	public static final ResourceLocation CROP_PROGRESS = Util.cr("crop_progress");
+	public static final Identifier CROP_PROGRESS = Util.cr("crop_progress");
 
 	private static void addMaturityTooltip(ITooltip tooltip, int age, int maxAge) {
 		tooltip.add(Component.translatable("tooltip.jade.crop_growth",
@@ -32,7 +32,7 @@ public enum CRCropProgress implements IBlockComponentProvider {
 	}
 
 	@Override
-	public ResourceLocation getUid() {
+	public Identifier getUid() {
 		return CROP_PROGRESS;
 	}
 }

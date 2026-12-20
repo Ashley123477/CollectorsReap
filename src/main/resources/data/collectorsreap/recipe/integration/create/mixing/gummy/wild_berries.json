@@ -27,8 +27,8 @@
       "modid": "create"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "ws:wild_berries"
+      "type": "neoforge:registered",
+      "value": "ws:wild_berries"
     },
     {
       "type": "collectorsreap:enabled",

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:ingots/gold"
-    },
-    "d": {
-      "tag": "c:foods/fruit/dragon_fruit"
-    }
+    "#": "#c:ingots/gold",
+    "d": "#c:foods/fruit/dragon_fruit"
   },
   "pattern": [
     "###",
@@ -24,8 +20,8 @@
       "modid": "atmospheric"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "atmospheric:golden_dragon_fruit"
+      "type": "neoforge:registered",
+      "value": "atmospheric:golden_dragon_fruit"
     },
     {
       "type": "neoforge:not",

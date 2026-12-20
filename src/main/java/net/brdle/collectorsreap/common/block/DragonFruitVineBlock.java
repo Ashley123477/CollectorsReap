@@ -1,10 +1,12 @@
 package net.brdle.collectorsreap.common.block;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.brdle.collectorsreap.common.event.CRSoundEvents;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -49,9 +51,8 @@ public class DragonFruitVineBlock extends CropBlock {
 	}
 
 	@Override
- public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-  InteractionResult outcome = useLegacy(state, level, pos, player, hand, hit);
-  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ public InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, hand, hit);
  }
  @Override
  public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -63,7 +64,7 @@ public class DragonFruitVineBlock extends CropBlock {
 			popResource(level, pos, new ItemStack(CRItems.PINK_DRAGON_FRUIT.get(), 1 + random.nextInt(2)));
 			level.playSound(null, pos, CRSoundEvents.PICK_DRAGON_FRUIT.get(), SoundSource.BLOCKS, 1F, 0.8F + random.nextFloat() * 0.4F);
 			level.setBlock(pos, state.setValue(this.getAgeProperty(), 0), 2);
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;
 	}
@@ -170,9 +171,9 @@ public class DragonFruitVineBlock extends CropBlock {
 	}
 
 	@Override
-	public @NotNull BlockState updateShape(BlockState state, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos currentPos, @NotNull BlockPos facingPos) {
+	public @NotNull BlockState updateShape(@NotNull BlockState state, @NotNull LevelReader level, @NotNull ScheduledTickAccess ticks, @NotNull BlockPos currentPos, @NotNull Direction facing, @NotNull BlockPos facingPos, @NotNull BlockState facingState, @NotNull RandomSource random) {
 		if (!state.canSurvive(level, currentPos)) {
-			level.scheduleTick(currentPos, this, 1);
+			ticks.scheduleTick(currentPos, this, 1);
 		}
 		return state;
 	}
@@ -188,7 +189,7 @@ public class DragonFruitVineBlock extends CropBlock {
 	}
 
 	public static void destroyAndPlaceRope(Level level, @NotNull BlockPos pos) {
-		final Block configuredRopeBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()));
+		final Block configuredRopeBlock = BuiltInRegistries.BLOCK.getValue(Identifier.parse(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()));
 		final Block finalRopeBlock = configuredRopeBlock != null ? configuredRopeBlock : ModBlocks.ROPE.get();
 		level.setBlockAndUpdate(pos, finalRopeBlock.defaultBlockState());
 	}

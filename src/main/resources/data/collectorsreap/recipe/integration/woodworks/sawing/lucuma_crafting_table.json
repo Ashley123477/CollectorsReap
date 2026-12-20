@@ -9,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "everycomp:vct/collectorsreap/lucuma_crafting_table"
+      "type": "neoforge:registered",
+      "value": "everycomp:vct/collectorsreap/lucuma_crafting_table"
     },
     {
       "type": "neoforge:mod_loaded",

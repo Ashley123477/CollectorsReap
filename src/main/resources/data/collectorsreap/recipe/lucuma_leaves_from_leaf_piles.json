@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "leaves",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_leaf_pile"
-    }
+    "#": "collectorsreap:lucuma_leaf_pile"
   },
   "pattern": [
     "##",

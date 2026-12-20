@@ -19,18 +19,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:limeade"
-    },
-    {
-      "tag": "neapolitan:mint_leaves"
-    },
-    {
-      "tag": "neapolitan:mint_leaves"
-    }
+    "collectorsreap:limeade",
+    "#neapolitan:mint_leaves",
+    "#neapolitan:mint_leaves"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:mint_limeade"
   }
 }

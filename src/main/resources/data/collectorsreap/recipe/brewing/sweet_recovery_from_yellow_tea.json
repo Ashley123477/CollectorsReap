@@ -20,8 +20,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "farmersrespite:yellow_tea"
+      "type": "neoforge:registered",
+      "value": "farmersrespite:yellow_tea"
     },
     {
       "type": "collectorsreap:enabled",

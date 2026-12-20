@@ -1,14 +1,14 @@
 package net.brdle.collectorsreap.common.item;
 
 import net.brdle.collectorsreap.common.block.FruitBushBlock;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
-public class FruitBushSeedsItem extends ItemNameBlockItem {
+public class FruitBushSeedsItem extends BlockItem {
 	public FruitBushSeedsItem(Block block, Properties properties) {
 		super(block, properties);
 	}

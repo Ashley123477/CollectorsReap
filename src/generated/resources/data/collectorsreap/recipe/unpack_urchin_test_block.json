@@ -12,9 +12,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:urchin_test_block"
-    }
+    "collectorsreap:urchin_test_block"
   ],
   "result": {
     "count": 9,

@@ -6,6 +6,6 @@ import net.minecraft.world.effect.MobEffects;
 
 public class BuzzierBeesCompat {
 	public static net.minecraft.core.Holder<MobEffect> getSunny() {
-		return Modid.BB.effect("sunny", MobEffects.DIG_SPEED);
+		return Modid.BB.effect("sunny", MobEffects.HASTE);
 	}
 }

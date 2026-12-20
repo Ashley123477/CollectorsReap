@@ -31,21 +31,12 @@
   "type": "farmersdelight:cooking",
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/chocolate_bar"
-    }
+    "#c:foods/dough",
+    "#c:cheese/mild/cream",
+    "minecraft:sugar",
+    "#c:foods/chocolate_bar"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:chocolate_cannoli"
   }
 }

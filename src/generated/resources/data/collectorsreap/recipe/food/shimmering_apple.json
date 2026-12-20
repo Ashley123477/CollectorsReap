@@ -8,12 +8,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "a": {
-      "item": "minecraft:golden_apple"
-    },
-    "p": {
-      "item": "collectorsreap:lunar_pearl"
-    }
+    "a": "minecraft:golden_apple",
+    "p": "collectorsreap:lunar_pearl"
   },
   "pattern": [
     "ppp",

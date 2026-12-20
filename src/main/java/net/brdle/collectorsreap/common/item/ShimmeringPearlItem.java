@@ -5,7 +5,7 @@ import net.brdle.collectorsreap.common.entity.ThrownShimmeringPearl;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,12 +23,12 @@ public class ShimmeringPearlItem extends Item {
 	}
 
 	@Override
-	public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+	public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
 		final ItemStack itemstack = player.getItemInHand(hand);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), CRSoundEvents.SHIMMERING_PEARL_THROW.get(), SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
-		player.getCooldowns().addCooldown(this, 15);
+		player.getCooldowns().addCooldown(itemstack, 15);
 		if (!level.isClientSide()) {
-			ThrownShimmeringPearl thrown = new ThrownShimmeringPearl(level, player);
+			ThrownShimmeringPearl thrown = new ThrownShimmeringPearl(level, player, itemstack);
 			thrown.setItem(itemstack);
 			thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0F, 1.75F, 1F);
 			level.addFreshEntity(thrown);
@@ -37,6 +37,6 @@ public class ShimmeringPearlItem extends Item {
 		if (!player.getAbilities().instabuild) {
 			itemstack.shrink(1);
 		}
-		return InteractionResultHolder.sidedSuccess(itemstack, level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 }

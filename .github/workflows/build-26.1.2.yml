@@ -1,0 +1,48 @@
+name: 26.1.2
+
+on:
+    push:
+        branches: [ 26.1.2/neoforge ]
+    pull_request:
+        branches: [ 26.1.2/neoforge ]
+
+jobs:
+    build:
+
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up JDK 25
+              uses: actions/setup-java@v4
+              with:
+                  distribution: 'temurin'
+                  java-version: '25'
+
+            # TODO: drop these two once fd_file_id is set
+            - name: Check out Farmer's Delight
+              uses: actions/checkout@v4
+              with:
+                  repository: Ashley123477/FarmersDelight-Unofficial
+                  ref: main
+                  path: farmersdelight
+
+            - name: Build Farmer's Delight
+              working-directory: farmersdelight
+              run: |
+                  chmod +x gradlew
+                  ./gradlew jar
+
+            - name: Grant execute permission for gradlew
+              run: chmod +x gradlew
+
+            - name: Build with Gradle
+              run: |
+                  FD_JAR=$(ls farmersdelight/build/libs/FarmersDelight-*.jar | grep -v -e sources -e javadoc | head -n 1)
+                  ./gradlew build -Pfd_jar="$PWD/$FD_JAR"
+
+            - name: Upload mod artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: jars
+                  path: ./build/libs/**/*

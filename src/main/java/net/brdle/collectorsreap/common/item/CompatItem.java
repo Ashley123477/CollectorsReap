@@ -23,9 +23,9 @@ public class CompatItem extends Item implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
+	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull net.minecraft.world.item.component.TooltipDisplay display, @NotNull java.util.function.Consumer<Component> comps, @NotNull TooltipFlag isAdvanced) {
 		if (this.enabledText(comps)) {
-			super.appendHoverText(stack, context, comps, isAdvanced);
+			super.appendHoverText(stack, context, display, comps, isAdvanced);
 		}
 	}
 }

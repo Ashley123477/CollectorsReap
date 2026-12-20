@@ -8,7 +8,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -46,7 +46,7 @@ public class CRConfiguredFeatures {
 	private static TreeConfiguration.TreeConfigurationBuilder createLucumaTree(HolderGetter<Block> holdergetter) {
 		return new TreeConfiguration.TreeConfigurationBuilder(
 			BlockStateProvider.simple(CRBlocks.LUCUMA_LOG.get()),
-			new CherryTrunkPlacer(7, 1, 0, new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder().add(ConstantInt.of(1), 1).add(ConstantInt.of(2), 1).add(ConstantInt.of(3), 1).build()), UniformInt.of(2, 4), UniformInt.of(-4, -3), UniformInt.of(-1, 0)),
+			new CherryTrunkPlacer(7, 1, 0, new WeightedListInt(WeightedList.<IntProvider>builder().add(ConstantInt.of(1), 1).add(ConstantInt.of(2), 1).add(ConstantInt.of(3), 1).build()), UniformInt.of(2, 4), UniformInt.of(-4, -3), UniformInt.of(-1, 0)),
 			BlockStateProvider.simple(CRBlocks.LUCUMA_LEAVES.get()),
 			new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 80),
 			Optional.of(new MangroveRootPlacer(
@@ -62,7 +62,8 @@ public class CRConfiguredFeatures {
 					0.2F
 				)
 			)),
-			new TwoLayersFeatureSize(2, 0, 2)
+			new TwoLayersFeatureSize(2, 0, 2),
+			TreeConfiguration.PLACE_BELOW_OVERWORLD_TRUNKS
 		).ignoreVines();
 	}
 

@@ -9,8 +9,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "everycomp:dd/collectorsreap/short_lucuma_door"
+      "type": "neoforge:registered",
+      "value": "everycomp:dd/collectorsreap/short_lucuma_door"
     },
     {
       "type": "neoforge:mod_loaded",

@@ -4,7 +4,7 @@ import net.brdle.collectorsreap.common.block.FruitBushBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
-import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -26,7 +26,7 @@ public class BeeGoToFruitBushGoal extends MoveToBlockGoal {
 
 	public boolean canBeeUse() {
 		return (
-			!this.getBee().hasRestriction() &&
+			!this.getBee().hasHome() &&
 				!this.getBee().isAngry() &&
 				this.getBee().getCropsGrownSincePollination() < 10 &&
 				this.getBee().hasNectar()

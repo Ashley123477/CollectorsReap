@@ -7,29 +7,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "tag": "c:crops/rice"
-    }
+    "#c:foods/raw_chicken",
+    "minecraft:honey_bottle",
+    "#c:foods/fruit/lime",
+    "#c:foods/onion",
+    "#c:crops/rice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:honey_lime_chicken"
   }
 }

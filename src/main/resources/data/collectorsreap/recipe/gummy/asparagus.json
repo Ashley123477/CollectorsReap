@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/asparagus"
-    },
-    {
-      "tag": "c:crops/carrot"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "#c:foods/asparagus",
+    "#c:crops/carrot",
+    "#c:foods/onion",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "collectorsreap:asparagus_aspic"

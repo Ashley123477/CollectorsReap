@@ -6,12 +6,12 @@ import net.brdle.collectorsreap.data.CRItemTags;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,17 +21,17 @@ public class UrchinDartItem extends Item {
 	}
 
 	@Override
-	public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+	public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
 		if (hand == InteractionHand.MAIN_HAND) {
 			player.startUsingItem(hand);
-			return InteractionResultHolder.consume(player.getItemInHand(hand));
+			return InteractionResult.CONSUME;
 		}
 		return super.use(level, player, hand);
 	}
 
 	@Override
-	public @NotNull UseAnim getUseAnimation(@NotNull ItemStack stack) {
-		return UseAnim.SPEAR;
+	public @NotNull ItemUseAnimation getUseAnimation(@NotNull ItemStack stack) {
+		return ItemUseAnimation.TRIDENT;
 	}
 
 	@Override
@@ -40,10 +40,10 @@ public class UrchinDartItem extends Item {
 	}
 
 	@Override
-	public void releaseUsing(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity, int timeLeft) {
+	public boolean releaseUsing(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity, int timeLeft) {
 		if (entity instanceof Player player) {
 			if (this.getUseDuration(stack, entity) - timeLeft >= 10) {
-				player.getCooldowns().addCooldown(this, 20);
+				player.getCooldowns().addCooldown(stack, 20);
 				if (!level.isClientSide()) {
 					boolean holdingShooter = player.getItemInHand(InteractionHand.OFF_HAND).is(CRItemTags.DART_SHOOTERS);
 					float velocity = holdingShooter ? 3F : 2F;
@@ -64,7 +64,9 @@ public class UrchinDartItem extends Item {
 				if (!player.getAbilities().instabuild) {
 					stack.shrink(1);
 				}
+				return true;
 			}
 		}
+		return false;
 	}
 }

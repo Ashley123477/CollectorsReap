@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "collectorsreap:item/straw_brush"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "collectorsreap:item/pollinated_straw_brush"
+    },
+    "property": "collectorsreap:pollinated"
+  }
+}

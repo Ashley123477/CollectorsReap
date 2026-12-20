@@ -7,22 +7,20 @@ Farmer's Delight addon with foods scavenged from the wild.
   <img src="https://cf.way2muchnoise.eu/full_807101_downloads.svg" alt="Curseforge Downloads">
 </a>
 
-## Unofficial NeoForge 1.21.1 port
+## Unofficial NeoForge 26.1.2 port
 
-This branch is an **unofficial, community-maintained port** of Collector's Reap to Minecraft 1.21.1 and NeoForge. It is not made or endorsed by the original authors, so please report port issues [here](https://github.com/Ashley123477/CollectorsReap/issues) rather than to the original project.
+This is an unofficial port of Collector's Reap to NeoForge 26.1.2. It isn't made or endorsed by the original authors, so please report problems with it [here](https://github.com/Ashley123477/CollectorsReap/issues) and not to them.
 
-Download: [Collector's Reap (NeoForge Unofficial Port)](https://www.curseforge.com/minecraft/mc-mods/collectors-reap-neoforge-unofficial-port) on CurseForge.
+Download it on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/collectors-reap-neoforge-unofficial-port).
 
-**Requires:** NeoForge 21.1.257+, Farmer's Delight 1.3.4+, Blueprint 8.2.0+ and Java 21.
+You need NeoForge 26.1.2.130 or newer, Farmer's Delight 26.1.2-1.3.4 or newer and Java 25. Blueprint isn't needed anymore.
 
-**Not yet supported:** Farmer's Respite, Nirvana, Let Fish Love and Let More Fish Love compat. Forge 1.20.1 worlds are not guaranteed to carry over, so back up before updating.
+Farmer's Respite, Nirvana, Let Fish Love and Let More Fish Love compat doesn't work yet. Back up your world before updating, especially from Forge 1.20.1.
 
-Build with `./gradlew build`; the jar is written to `build/libs/`.
-
-See [changelog.md](changelog.md) for the port's releases and the original mod's history.
+To build it yourself run `./gradlew build`, the jar ends up in `build/libs/`.
 
 ## Credits
 
-- **Original mod:** Collector's Reap by **brdbrn** ([brnbrd/CollectorsReap](https://github.com/brnbrd/CollectorsReap)) and **reNIK03**, with thanks to vectorwing for Farmer's Delight. All original code, art and design are theirs.
-- **NeoForge 1.21.1 port:** [Ashley123477](https://github.com/Ashley123477).
-- **License:** MIT, as in the original; see [LICENSE](LICENSE). The original copyright notice is kept unchanged.
+Collector's Reap was made by brdbrn ([original repo](https://github.com/brnbrd/CollectorsReap)) and reNIK03, with thanks to vectorwing for Farmer's Delight. All original code, art and design are theirs. Ported by [Ashley123477](https://github.com/Ashley123477).
+
+MIT licensed like the original, see [LICENSE](LICENSE).

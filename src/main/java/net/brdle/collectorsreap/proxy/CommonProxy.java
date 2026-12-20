@@ -33,7 +33,7 @@ public class CommonProxy {
 		forgeBus.register(new ForgeEvents());
 		modBus.register(new ModEvents());
 		// Datagen classes are client only, crashes servers otherwise
-		if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+		if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) {
 			modBus.register(new Generators());
 		}
 		CRFluids.create(modBus);

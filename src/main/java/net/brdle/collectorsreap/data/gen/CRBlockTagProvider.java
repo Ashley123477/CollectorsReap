@@ -1,6 +1,6 @@
 package net.brdle.collectorsreap.data.gen;
 
-import com.teamabnormals.blueprint.core.other.tags.BlueprintBlockTags;
+import net.brdle.collectorsreap.common.registry.CRRegistries;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.block.CRBlocks;
@@ -9,35 +9,52 @@ import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.data.CRBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagEntry;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class CRBlockTagProvider extends BlockTagsProvider {
-	public CRBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-		super(output, lookupProvider, CollectorsReap.MODID, existingFileHelper);
+	// Blueprint, Woodworks
+	private static final TagKey<Block> LEAF_PILES = tag("woodworks", "leaf_piles");
+	private static final TagKey<Block> WOODEN_BOARDS = tag("woodworks", "wooden_boards");
+	private static final TagKey<Block> WOODEN_BEEHIVES = tag("blueprint", "wooden_beehives");
+	private static final TagKey<Block> WOODEN_LADDERS = tag("blueprint", "wooden_ladders");
+	private static final TagKey<Block> WOODEN_BOOKSHELVES = tag("blueprint", "wooden_bookshelves");
+	private static final TagKey<Block> WOODEN_CHISELED_BOOKSHELVES = tag("blueprint", "wooden_chiseled_bookshelves");
+	private static final TagKey<Block> WOODEN_CHESTS = tag("blueprint", "wooden_chests");
+	private static final TagKey<Block> WOODEN_TRAPPED_CHESTS = tag("blueprint", "wooden_trapped_chests");
+
+	public CRBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(output, lookupProvider, CollectorsReap.MODID);
+	}
+
+	private static TagKey<Block> tag(String namespace, String path) {
+		return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(namespace, path));
 	}
 
 	@Override
-	public void addTags(HolderLookup.@NotNull Provider provider) {
+	protected void addTags(HolderLookup.@NotNull Provider provider) {
 		// Collector's Reap
 		this.tag(CRBlockTags.CROPS_PLANTABLE_ON)
 			.add(Blocks.FARMLAND)
 			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
-			.addOptionalTag(Modid.GR.rl("farmlands"))
-			.addOptional(Modid.MND.rl("resurgent_soil_farmland"));
+			.add(TagEntry.optionalTag(Modid.GR.rl("farmlands")))
+			.add(TagEntry.optionalElement(Modid.MND.rl("resurgent_soil_farmland")));
 		this.tag(CRBlockTags.PORTOBELLO_SPAWNABLE_ON)
 			.addTag(ModTags.Blocks.MUSHROOM_COLONY_GROWABLE_ON)
-			.addTag(BlockTags.MUSHROOM_GROW_BLOCK)
+			.addTag(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT)
 			.addTag(BlockTags.DIRT);
 		this.tag(CRBlockTags.LIME_SPAWNABLE_ON)
 			.addTag(BlockTags.DIRT)
@@ -45,9 +62,9 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 		this.tag(CRBlockTags.DRAGON_FRUIT_SPAWNABLE_ON)
 			.addTag(Tags.Blocks.SANDS_RED);
 		this.tag(CRBlockTags.STYGIAN_POMEGRANATE_GROWABLE_ON)
-			.addOptional(Modid.MND.rl("resurgent_soil"))
-			.addOptional(Modid.MND.rl("resurgent_soil_farmland"))
-			.addOptional(Modid.ND.rl("rich_soul_soil"));
+			.add(TagEntry.optionalElement(Modid.MND.rl("resurgent_soil")))
+			.add(TagEntry.optionalElement(Modid.MND.rl("resurgent_soil_farmland")))
+			.add(TagEntry.optionalElement(Modid.ND.rl("rich_soul_soil")));
 		this.tag(CRBlockTags.POMEGRANATE_FAST_ON)
 			.addTag(CRBlockTags.STYGIAN_POMEGRANATE_GROWABLE_ON)
 			.addTag(BlockTags.NYLIUM);
@@ -56,8 +73,8 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.addTag(Tags.Blocks.GRAVELS)
 			.add(Blocks.WATER)
 			.add(Blocks.CLAY)
-			.addOptionalTag(Modid.Q.rl("crab_spawnable"))
-			.addOptionalTag(Modid.CRAB.rl("crab_spawn_on"));
+			.add(TagEntry.optionalTag(Modid.Q.rl("crab_spawnable")))
+			.add(TagEntry.optionalTag(Modid.CRAB.rl("crab_spawn_on")));
 		this.tag(CRBlockTags.LUCUMA_LOGS)
 			.add(CRBlocks.LUCUMA_LOG.get())
 			.add(CRBlocks.LUCUMA_WOOD.get())
@@ -70,7 +87,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.add(Blocks.VINE);
 
 		// Minecraft
-		CRBlocks.HELPER.getDeferredRegister().getEntries()
+		CRRegistries.BLOCKS.getEntries()
 			.stream()
 			.map(DeferredHolder::get)
 			.filter(b -> b instanceof EffectCandleCakeBlock)
@@ -101,7 +118,7 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.add(CRBlocks.DAMSELFLOWER.get())
 			.add(CRBlocks.MOONTEAR.get())
 			.add(CRBlocks.SKULL_LILY.get());
-		this.tag(BlockTags.TALL_FLOWERS)
+		this.tag(BlockTags.FLOWERS)
 			.add(CRBlocks.BULBOUS_ROSE.get())
 			.add(CRBlocks.HEARTPETALS.get());
 		this.tag(BlockTags.CROPS)
@@ -192,14 +209,14 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 			.add(CRBlocks.DRAGON_BUSH.get());
 
 		// Blueprint
-		this.tag(BlueprintBlockTags.LEAF_PILES).add(CRBlocks.LUCUMA_LEAF_PILE.get());
-		this.tag(BlueprintBlockTags.WOODEN_BEEHIVES).add(CRBlocks.LUCUMA_BEEHIVE.get());
-		this.tag(BlueprintBlockTags.WOODEN_LADDERS).add(CRBlocks.LUCUMA_LADDER.get());
-		this.tag(BlueprintBlockTags.WOODEN_BOOKSHELVES).add(CRBlocks.LUCUMA_BOOKSHELF.get());
-		this.tag(BlueprintBlockTags.WOODEN_CHISELED_BOOKSHELVES).add(CRBlocks.CHISELED_LUCUMA_BOOKSHELF.get());
-		this.tag(BlueprintBlockTags.WOODEN_BOARDS).add(CRBlocks.LUCUMA_BOARDS.get());
-		this.tag(BlueprintBlockTags.WOODEN_CHESTS).add(CRBlocks.LUCUMA_CHEST.get());
-		this.tag(BlueprintBlockTags.WOODEN_TRAPPED_CHESTS).add(CRBlocks.TRAPPED_LUCUMA_CHEST.get());
+		this.tag(LEAF_PILES).add(CRBlocks.LUCUMA_LEAF_PILE.get());
+		this.tag(WOODEN_BEEHIVES).add(CRBlocks.LUCUMA_BEEHIVE.get());
+		this.tag(WOODEN_LADDERS).add(CRBlocks.LUCUMA_LADDER.get());
+		this.tag(WOODEN_BOOKSHELVES).add(CRBlocks.LUCUMA_BOOKSHELF.get());
+		this.tag(WOODEN_CHISELED_BOOKSHELVES).add(CRBlocks.CHISELED_LUCUMA_BOOKSHELF.get());
+		this.tag(WOODEN_BOARDS).add(CRBlocks.LUCUMA_BOARDS.get());
+		this.tag(WOODEN_CHESTS).add(CRBlocks.LUCUMA_CHEST.get());
+		this.tag(WOODEN_TRAPPED_CHESTS).add(CRBlocks.TRAPPED_LUCUMA_CHEST.get());
 
 		// Serene Seasons
 		this.tag(CRBlockTags.WINTER_CROPS);

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lucuma"
+    }
+  ],
+  "wants": {
+    "count": 3,
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "count": 3,
+    "id": "collectorsreap:lucuma"
+  },
+  "max_uses": 5,
+  "xp": 1,
+  "reputation_discount": 1.0
+}

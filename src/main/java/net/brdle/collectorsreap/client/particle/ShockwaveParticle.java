@@ -6,11 +6,9 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 
-@OnlyIn(Dist.CLIENT)
 public class ShockwaveParticle extends HugeExplosionParticle {
 	ShockwaveParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pQuadSizeMultiplier, SpriteSet pSprites) {
 		super(pLevel, pX, pY, pZ, pQuadSizeMultiplier, pSprites);
@@ -19,7 +17,6 @@ public class ShockwaveParticle extends HugeExplosionParticle {
 		this.setSpriteFromAge(pSprites);
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	public static class Provider implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet sprite;
 
@@ -27,9 +24,9 @@ public class ShockwaveParticle extends HugeExplosionParticle {
 			this.sprite = pSprites;
 		}
 
-		public Particle createParticle(@NotNull SimpleParticleType pType, @NotNull ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
+		public Particle createParticle(@NotNull SimpleParticleType pType, @NotNull ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, @NotNull RandomSource random) {
 			ShockwaveParticle acid = new ShockwaveParticle(pLevel, pX, pY, pZ, pXSpeed, this.sprite);
-			acid.pickSprite(this.sprite);
+			acid.setSprite(this.sprite.get(random));
 			return acid;
 		}
 	}

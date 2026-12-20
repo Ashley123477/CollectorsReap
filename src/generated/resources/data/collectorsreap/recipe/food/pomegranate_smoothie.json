@@ -26,24 +26,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "c:foods/fruit/banana"
-    },
-    {
-      "tag": "c:ice_cubes"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "#c:foods/fruit/pomegranate",
+    "#c:foods/fruit/pomegranate",
+    "#c:foods/fruit/banana",
+    "#c:ice_cubes",
+    "minecraft:glass_bottle"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_smoothie"
   }
 }

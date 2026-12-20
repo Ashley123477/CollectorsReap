@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lime"
+    },
+    {
+      "type": "collectorsreap:enabled",
+      "value": "lime_seeds"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "collectorsreap:lime_seeds"
+  },
+  "max_uses": 5,
+  "xp": 1,
+  "reputation_discount": 1.0
+}

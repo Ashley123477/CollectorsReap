@@ -19,30 +19,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "tag": "neapolitan:dried_vanilla_pods"
-    },
-    {
-      "tag": "c:foods/fruit/strawberry"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:ice_cubes"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "collectorsreap:lucuma",
+    "#neapolitan:dried_vanilla_pods",
+    "#c:foods/fruit/strawberry",
+    "#c:drinks/milk",
+    "#c:ice_cubes",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:sunny_ice_cream"
   }
 }

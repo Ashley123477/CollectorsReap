@@ -1,15 +1,10 @@
 package net.brdle.collectorsreap.common.loot;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.config.CRConfig;
-import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
@@ -30,8 +25,8 @@ public class LootItemEnabledCondition implements LootItemCondition {
 	}
 
 	@Override
-	public @NotNull LootItemConditionType getType() {
-		return CRLootItemConditions.ENABLED.get();
+	public @NotNull com.mojang.serialization.MapCodec<LootItemEnabledCondition> codec() {
+		return CODEC;
 	}
 
 	/**

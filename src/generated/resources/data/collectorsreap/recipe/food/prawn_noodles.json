@@ -7,26 +7,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:cooked_prawn"
-    },
-    {
-      "tag": "c:foods/pasta"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "#c:cooked_prawn",
+    "#c:foods/pasta",
+    "#c:foods/onion",
+    "minecraft:dried_kelp"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:prawn_noodles"
   }
 }

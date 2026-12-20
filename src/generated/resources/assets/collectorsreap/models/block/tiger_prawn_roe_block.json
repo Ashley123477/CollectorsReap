@@ -1,8 +1,13 @@
 {
   "parent": "minecraft:block/frogspawn",
-  "render_type": "minecraft:translucent",
   "textures": {
-    "particle": "collectorsreap:block/tiger_prawn_roe_block",
-    "texture": "collectorsreap:block/tiger_prawn_roe_block"
+    "particle": {
+      "force_translucent": true,
+      "sprite": "collectorsreap:block/tiger_prawn_roe_block"
+    },
+    "texture": {
+      "force_translucent": true,
+      "sprite": "collectorsreap:block/tiger_prawn_roe_block"
+    }
   }
 }

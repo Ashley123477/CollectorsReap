@@ -41,7 +41,7 @@ public class TigerPrawn extends WaterCreature {
 	}
 
 	private boolean isMovingInWater() {
-		return this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D && this.isInWaterOrBubble();
+		return this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D && this.isInWater();
 	}
 
 	@Override

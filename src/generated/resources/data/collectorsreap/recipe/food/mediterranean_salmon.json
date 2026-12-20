@@ -15,29 +15,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_salmon"
-    },
-    {
-      "item": "collectorsreap:lime_slice"
-    },
-    {
-      "tag": "c:crops/potato"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    }
+    "#c:foods/raw_salmon",
+    "collectorsreap:lime_slice",
+    "#c:crops/potato",
+    "#c:foods/tomato",
+    "#c:foods/onion"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:mediterranean_salmon"
   }
 }

@@ -1,28 +1,22 @@
 package net.brdle.collectorsreap.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.brdle.collectorsreap.client.animation.PlatinumBassAnimation;
-import net.brdle.collectorsreap.common.entity.PlatinumBass;
-import net.minecraft.client.model.HierarchicalModel;
+import net.brdle.collectorsreap.client.renderer.state.SwimmingRenderState;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import org.jetbrains.annotations.NotNull;
 
-public class PlatinumBassModel extends HierarchicalModel<PlatinumBass> {
-	private final ModelPart body;
-	private final ModelPart leftFin;
-	private final ModelPart rightFin;
-	private final ModelPart head;
-	private final ModelPart tail;
+public class PlatinumBassModel extends EntityModel<SwimmingRenderState> {
+	private final KeyframeAnimation swimAnimation;
+	private final KeyframeAnimation drownAnimation;
 
 	public PlatinumBassModel(ModelPart root) {
-		this.body = root.getChild("Body");
-		this.leftFin = this.body.getChild("LeftFin");
-		this.rightFin = this.body.getChild("RightFin");
-		this.head = this.body.getChild("Head");
-		this.tail = this.body.getChild("Tail");
+		super(root);
+		this.swimAnimation = PlatinumBassAnimation.MODEL_SWIM.bake(root);
+		this.drownAnimation = PlatinumBassAnimation.MODEL_DROWN.bake(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -49,19 +43,9 @@ public class PlatinumBassModel extends HierarchicalModel<PlatinumBass> {
 	}
 
 	@Override
-	public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		this.body.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-	}
-
-	@Override
-	public @NotNull ModelPart root() {
-		return this.body;
-	}
-
-	@Override
-	public void setupAnim(PlatinumBass entity, float pLimbSwing, float pLimbSwingAmount, float age, float pNetHeadYaw, float pHeadPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(entity.swimAnimationState, PlatinumBassAnimation.MODEL_SWIM, age);
-		this.animate(entity.drownAnimationState, PlatinumBassAnimation.MODEL_DROWN, age);
+	public void setupAnim(@NotNull SwimmingRenderState state) {
+		super.setupAnim(state);
+		this.swimAnimation.apply(state.swimAnimationState, state.ageInTicks);
+		this.drownAnimation.apply(state.drownAnimationState, state.ageInTicks);
 	}
 }

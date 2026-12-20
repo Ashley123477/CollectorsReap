@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/wild_berries"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "#c:foods/fruit/wild_berries",
+    "minecraft:sugar",
+    "minecraft:honey_bottle",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "collectorsreap:wild_berry_gummy"
@@ -25,8 +17,8 @@
       "value": "wild_berry_gummy"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "windswept:wild_berries"
+      "type": "neoforge:registered",
+      "value": "windswept:wild_berries"
     }
   ]
 }

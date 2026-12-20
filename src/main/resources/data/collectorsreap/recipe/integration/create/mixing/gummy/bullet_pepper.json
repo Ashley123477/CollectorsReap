@@ -27,8 +27,8 @@
       "modid": "create"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "mynethersdelight:bullet_pepper"
+      "type": "neoforge:registered",
+      "value": "mynethersdelight:bullet_pepper"
     },
     {
       "type": "collectorsreap:enabled",

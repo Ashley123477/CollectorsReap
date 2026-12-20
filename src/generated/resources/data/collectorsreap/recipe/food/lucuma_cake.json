@@ -12,21 +12,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "tag": "c:eggs"
-    },
-    "l": {
-      "tag": "c:foods/fruit/lucuma"
-    },
-    "m": {
-      "tag": "c:drinks/milk"
-    },
-    "s": {
-      "item": "minecraft:sugar"
-    },
-    "w": {
-      "tag": "c:crops/grain"
-    }
+    "e": "#c:eggs",
+    "l": "#c:foods/fruit/lucuma",
+    "m": "#c:drinks/milk",
+    "s": "minecraft:sugar",
+    "w": "#c:crops/grain"
   },
   "pattern": [
     "mlm",
@@ -34,7 +24,6 @@
     "wlw"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_cake"
   }
 }

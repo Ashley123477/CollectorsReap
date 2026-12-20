@@ -8,33 +8,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:apple"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "item": "minecraft:melon_slice"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "minecraft:apple",
+    "#c:foods/cabbage",
+    "minecraft:melon_slice",
+    "#c:foods/fruit/pomegranate",
+    "#c:foods/fruit/lime",
+    "minecraft:sweet_berries",
+    "#c:foods/tomato",
+    "minecraft:bowl"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:deluxe_salad"
   }
 }

@@ -7,13 +7,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import java.util.concurrent.CompletableFuture;
 import org.jetbrains.annotations.NotNull;
 
 public class CREntityTagProvider extends EntityTypeTagsProvider {
-	public CREntityTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, ExistingFileHelper helper) {
-		super(output, provider, CollectorsReap.MODID, helper);
+	public CREntityTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+		super(output, provider, CollectorsReap.MODID);
 	}
 
 	@Override

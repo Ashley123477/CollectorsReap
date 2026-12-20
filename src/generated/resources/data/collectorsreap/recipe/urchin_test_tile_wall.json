@@ -12,9 +12,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "x": {
-      "item": "collectorsreap:urchin_test_tiles"
-    }
+    "x": "collectorsreap:urchin_test_tiles"
   },
   "pattern": [
     "xxx",

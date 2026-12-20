@@ -20,30 +20,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pomegranate_cake_slice"
-    }
+    "collectorsreap:pomegranate_cake_slice",
+    "collectorsreap:pomegranate_cake_slice",
+    "collectorsreap:pomegranate_cake_slice",
+    "collectorsreap:pomegranate_cake_slice",
+    "collectorsreap:pomegranate_cake_slice",
+    "collectorsreap:pomegranate_cake_slice",
+    "collectorsreap:pomegranate_cake_slice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_cake"
   }
 }

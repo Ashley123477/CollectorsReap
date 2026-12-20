@@ -13,12 +13,8 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": {
-      "item": "collectorsreap:lucuma_slab"
-    },
-    "T": {
-      "item": "collectorsreap:lucuma_trapdoor"
-    }
+    "S": "collectorsreap:lucuma_slab",
+    "T": "collectorsreap:lucuma_trapdoor"
   },
   "pattern": [
     "SSS",
@@ -26,7 +22,6 @@
     "SSS"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_cabinet"
   }
 }

@@ -27,21 +27,12 @@
   "type": "farmersdelight:cooking",
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/bullet_pepper"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "tag": "c:raw_clam"
-    },
-    {
-      "item": "farmersdelight:bacon"
-    }
+    "#c:foods/bullet_pepper",
+    "#c:cheese/mild/cream",
+    "#c:raw_clam",
+    "farmersdelight:bacon"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:bullet_pepper_popper"
   }
 }

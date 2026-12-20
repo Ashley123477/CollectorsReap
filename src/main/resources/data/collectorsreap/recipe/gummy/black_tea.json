@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:tea_leaves/black"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "#c:tea_leaves/black",
+    "minecraft:sugar",
+    "minecraft:honey_bottle",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "collectorsreap:black_tea_gummy"

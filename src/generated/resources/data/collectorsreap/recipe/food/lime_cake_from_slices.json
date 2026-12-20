@@ -16,30 +16,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    },
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    },
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    },
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    },
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    },
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    },
-    {
-      "item": "collectorsreap:lime_cake_slice"
-    }
+    "collectorsreap:lime_cake_slice",
+    "collectorsreap:lime_cake_slice",
+    "collectorsreap:lime_cake_slice",
+    "collectorsreap:lime_cake_slice",
+    "collectorsreap:lime_cake_slice",
+    "collectorsreap:lime_cake_slice",
+    "collectorsreap:lime_cake_slice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lime_cake"
   }
 }

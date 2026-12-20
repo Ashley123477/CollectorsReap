@@ -12,27 +12,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "collectorsreap:baked_portobello_cap"
-    },
-    {
-      "item": "collectorsreap:chieftain_claw"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    }
+    "#c:foods/bread",
+    "collectorsreap:baked_portobello_cap",
+    "collectorsreap:chieftain_claw",
+    "farmersdelight:beef_patty",
+    "#c:foods/tomato",
+    "#c:foods/onion"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:land_and_sea_burger"
   }
 }

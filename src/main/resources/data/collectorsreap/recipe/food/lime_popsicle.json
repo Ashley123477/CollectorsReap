@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:foods/fruit/lime"
-    },
-    "i": {
-      "tag": "c:ice_cubes"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "c": "#c:foods/fruit/lime",
+    "i": "#c:ice_cubes",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     " cc",

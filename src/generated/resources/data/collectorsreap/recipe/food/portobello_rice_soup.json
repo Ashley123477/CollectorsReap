@@ -15,26 +15,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "collectorsreap:baked_portobello_cap"
-    },
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "tag": "c:crops/carrot"
-    }
+    "collectorsreap:baked_portobello_cap",
+    "#c:crops/rice",
+    "#c:foods/onion",
+    "#c:crops/carrot"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:portobello_rice_soup"
   }
 }

@@ -24,7 +24,7 @@ run-*/
 logs/
 *.log
 
-# jars (the Gradle wrapper is kept)
+# jars
 jars
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
@@ -40,3 +40,12 @@ local.properties
 
 # Never commit executables
 *.exe
+
+# local stuff
+/.*/
+!/.github/
+*-tmp/
+/*.md
+!/README.md
+!/changelog.md
+/src/gameTest/

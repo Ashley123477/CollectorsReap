@@ -17,16 +17,13 @@
   "category": "misc",
   "group": "wooden_boards",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_slab"
-    }
+    "#": "collectorsreap:lucuma_slab"
   },
   "pattern": [
     "#",
     "#"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_boards"
   }
 }

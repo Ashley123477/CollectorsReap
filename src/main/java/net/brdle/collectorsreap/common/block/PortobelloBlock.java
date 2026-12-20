@@ -46,8 +46,8 @@ public class PortobelloBlock extends MushroomBlock {
 			return true;
 		}
 		// Let the soil decide first, then fall back to vanilla
-		final net.neoforged.neoforge.common.util.TriState soil = blockstate.canSustainPlant(level, blockpos, Direction.UP, pState);
-		return soil.isDefault() ? blockstate.isSolidRender(level, blockpos) : soil.isTrue();
+		final net.minecraft.util.TriState soil = blockstate.canSustainPlant(level, blockpos, Direction.UP, pState);
+		return soil.isDefault() ? blockstate.isSolidRender() : soil.isTrue();
 	}
 
 	@Override

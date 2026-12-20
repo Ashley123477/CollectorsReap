@@ -8,24 +8,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": {
-      "tag": "c:foods/cheese"
-    },
-    "e": {
-      "tag": "c:eggs"
-    },
-    "m": {
-      "tag": "c:drinks/milk"
-    },
-    "o": {
-      "tag": "c:foods/onion"
-    },
-    "p": {
-      "tag": "c:mushrooms/portobello"
-    },
-    "r": {
-      "item": "farmersdelight:pie_crust"
-    }
+    "c": "#c:foods/cheese",
+    "e": "#c:eggs",
+    "m": "#c:drinks/milk",
+    "o": "#c:foods/onion",
+    "p": "#c:mushrooms/portobello",
+    "r": "farmersdelight:pie_crust"
   },
   "pattern": [
     "pop",
@@ -33,7 +21,6 @@
     "ere"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:portobello_quiche"
   }
 }

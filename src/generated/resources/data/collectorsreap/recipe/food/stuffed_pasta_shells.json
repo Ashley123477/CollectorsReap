@@ -15,26 +15,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
-    },
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "tag": "c:mushrooms"
-    }
+    "#c:foods/dough",
+    "farmersdelight:tomato_sauce",
+    "#c:cheese/mild/cream",
+    "#c:mushrooms"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:stuffed_pasta_shells"
   }
 }

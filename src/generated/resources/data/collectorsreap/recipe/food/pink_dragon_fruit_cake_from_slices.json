@@ -16,30 +16,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit_cake_slice"
-    }
+    "collectorsreap:pink_dragon_fruit_cake_slice",
+    "collectorsreap:pink_dragon_fruit_cake_slice",
+    "collectorsreap:pink_dragon_fruit_cake_slice",
+    "collectorsreap:pink_dragon_fruit_cake_slice",
+    "collectorsreap:pink_dragon_fruit_cake_slice",
+    "collectorsreap:pink_dragon_fruit_cake_slice",
+    "collectorsreap:pink_dragon_fruit_cake_slice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pink_dragon_fruit_cake"
   }
 }

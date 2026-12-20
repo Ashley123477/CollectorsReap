@@ -3,17 +3,15 @@ package net.brdle.collectorsreap.client.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@OnlyIn(Dist.CLIENT)
-public class SurgeParticle extends TextureSheetParticle {
+public class SurgeParticle extends SingleQuadParticle {
 	private final SpriteSet sprites;
 
 	SurgeParticle(ClientLevel level, double x, double y, double z, SpriteSet sprites) {
-		super(level, x, y, z);
+		super(level, x, y, z, sprites.first());
 		this.hasPhysics = false;
 		this.gravity = 0F;
 		this.friction = 1F;
@@ -28,11 +26,10 @@ public class SurgeParticle extends TextureSheetParticle {
 	}
 
 	@Override
-	public @NotNull ParticleRenderType getRenderType() {
-		return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+	protected @NotNull SingleQuadParticle.Layer getLayer() {
+		return SingleQuadParticle.Layer.OPAQUE;
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	public static class Provider implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet sprites;
 
@@ -41,7 +38,7 @@ public class SurgeParticle extends TextureSheetParticle {
 		}
 
 		@Override
-		public @Nullable Particle createParticle(@NotNull SimpleParticleType type, @NotNull ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+		public @Nullable Particle createParticle(@NotNull SimpleParticleType type, @NotNull ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, @NotNull RandomSource random) {
 			return new SurgeParticle(level, x, y, z, this.sprites);
 		}
 	}

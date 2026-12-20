@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:stygian_pomegranate"
-    }
+    "collectorsreap:stygian_pomegranate"
   ],
   "result": [
     {
@@ -19,9 +17,7 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "neoforge:and",

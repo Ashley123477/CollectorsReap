@@ -15,11 +15,13 @@ import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.Bucketable;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -109,15 +111,15 @@ public abstract class WaterCreature extends WaterAnimal implements Bucketable {
 	}
 
 	@Override
-	public void addAdditionalSaveData(@NotNull CompoundTag pCompound) {
-		super.addAdditionalSaveData(pCompound);
-		pCompound.putBoolean("FromBucket", this.fromBucket());
+	protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putBoolean("FromBucket", this.fromBucket());
 	}
 
 	@Override
-	public void readAdditionalSaveData(@NotNull CompoundTag pCompound) {
-		super.readAdditionalSaveData(pCompound);
-		this.setFromBucket(pCompound.getBoolean("FromBucket"));
+	protected void readAdditionalSaveData(@NotNull ValueInput input) {
+		super.readAdditionalSaveData(input);
+		this.setFromBucket(input.getBooleanOr("FromBucket", false));
 	}
 
 	@Override

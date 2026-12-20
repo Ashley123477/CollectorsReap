@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "neapolitan:dried_vanilla_pods"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "#neapolitan:dried_vanilla_pods",
+    "minecraft:sugar",
+    "minecraft:honey_bottle",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "collectorsreap:vanilla_gummy"

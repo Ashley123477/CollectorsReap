@@ -1,5 +1,7 @@
 package net.brdle.collectorsreap.common.block;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.brdle.collectorsreap.data.CRBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -106,7 +108,7 @@ public abstract class TallBushCropBlock extends DoublePlantBlock implements Bone
 	}
 
 	@Override
-	public @NotNull BlockState updateShape(BlockState state, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockPos facingPos) {
+	public @NotNull BlockState updateShape(@NotNull BlockState state, @NotNull LevelReader level, @NotNull ScheduledTickAccess ticks, @NotNull BlockPos pos, @NotNull Direction facing, @NotNull BlockPos facingPos, @NotNull BlockState facingState, @NotNull RandomSource random) {
 		// Can't stand without its top half
 		if (facing == Direction.UP && this.isLower(state) && this.isTall(state) && !this.isUpper(facingState)) {
 			return Blocks.AIR.defaultBlockState();
@@ -133,11 +135,11 @@ public abstract class TallBushCropBlock extends DoublePlantBlock implements Bone
 	}
 
 	@Override
-	public void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
-		if (entity instanceof Ravager && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+	public void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity, @NotNull net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+		if (entity instanceof Ravager && level instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.MOB_GRIEFING)) {
 			level.destroyBlock(pos, true, entity);
 		}
-		super.entityInside(state, level, pos, entity);
+		super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
 	}
 
 	@Override

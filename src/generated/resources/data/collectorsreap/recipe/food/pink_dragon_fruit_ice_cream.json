@@ -19,24 +19,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:ice_cubes"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "collectorsreap:pink_dragon_fruit",
+    "#c:drinks/milk",
+    "#c:ice_cubes",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pink_dragon_fruit_ice_cream"
   }
 }

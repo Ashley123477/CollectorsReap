@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:dragon_bush"
-    }
+    "collectorsreap:dragon_bush"
   ],
   "result": [
     {
@@ -20,9 +18,7 @@
       "chance": 0.3
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "neoforge:and",

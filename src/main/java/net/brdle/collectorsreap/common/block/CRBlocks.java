@@ -1,22 +1,14 @@
 package net.brdle.collectorsreap.common.block;
 
-import com.mojang.datafixers.util.Pair;
-import com.teamabnormals.blueprint.common.block.*;
-import com.teamabnormals.blueprint.common.block.chest.BlueprintChestBlock;
-import com.teamabnormals.blueprint.common.block.chest.BlueprintTrappedChestBlock;
-import com.teamabnormals.blueprint.common.block.sign.BlueprintCeilingHangingSignBlock;
-import com.teamabnormals.blueprint.common.block.sign.BlueprintStandingSignBlock;
-import com.teamabnormals.blueprint.common.block.sign.BlueprintWallHangingSignBlock;
-import com.teamabnormals.blueprint.common.block.sign.BlueprintWallSignBlock;
-import com.teamabnormals.blueprint.core.api.BlockSetTypeRegistryHelper;
-import com.teamabnormals.blueprint.core.api.WoodTypeRegistryHelper;
-import com.teamabnormals.blueprint.core.util.PropertyUtil;
-import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.common.block.grower.LucumaTreeGrower;
 import net.brdle.collectorsreap.common.item.CRItems;
+import net.brdle.collectorsreap.common.registry.CRRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.SignItem;
 import net.brdle.collectorsreap.compat.Modid;
-import net.brdle.collectorsreap.compat.abnormals.ChiseledLucumaBookshelfBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.world.effect.MobEffects;
@@ -30,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
 import vectorwing.farmersdelight.common.block.WildCropBlock;
@@ -38,8 +31,6 @@ import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
 public class CRBlocks {
-	public static final BlockSubRegistryHelper HELPER = CollectorsReap.REGISTRY_HELPER.getBlockSubHelper();
-
 	// Crates
 	public static final DeferredHolder<Block, Block> LIME_CRATE = registerBlock("lime_crate",
 		() -> new WoodenCrateBlock(MapColor.COLOR_LIGHT_GREEN));
@@ -55,8 +46,8 @@ public class CRBlocks {
 		() -> new WoodenCrateBlock(MapColor.COLOR_YELLOW));
 
 	// Lucuma Wood
-	public static final DeferredHolder<Block, Block> LUCUMA_LOG = registerBlock("lucuma_log", () -> new LogBlock(CRBlocks.STRIPPED_LUCUMA_LOG, Properties.LUCUMA.log()));
-	public static final DeferredHolder<Block, Block> LUCUMA_WOOD = registerBlock("lucuma_wood", () -> new LogBlock(CRBlocks.STRIPPED_LUCUMA_WOOD, Properties.LUCUMA.log()));
+	public static final DeferredHolder<Block, Block> LUCUMA_LOG = registerBlock("lucuma_log", () -> new StrippableLogBlock(CRBlocks.STRIPPED_LUCUMA_LOG, Properties.LUCUMA.log()));
+	public static final DeferredHolder<Block, Block> LUCUMA_WOOD = registerBlock("lucuma_wood", () -> new StrippableLogBlock(CRBlocks.STRIPPED_LUCUMA_WOOD, Properties.LUCUMA.log()));
 	public static final DeferredHolder<Block, Block> STRIPPED_LUCUMA_LOG = registerBlock("stripped_lucuma_log", () -> new RotatedPillarBlock(Properties.LUCUMA.log()));
 	public static final DeferredHolder<Block, Block> STRIPPED_LUCUMA_WOOD = registerBlock("stripped_lucuma_wood", () -> new RotatedPillarBlock(Properties.LUCUMA.log()));
 	public static final DeferredHolder<Block, Block> LUCUMA_PLANKS = registerBlock("lucuma_planks", () -> new Block(Properties.LUCUMA.planks()));
@@ -68,97 +59,97 @@ public class CRBlocks {
 	public static final DeferredHolder<Block, Block> LUCUMA_TRAPDOOR = registerBlock("lucuma_trapdoor", () -> new TrapDoorBlock(Properties.LUCUMA_BLOCK_SET, Properties.LUCUMA.trapdoor()));
 	public static final DeferredHolder<Block, Block> LUCUMA_PRESSURE_PLATE = registerBlock("lucuma_pressure_plate", () -> new PressurePlateBlock(Properties.LUCUMA_BLOCK_SET, Properties.LUCUMA.pressurePlate()));
 	public static final DeferredHolder<Block, Block> LUCUMA_BUTTON = registerBlock("lucuma_button", () ->  new ButtonBlock(Properties.LUCUMA_BLOCK_SET, 30, Properties.LUCUMA.button()));
-	public static final Pair<net.neoforged.neoforge.registries.DeferredBlock<BlueprintStandingSignBlock>, net.neoforged.neoforge.registries.DeferredBlock<BlueprintWallSignBlock>> LUCUMA_SIGNS = HELPER.createSignBlock("lucuma", Properties.LUCUMA_WOOD_TYPE, Properties.LUCUMA.sign());
-	public static final DeferredHolder<Block, BlueprintStandingSignBlock> LUCUMA_SIGN = LUCUMA_SIGNS.getFirst();
-	public static final DeferredHolder<Block, BlueprintWallSignBlock> LUCUMA_WALL_SIGN = LUCUMA_SIGNS.getSecond();
-	public static final Pair<net.neoforged.neoforge.registries.DeferredBlock<BlueprintCeilingHangingSignBlock>, net.neoforged.neoforge.registries.DeferredBlock<BlueprintWallHangingSignBlock>> LUCUMA_HANGING_SIGNS = HELPER.createHangingSignBlock("lucuma", Properties.LUCUMA_WOOD_TYPE, Properties.LUCUMA.hangingSign());
-	public static final DeferredHolder<Block, BlueprintCeilingHangingSignBlock> LUCUMA_HANGING_SIGN = LUCUMA_HANGING_SIGNS.getFirst();
-	public static final DeferredHolder<Block, BlueprintWallHangingSignBlock> LUCUMA_WALL_HANGING_SIGN = LUCUMA_HANGING_SIGNS.getSecond();
-	public static final DeferredHolder<Block, Block> LUCUMA_CABINET = HELPER.createBlock("lucuma_cabinet", () -> new CabinetBlock(BlockBehaviour.Properties.ofFullCopy(ModBlocks.OAK_CABINET.get())));
+	public static final DeferredHolder<Block, StandingSignBlock> LUCUMA_SIGN = CRRegistries.block("lucuma_sign", () -> new StandingSignBlock(Properties.LUCUMA_WOOD_TYPE, Properties.LUCUMA.sign()));
+	public static final DeferredHolder<Block, WallSignBlock> LUCUMA_WALL_SIGN = CRRegistries.block("lucuma_wall_sign", () -> new WallSignBlock(Properties.LUCUMA_WOOD_TYPE, Properties.LUCUMA.wallSign(LUCUMA_SIGN.get())));
+	public static final DeferredItem<SignItem> LUCUMA_SIGN_ITEM = CRRegistries.item("lucuma_sign", () -> new SignItem(LUCUMA_SIGN.get(), LUCUMA_WALL_SIGN.get(), CRRegistries.itemProps().stacksTo(16).useBlockDescriptionPrefix()));
+	public static final DeferredHolder<Block, CeilingHangingSignBlock> LUCUMA_HANGING_SIGN = CRRegistries.block("lucuma_hanging_sign", () -> new CeilingHangingSignBlock(Properties.LUCUMA_WOOD_TYPE, Properties.LUCUMA.hangingSign()));
+	public static final DeferredHolder<Block, WallHangingSignBlock> LUCUMA_WALL_HANGING_SIGN = CRRegistries.block("lucuma_wall_hanging_sign", () -> new WallHangingSignBlock(Properties.LUCUMA_WOOD_TYPE, Properties.LUCUMA.wallHangingSign(LUCUMA_HANGING_SIGN.get())));
+	public static final DeferredItem<HangingSignItem> LUCUMA_HANGING_SIGN_ITEM = CRRegistries.item("lucuma_hanging_sign", () -> new HangingSignItem(LUCUMA_HANGING_SIGN.get(), LUCUMA_WALL_HANGING_SIGN.get(), CRRegistries.itemProps().stacksTo(16).useBlockDescriptionPrefix()));
+	public static final DeferredHolder<Block, Block> LUCUMA_CABINET = registerBlock("lucuma_cabinet", () -> new CabinetBlock(copy(ModBlocks.OAK_CABINET.get())));
 
 	// Lucuma Woodworks
-	public static final DeferredHolder<Block, Block> LUCUMA_BEEHIVE = registerBlock("lucuma_beehive", () -> new BlueprintBeehiveBlock(Properties.LUCUMA.beehive()));
-	public static final DeferredHolder<Block, Block> LUCUMA_LADDER = HELPER.createBlock("lucuma_ladder",() -> new LadderBlock(Properties.LUCUMA.ladder()));
-	public static final DeferredHolder<Block, Block> LUCUMA_BOOKSHELF = HELPER.createBlock("lucuma_bookshelf", () -> new Block(Properties.LUCUMA.bookshelf()));
-	public static final DeferredHolder<Block, Block> CHISELED_LUCUMA_BOOKSHELF = HELPER.createBlock("chiseled_lucuma_bookshelf", () -> new ChiseledLucumaBookshelfBlock(Properties.LUCUMA.chiseledBookshelf()));
-	public static final DeferredHolder<Block, Block> LUCUMA_BOARDS = HELPER.createBlock("lucuma_boards", () -> new RotatedPillarBlock(Properties.LUCUMA.planks()));
-	public static final DeferredHolder<Block, BlueprintChestBlock> LUCUMA_CHEST = HELPER.createChestBlock("lucuma", Properties.LUCUMA.chest());
-	public static final DeferredHolder<Block, BlueprintTrappedChestBlock> TRAPPED_LUCUMA_CHEST = HELPER.createTrappedChestBlock("lucuma", Properties.LUCUMA.chest());
+	public static final DeferredHolder<Block, Block> LUCUMA_BEEHIVE = registerBlock("lucuma_beehive", () -> new BeehiveBlock(Properties.LUCUMA.beehive()));
+	public static final DeferredHolder<Block, Block> LUCUMA_LADDER = registerBlock("lucuma_ladder",() -> new LadderBlock(Properties.LUCUMA.ladder()));
+	public static final DeferredHolder<Block, Block> LUCUMA_BOOKSHELF = registerBlock("lucuma_bookshelf", () -> new Block(Properties.LUCUMA.bookshelf()));
+	public static final DeferredHolder<Block, Block> CHISELED_LUCUMA_BOOKSHELF = registerBlock("chiseled_lucuma_bookshelf", () -> new ChiseledLucumaBookshelfBlock(Properties.LUCUMA.chiseledBookshelf()));
+	public static final DeferredHolder<Block, Block> LUCUMA_BOARDS = registerBlock("lucuma_boards", () -> new RotatedPillarBlock(Properties.LUCUMA.planks()));
+	public static final DeferredHolder<Block, Block> LUCUMA_CHEST = registerBlock("lucuma_chest", () -> new WoodenChestBlock(Properties.LUCUMA_CHEST_TEXTURE, Properties.LUCUMA.chest()));
+	public static final DeferredHolder<Block, Block> TRAPPED_LUCUMA_CHEST = registerBlock("trapped_lucuma_chest", () -> new WoodenTrappedChestBlock(Properties.LUCUMA_CHEST_TEXTURE, Properties.LUCUMA.chest()));
 
-	public static final DeferredHolder<Block, Block> LUCUMA_LEAVES = registerBlock("lucuma_leaves", () -> new LeavesBlock(Properties.LUCUMA.leaves()));
+	public static final DeferredHolder<Block, Block> LUCUMA_LEAVES = registerBlock("lucuma_leaves", () -> new TintedParticleLeavesBlock(0.01F, Properties.LUCUMA.leaves()));
 	public static final DeferredHolder<Block, Block> LUCUMA_LEAF_PILE = registerBlock("lucuma_leaf_pile", () -> new LeafPileBlock(Properties.LUCUMA.leafPile()));
-	public static final DeferredHolder<Block, Block> LUCUMA_SAPLING = registerBlock("lucuma_sapling", () -> new SaplingBlock(LucumaTreeGrower.INSTANCE, PropertyUtil.sapling()));
+	public static final DeferredHolder<Block, Block> LUCUMA_SAPLING = registerBlock("lucuma_sapling", () -> new SaplingBlock(LucumaTreeGrower.INSTANCE, WoodSetProperties.sapling()));
 	public static final DeferredHolder<Block, Block> POTTED_LUCUMA_SAPLING = registerBlockNoItem("potted_lucuma_sapling", () ->
-		new FlowerPotBlock(LUCUMA_SAPLING.get(), PropertyUtil.flowerPot()));
+		new FlowerPotBlock(LUCUMA_SAPLING.get(), WoodSetProperties.flowerPot()));
 
 	// Urchin Test
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_BLOCK = registerBlock("urchin_test_block", () -> new Block(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICKS = registerBlock("urchin_test_bricks", () -> new Block(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICK_STAIRS = registerBlock("urchin_test_brick_stairs", () -> new StairBlock(URCHIN_TEST_BRICKS.get().defaultBlockState(), Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICK_SLAB = registerBlock("urchin_test_brick_slab", () -> new SlabBlock(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICK_WALL = registerBlock("urchin_test_brick_wall", () -> new WallBlock(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> CHISELED_URCHIN_TEST_BRICKS = registerBlock("chiseled_urchin_test_bricks", () -> new Block(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILES = registerBlock("urchin_test_tiles", () -> new Block(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILE_STAIRS = registerBlock("urchin_test_tile_stairs", () -> new StairBlock(URCHIN_TEST_TILES.get().defaultBlockState(), Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILE_SLAB = registerBlock("urchin_test_tile_slab", () -> new SlabBlock(Properties.URCHIN_TEST));
-	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILE_WALL = registerBlock("urchin_test_tile_wall", () -> new WallBlock(Properties.URCHIN_TEST));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_BLOCK = registerBlock("urchin_test_block", () -> new Block(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICKS = registerBlock("urchin_test_bricks", () -> new Block(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICK_STAIRS = registerBlock("urchin_test_brick_stairs", () -> new StairBlock(URCHIN_TEST_BRICKS.get().defaultBlockState(), Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICK_SLAB = registerBlock("urchin_test_brick_slab", () -> new SlabBlock(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_BRICK_WALL = registerBlock("urchin_test_brick_wall", () -> new WallBlock(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> CHISELED_URCHIN_TEST_BRICKS = registerBlock("chiseled_urchin_test_bricks", () -> new Block(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILES = registerBlock("urchin_test_tiles", () -> new Block(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILE_STAIRS = registerBlock("urchin_test_tile_stairs", () -> new StairBlock(URCHIN_TEST_TILES.get().defaultBlockState(), Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILE_SLAB = registerBlock("urchin_test_tile_slab", () -> new SlabBlock(Properties.urchinTest()));
+	public static final DeferredHolder<Block, Block> URCHIN_TEST_TILE_WALL = registerBlock("urchin_test_tile_wall", () -> new WallBlock(Properties.urchinTest()));
 
 	// Ice Cream Blocks
 	public static final DeferredHolder<Block, Block> LIME_ICE_CREAM_BLOCK = registerBlock("lime_ice_cream_block",
-		() -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2F).sound(SoundType.SNOW)));
+		() -> new Block(CRRegistries.blockProps().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2F).sound(SoundType.SNOW)));
 	public static final DeferredHolder<Block, Block> POMEGRANATE_ICE_CREAM_BLOCK = registerBlock("pomegranate_ice_cream_block",
-		() -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).sound(SoundType.SNOW)));
+		() -> new Block(CRRegistries.blockProps().mapColor(MapColor.COLOR_RED).strength(0.2F).sound(SoundType.SNOW)));
 	public static final DeferredHolder<Block, Block> PINK_DRAGON_FRUIT_ICE_CREAM_BLOCK = registerBlock("pink_dragon_fruit_ice_cream_block",
-		() -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.2F).sound(SoundType.SNOW)));
+		() -> new Block(CRRegistries.blockProps().mapColor(MapColor.COLOR_PINK).strength(0.2F).sound(SoundType.SNOW)));
 	public static final DeferredHolder<Block, Block> LUCUMA_ICE_CREAM_BLOCK = registerBlock("lucuma_ice_cream_block",
-		() -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.2F).sound(SoundType.SNOW)));
+		() -> new Block(CRRegistries.blockProps().mapColor(MapColor.COLOR_ORANGE).strength(0.2F).sound(SoundType.SNOW)));
 
 	// Wild Crop Blocks
 	public static final DeferredHolder<Block, Block> PORTOBELLO_COLONY = registerBlockNoItem("portobello_colony",
 		() -> new PortobelloColonyBlock(copy(ModBlocks.BROWN_MUSHROOM_COLONY), CRItems.PORTOBELLO));
 	public static final DeferredHolder<Block, Block> PORTOBELLO = registerBlockNoItem("portobello",
 		() -> new PortobelloBlock(copy(Blocks.BROWN_MUSHROOM)
-			.noCollission().randomTicks().instabreak().sound(SoundType.GRASS).lightLevel((l) -> 1).hasPostProcess(CRBlocks::always)));
+			.noCollision().randomTicks().instabreak().sound(SoundType.GRASS).lightLevel((l) -> 1)));
 	public static final DeferredHolder<Block, Block> LIME_BUSH = registerBlockNoItem("lime_bush",
-		() -> new LimeBushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).forceSolidOff().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+		() -> new LimeBushBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).forceSolidOff().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> POMEGRANATE_BUSH = registerBlockNoItem("pomegranate_bush",
-		() -> new PomegranateBushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).forceSolidOff().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+		() -> new PomegranateBushBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).forceSolidOff().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> DRAGON_BUSH = registerBlock("dragon_bush",
-		() -> new WildCropBlock(MobEffects.GLOWING, 6, BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS)));
+		() -> new WildCropBlock(MobEffects.GLOWING, 6, copy(Blocks.TALL_GRASS)));
 
 	// Crops
 	public static final DeferredHolder<Block, Block> BUDDING_PINK_DRAGON_FRUIT_CROP = registerBlockNoItem("budding_pink_dragon_fruits",
-		() -> new BuddingDragonFruitBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+		() -> new BuddingDragonFruitBlock(copy(Blocks.WHEAT).mapColor(MapColor.PLANT)));
 	public static final DeferredHolder<Block, Block> PINK_DRAGON_FRUIT_CROP = registerBlockNoItem("pink_dragon_fruits",
-		() -> new DragonFruitVineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
+		() -> new DragonFruitVineBlock(copy(Blocks.WHEAT).mapColor(MapColor.PLANT)));
 
 	// Sniffer Plants
 	public static final DeferredHolder<Block, Block> DAMSELFLOWER_CROP = registerBlockNoItem("damselflower_crop", () ->
-		new DamselflowerCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+		new DamselflowerCropBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> DAMSELFLOWER = registerBlock("damselflower", () ->
-		new FlowerBlock(MobEffects.MOVEMENT_SPEED, 5, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+		new FlowerBlock(MobEffects.SPEED, 5, CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> POTTED_DAMSELFLOWER = registerBlockNoItem("potted_damselflower", () ->
-		new FlowerPotBlock(DAMSELFLOWER.get(), PropertyUtil.flowerPot()));
+		new FlowerPotBlock(DAMSELFLOWER.get(), WoodSetProperties.flowerPot()));
 	public static final DeferredHolder<Block, Block> MOONTEAR_CROP = registerBlockNoItem("moontear_crop", () ->
-		new MoontearCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+		new MoontearCropBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> MOONTEAR = registerBlock("moontear", () ->
-		new FlowerBlock(MobEffects.NIGHT_VISION, 5, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+		new FlowerBlock(MobEffects.NIGHT_VISION, 5, CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> POTTED_MOONTEAR = registerBlockNoItem("potted_moontear", () ->
-		new FlowerPotBlock(MOONTEAR.get(), PropertyUtil.flowerPot()));
+		new FlowerPotBlock(MOONTEAR.get(), WoodSetProperties.flowerPot()));
 	public static final DeferredHolder<Block, Block> SKULL_LILY_CROP = registerBlockNoItem("skull_lily_crop", () ->
-		new SkullLilyCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+		new SkullLilyCropBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> SKULL_LILY = registerBlock("skull_lily", () ->
-		new FlowerBlock(MobEffects.POISON, 5, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+		new FlowerBlock(MobEffects.POISON, 5, CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> POTTED_SKULL_LILY = registerBlockNoItem("potted_skull_lily", () ->
-		new FlowerPotBlock(SKULL_LILY.get(), PropertyUtil.flowerPot()));
+		new FlowerPotBlock(SKULL_LILY.get(), WoodSetProperties.flowerPot()));
 	public static final DeferredHolder<Block, Block> BULBOUS_ROSE_CROP = registerBlockNoItem("bulbous_rose_crop", () ->
-		new TallFlowerCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+		new TallFlowerCropBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> BULBOUS_ROSE = registerBlock("bulbous_rose", () ->
-		new TallFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+		new TallFlowerBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> HEARTPETALS_CROP = registerBlockNoItem("heartpetals_crop", () ->
-		new TallFlowerCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+		new TallFlowerCropBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
 	public static final DeferredHolder<Block, Block> HEARTPETALS = registerBlock("heartpetals", () ->
-		new TallFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+		new TallFlowerBlock(CRRegistries.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
 	// Sliceables
 	public static final DeferredHolder<Block, Block> PANETTONE = registerBlockNoItem("panettone",
@@ -247,53 +238,55 @@ public class CRBlocks {
 		() -> new CRMilkshakeCauldronBlock(
 			Modid.N.loaded() ?
 			CRCauldronInteractions.LIME_MILKSHAKE :
-			CauldronInteraction.EMPTY)
+			net.minecraft.core.cauldron.CauldronInteractions.EMPTY)
 	);
 	public static final DeferredHolder<Block, Block> POMEGRANATE_MILKSHAKE_CAULDRON = registerBlockNoItem("pomegranate_milkshake_cauldron",
 		() -> new CRMilkshakeCauldronBlock(
 			Modid.N.loaded() ?
 			CRCauldronInteractions.POMEGRANATE_MILKSHAKE :
-			CauldronInteraction.EMPTY)
+			net.minecraft.core.cauldron.CauldronInteractions.EMPTY)
 	);
 	public static final DeferredHolder<Block, Block> PINK_DRAGON_FRUIT_MILKSHAKE_CAULDRON = registerBlockNoItem("pink_dragon_fruit_milkshake_cauldron",
 		() -> new CRMilkshakeCauldronBlock(
 			Modid.N.loaded() ?
 			CRCauldronInteractions.PINK_DRAGON_FRUIT_MILKSHAKE :
-			CauldronInteraction.EMPTY)
+			net.minecraft.core.cauldron.CauldronInteractions.EMPTY)
 	);
 	public static final DeferredHolder<Block, Block> LUCUMA_MILKSHAKE_CAULDRON = registerBlockNoItem("lucuma_milkshake_cauldron",
 		() -> new CRMilkshakeCauldronBlock(
 			Modid.N.loaded() ?
 			CRCauldronInteractions.LUCUMA_MILKSHAKE :
-			CauldronInteraction.EMPTY)
+			net.minecraft.core.cauldron.CauldronInteractions.EMPTY)
 	);
 
 	// Let Fish Love
 	public static final DeferredHolder<Block, Block> PLATINUM_BASS_ROE = registerBlockNoItem("platinum_bass_roe_block", () ->
 		Modid.LFL.loaded() ?
-		new Block(BlockBehaviour.Properties.of().noCollission()) :
-		new Block(BlockBehaviour.Properties.of())
+		new Block(CRRegistries.blockProps().noCollision()) :
+		new Block(CRRegistries.blockProps())
 	);
 	public static final DeferredHolder<Block, Block> TIGER_PRAWN_ROE = registerBlockNoItem("tiger_prawn_roe_block", () ->
 		Modid.LFL.loaded() ?
-		new Block(BlockBehaviour.Properties.of().noCollission()) :
-		new Block(BlockBehaviour.Properties.of())
+		new Block(CRRegistries.blockProps().noCollision()) :
+		new Block(CRRegistries.blockProps())
 	);
 
 	public static DeferredHolder<Block, Block> registerBlock(String name, Supplier<Block> block) {
-		return HELPER.createBlock(name, block);
+		DeferredHolder<Block, Block> holder = CRRegistries.block(name, block);
+		CRRegistries.item(name, () -> new BlockItem(holder.get(), CRRegistries.itemProps().useBlockDescriptionPrefix()));
+		return holder;
 	}
 
 	public static DeferredHolder<Block, Block> registerBlockNoItem(String name, Supplier<Block> block) {
-		return HELPER.createBlockNoItem(name, block);
+		return CRRegistries.block(name, block);
 	}
 
-	private static BlockBehaviour.Properties copy(Supplier<Block> block) {
-		return copy(block.get());
+	private static BlockBehaviour.Properties copy(Supplier<? extends Block> block) {
+		return CRRegistries.copy(block);
 	}
 
 	private static BlockBehaviour.Properties copy(Block block) {
-		return BlockBehaviour.Properties.ofFullCopy(block);
+		return CRRegistries.copy(block);
 	}
 
 	private static boolean always(BlockState a, BlockGetter b, BlockPos c) {
@@ -305,12 +298,16 @@ public class CRBlocks {
 	}
 
 	public static class Properties {
-		public static final BlockSetType LUCUMA_BLOCK_SET = BlockSetTypeRegistryHelper.register(new BlockSetType(CollectorsReap.MODID + ":lucuma"));
+		public static final BlockSetType LUCUMA_BLOCK_SET = BlockSetType.register(new BlockSetType(CollectorsReap.MODID + ":lucuma"));
 
-		public static final WoodType LUCUMA_WOOD_TYPE = WoodTypeRegistryHelper.registerWoodType(new WoodType(CollectorsReap.MODID + ":lucuma", LUCUMA_BLOCK_SET));
+		public static final WoodType LUCUMA_WOOD_TYPE = WoodType.register(new WoodType(CollectorsReap.MODID + ":lucuma", LUCUMA_BLOCK_SET));
 
-		public static final PropertyUtil.WoodSetProperties LUCUMA = PropertyUtil.WoodSetProperties.builder(MapColor.TERRACOTTA_BROWN, MapColor.WOOD).build();
+		public static final WoodSetProperties LUCUMA = new WoodSetProperties(MapColor.TERRACOTTA_BROWN, MapColor.WOOD);
 
-		public static final BlockBehaviour.Properties URCHIN_TEST = BlockBehaviour.Properties.of().strength(2F, 6F).sound(SoundType.GILDED_BLACKSTONE).mapColor(MapColor.TERRACOTTA_WHITE);
+		public static final Identifier LUCUMA_CHEST_TEXTURE = Identifier.fromNamespaceAndPath(CollectorsReap.MODID, "lucuma");
+
+		public static BlockBehaviour.Properties urchinTest() {
+			return CRRegistries.blockProps().strength(2F, 6F).sound(SoundType.GILDED_BLACKSTONE).mapColor(MapColor.TERRACOTTA_WHITE);
+		}
 	}
 }

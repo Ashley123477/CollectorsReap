@@ -22,32 +22,21 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "sob:strawberry_jam"
+        "type": "neoforge:registered",
+        "value": "sob:strawberry_jam"
       }
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "tag": "c:foods/fruit/strawberry"
-    },
-    {
-      "tag": "c:foods/fruit/strawberry"
-    }
+    "#c:foods/dough",
+    "#c:drinks/milk",
+    "#c:foods/fruit/lime",
+    "#c:foods/fruit/strawberry",
+    "#c:foods/fruit/strawberry"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:strawberry_jam_bun"
   }
 }

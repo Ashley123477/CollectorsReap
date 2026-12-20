@@ -1,19 +1,14 @@
 package net.brdle.collectorsreap.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.brdle.collectorsreap.common.entity.Urchin;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import org.jetbrains.annotations.NotNull;
 
-public class UrchinModel extends HierarchicalModel<Urchin> {
-	private final ModelPart body;
-
+public class UrchinModel extends EntityModel<LivingEntityRenderState> {
 	public UrchinModel(ModelPart root) {
-		this.body = root.getChild("Body");
+		super(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -36,19 +31,5 @@ public class UrchinModel extends HierarchicalModel<Urchin> {
 		PartDefinition TopSpikes4 = body.addOrReplaceChild("TopSpikes4", CubeListBuilder.create().texOffs(0, 0).addBox(0F, -3F, -4F, 0F, 3F, 8F, new CubeDeformation(0F)), PartPose.offsetAndRotation(-4F, -6F, 0F, 0F, 0F, -0.7854F));
 		PartDefinition bone = body.addOrReplaceChild("bone", CubeListBuilder.create().texOffs(32, 16).addBox(-8F, 0F, -8F, 16F, 0F, 16F, new CubeDeformation(0F)).texOffs(0, 16).addBox(-8F, 1F, -8F, 16F, 0F, 16F, new CubeDeformation(0F)).texOffs(32, 0).addBox(-8F, 4F, -8F, 16F, 0F, 16F, new CubeDeformation(0F)).texOffs(0, 0).addBox(-8F, 3F, -8F, 16F, 0F, 16F, new CubeDeformation(0F)), PartPose.offsetAndRotation(0F, -5F, 0F, 0F, -0.7854F, 0F));
 		return LayerDefinition.create(meshdefinition, 128, 128);
-	}
-
-	@Override
-	public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		body.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-	}
-
-	@Override
-	public ModelPart root() {
-		return body;
-	}
-
-	@Override
-	public void setupAnim(@NotNull Urchin entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 	}
 }

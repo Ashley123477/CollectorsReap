@@ -2,15 +2,14 @@ package net.brdle.collectorsreap.client.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 
-@OnlyIn(Dist.CLIENT)
-public class AcidParticle extends TextureSheetParticle {
-	AcidParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-		super(pLevel, pX, pY, pZ);
+public class AcidParticle extends SingleQuadParticle {
+	AcidParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, TextureAtlasSprite sprite) {
+		super(pLevel, pX, pY, pZ, sprite);
 		this.setSize(0.02F, 0.02F);
 		this.friction = 0.96F;
 		this.xd = this.xd * (double) 0.01F + pXSpeed;
@@ -37,11 +36,11 @@ public class AcidParticle extends TextureSheetParticle {
 		}
 	}
 
-	public @NotNull ParticleRenderType getRenderType() {
-		return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+	@Override
+	protected @NotNull SingleQuadParticle.Layer getLayer() {
+		return SingleQuadParticle.Layer.OPAQUE;
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	public static class Provider implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet sprite;
 
@@ -49,10 +48,8 @@ public class AcidParticle extends TextureSheetParticle {
 			this.sprite = pSprites;
 		}
 
-		public Particle createParticle(@NotNull SimpleParticleType pType, @NotNull ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-			AcidParticle acid = new AcidParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
-			acid.pickSprite(this.sprite);
-			return acid;
+		public Particle createParticle(@NotNull SimpleParticleType pType, @NotNull ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, @NotNull RandomSource random) {
+			return new AcidParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.sprite.get(random));
 		}
 	}
 }

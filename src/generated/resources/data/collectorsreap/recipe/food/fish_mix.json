@@ -8,30 +8,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "farmersdelight:salmon_slice"
-    },
-    {
-      "item": "farmersdelight:cod_slice"
-    },
-    {
-      "item": "collectorsreap:platinum_bass_slice"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "farmersdelight:salmon_slice",
+    "farmersdelight:cod_slice",
+    "collectorsreap:platinum_bass_slice",
+    "#c:foods/cabbage",
+    "#c:foods/tomato",
+    "#c:foods/onion",
+    "minecraft:bowl"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:fish_mix"
   }
 }

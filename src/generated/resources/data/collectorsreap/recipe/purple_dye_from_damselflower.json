@@ -9,12 +9,9 @@
   "category": "misc",
   "group": "purple_dye",
   "ingredients": [
-    {
-      "item": "collectorsreap:damselflower"
-    }
+    "collectorsreap:damselflower"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:purple_dye"
   }
 }

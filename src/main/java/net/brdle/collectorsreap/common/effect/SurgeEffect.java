@@ -26,7 +26,7 @@ public class SurgeEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(@NotNull LivingEntity entity, int amplifier) {
+	public boolean applyEffectTick(@NotNull net.minecraft.server.level.ServerLevel level, @NotNull LivingEntity entity, int amplifier) {
 		if (amplifier == SurgeEffect.MAX_SURGE) {
 			SurgeEffect.emitParticles(entity, 2);
 		}

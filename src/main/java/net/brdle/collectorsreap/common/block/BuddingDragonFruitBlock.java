@@ -1,5 +1,7 @@
 package net.brdle.collectorsreap.common.block;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.data.CRBlockTags;
 import net.minecraft.core.BlockPos;
@@ -29,8 +31,8 @@ public class BuddingDragonFruitBlock extends BuddingBushBlock implements Bonemea
 	}
 
 	@Override
-	public @NotNull BlockState updateShape(BlockState state, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos currentPos, @NotNull BlockPos facingPos) {
-		final BlockState updated = super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+	public @NotNull BlockState updateShape(@NotNull BlockState state, @NotNull LevelReader level, @NotNull ScheduledTickAccess ticks, @NotNull BlockPos currentPos, @NotNull Direction facing, @NotNull BlockPos facingPos, @NotNull BlockState facingState, @NotNull RandomSource random) {
+		final BlockState updated = super.updateShape(state, level, ticks, currentPos, facing, facingPos, facingState, random);
 		// Fully grown, becomes the vine
 		if (updated.is(this) && updated.getValue(AGE) == 4) {
 			return CRBlocks.PINK_DRAGON_FRUIT_CROP.get().defaultBlockState();

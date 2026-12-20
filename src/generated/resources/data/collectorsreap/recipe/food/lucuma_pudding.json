@@ -12,24 +12,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/lucuma"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "#c:foods/fruit/lucuma",
+    "minecraft:sugar",
+    "#c:eggs",
+    "#c:drinks/milk",
+    "minecraft:glass_bottle"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_pudding"
   }
 }

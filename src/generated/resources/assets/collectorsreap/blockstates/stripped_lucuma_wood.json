@@ -1,7 +1,7 @@
 {
   "variants": {
     "axis=x": {
-      "model": "collectorsreap:block/stripped_lucuma_wood_horizontal",
+      "model": "collectorsreap:block/stripped_lucuma_wood",
       "x": 90,
       "y": 90
     },
@@ -9,7 +9,7 @@
       "model": "collectorsreap:block/stripped_lucuma_wood"
     },
     "axis=z": {
-      "model": "collectorsreap:block/stripped_lucuma_wood_horizontal",
+      "model": "collectorsreap:block/stripped_lucuma_wood",
       "x": 90
     }
   }

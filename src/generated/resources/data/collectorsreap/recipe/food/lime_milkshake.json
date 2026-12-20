@@ -16,21 +16,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "collectorsreap:lime_ice_cream"
-    },
-    {
-      "tag": "c:drinks/milk"
-    }
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "collectorsreap:lime_ice_cream",
+    "#c:drinks/milk"
   ],
   "result": {
     "count": 3,

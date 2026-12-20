@@ -37,7 +37,7 @@ public class ShimmeringAppleItem extends ConsumableItem {
 		}
 		final List<net.minecraft.core.Holder<MobEffect>> allBuffs = new ArrayList<>();
 		final List<net.minecraft.core.Holder<MobEffect>> allDebuffs = new ArrayList<>();
-		BuiltInRegistries.MOB_EFFECT.holders().forEach(mobEffect -> {
+		BuiltInRegistries.MOB_EFFECT.listElements().forEach(mobEffect -> {
 			if (!mobEffect.value().isInstantenous()) {
 				if (mobEffect.value().getCategory() == MobEffectCategory.BENEFICIAL) {
 					allBuffs.add(mobEffect);

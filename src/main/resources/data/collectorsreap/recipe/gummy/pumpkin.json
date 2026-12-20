@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "seasonals:pumpkin_puree"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "seasonals:pumpkin_puree",
+    "minecraft:sugar",
+    "minecraft:honey_bottle",
+    "minecraft:kelp"
   ],
   "result": {
     "id": "collectorsreap:pumpkin_gummy"
@@ -28,8 +20,8 @@
           "value": "pumpkin_gummy"
         },
         {
-          "type": "neoforge:item_exists",
-          "item": "seasonals:pumpkin_puree"
+          "type": "neoforge:registered",
+          "value": "seasonals:pumpkin_puree"
         },
         {
           "type": "neoforge:mod_loaded",

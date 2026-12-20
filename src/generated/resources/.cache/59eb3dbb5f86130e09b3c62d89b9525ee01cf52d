@@ -1,4 +1,4 @@
-// 1.21.1	2026-10-10T10:26:45.8790903	Loot Tables
+// 26.1.2	2026-12-20T22:20:15.2274324	Loot Tables
 f4a3c88fc95a893f684db7cc68e3f910e18b85fe data/collectorsreap/loot_table/blocks/black_candle_lime_cake.json
 a7a8b0284665225cf8b550f38470725062af0acd data/collectorsreap/loot_table/blocks/black_candle_lucuma_cake.json
 7337cd0965857540337f702aa5ef41aef53bdc2f data/collectorsreap/loot_table/blocks/black_candle_pink_dragon_fruit_cake.json
@@ -148,3 +148,12 @@ ad65da28b7fb11a1a4703b011553a8dcd1e05903 data/collectorsreap/loot_table/entities
 386882cc409bca8c7a1b3da211f1b793f38ce222 data/collectorsreap/loot_table/entities/platinum_bass.json
 ddf0af91fc1dcb021647a6328c591a36f4090225 data/collectorsreap/loot_table/entities/tiger_prawn.json
 1a32cffe7e135307972c575fcdf7143e150fefd1 data/collectorsreap/loot_table/entities/urchin.json
+f51c60a972506b9e8ba854b045e180a6144ef153 data/collectorsreap/loot_table/inject/abandoned_mineshaft.json
+96e461c521a00abc2880647bce5d93c8653c888f data/collectorsreap/loot_table/inject/ancient_city.json
+cfce0e93d56616d5c7c02ed00dda85566fd6bc1e data/collectorsreap/loot_table/inject/bastion_hoglin_stable.json
+0889c2fae99327d542d25088693462f04dbc9892 data/collectorsreap/loot_table/inject/bastion_other.json
+81fd1e59bade74c81cd88d955b5e1a63b3f74458 data/collectorsreap/loot_table/inject/buried_treasure.json
+38e732880abee48baad17abd242ca85374cb1c7e data/collectorsreap/loot_table/inject/fishing.json
+6eb4e840eecfd8e00b60eca48ec024fd53484789 data/collectorsreap/loot_table/inject/shipwreck_treasure.json
+2faaf286f2cb624b3f18b286b0b5b5ddce6b8ac0 data/collectorsreap/loot_table/inject/simple_dungeon.json
+ec7dee270d74500a903acaed83756afc52ad5f2b data/collectorsreap/loot_table/inject/sniffer_digging.json

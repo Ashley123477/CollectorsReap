@@ -32,8 +32,8 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "atmospheric:blood_orange"
+        "type": "neoforge:registered",
+        "value": "atmospheric:blood_orange"
       }
     },
     {

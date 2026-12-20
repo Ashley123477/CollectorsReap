@@ -6,23 +6,23 @@ import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public class CompatEffects {
 	public static net.minecraft.core.Holder<MobEffect> getCaffeinated() {
-		return Modid.FR.effect("caffeinated", MobEffects.CONFUSION);
+		return Modid.FR.effect("caffeinated", MobEffects.NAUSEA);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getSpitting() {
-		return Modid.AT.effect("spitting", MobEffects.CONFUSION);
+		return Modid.AT.effect("spitting", MobEffects.NAUSEA);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getPersistence() {
-		return Modid.AT.effect("persistence", MobEffects.CONFUSION);
+		return Modid.AT.effect("persistence", MobEffects.NAUSEA);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getRelief() {
-		return Modid.AT.effect("relief", MobEffects.CONFUSION);
+		return Modid.AT.effect("relief", MobEffects.NAUSEA);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getStuffed() {
-		return Modid.SEAS.effect("stuffed", MobEffects.CONFUSION);
+		return Modid.SEAS.effect("stuffed", MobEffects.NAUSEA);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getThornResistance() {
@@ -30,15 +30,15 @@ public class CompatEffects {
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getRooted() {
-		return Modid.SEAS.effect("rooted", MobEffects.DAMAGE_RESISTANCE);
+		return Modid.SEAS.effect("rooted", MobEffects.RESISTANCE);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getVitality() {
-		return Modid.RF.effect("vitality", MobEffects.DIG_SPEED);
+		return Modid.RF.effect("vitality", MobEffects.HASTE);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getTenacity() {
-		return Modid.RF.effect("tenacity", MobEffects.DAMAGE_RESISTANCE);
+		return Modid.RF.effect("tenacity", MobEffects.RESISTANCE);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getMaturity() {
@@ -78,11 +78,11 @@ public class CompatEffects {
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getToughness() {
-		return Modid.SOB.effect("toughness", MobEffects.DAMAGE_RESISTANCE);
+		return Modid.SOB.effect("toughness", MobEffects.RESISTANCE);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getReach() {
-		return Modid.SOB.effect("reach", MobEffects.DAMAGE_BOOST);
+		return Modid.SOB.effect("reach", MobEffects.STRENGTH);
 	}
 
 	public static net.minecraft.core.Holder<MobEffect> getPeace() {

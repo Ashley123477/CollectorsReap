@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "collectorsreap:urchin_test_bricks"
-  },
+  "ingredient": "collectorsreap:urchin_test_bricks",
   "result": {
     "id": "collectorsreap:urchin_test_tiles",
     "count": 1

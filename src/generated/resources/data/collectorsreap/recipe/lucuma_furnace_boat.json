@@ -21,15 +21,10 @@
   "category": "misc",
   "group": "furnace_boat",
   "ingredients": [
-    {
-      "item": "minecraft:furnace"
-    },
-    {
-      "item": "collectorsreap:lucuma_boat"
-    }
+    "minecraft:furnace",
+    "collectorsreap:lucuma_boat"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_furnace_boat"
   }
 }

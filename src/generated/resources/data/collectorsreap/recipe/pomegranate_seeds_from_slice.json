@@ -16,12 +16,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "collectorsreap:pomegranate_slice"
-    }
+    "collectorsreap:pomegranate_slice"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_seeds"
   }
 }

@@ -11,26 +11,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "item": "minecraft:crimson_fungus"
-    },
-    {
-      "item": "minecraft:warped_roots"
-    }
+    "minecraft:carrot",
+    "#c:foods/fruit/pomegranate",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_roots"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:crimson_carrot_roast"
   }
 }

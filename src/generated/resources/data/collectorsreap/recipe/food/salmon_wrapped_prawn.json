@@ -12,21 +12,12 @@
   "type": "farmersdelight:cooking",
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:cooked_prawn"
-    },
-    {
-      "item": "farmersdelight:salmon_slice"
-    },
-    {
-      "item": "collectorsreap:lime_slice"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    }
+    "#c:cooked_prawn",
+    "farmersdelight:salmon_slice",
+    "collectorsreap:lime_slice",
+    "minecraft:honey_bottle"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:salmon_wrapped_prawn"
   }
 }

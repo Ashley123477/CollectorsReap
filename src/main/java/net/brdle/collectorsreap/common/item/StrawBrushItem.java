@@ -14,7 +14,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,11 +35,11 @@ public class StrawBrushItem extends Item implements IConfigured {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag isAdvanced) {
-		super.appendHoverText(stack, context, components, isAdvanced);
+	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull net.minecraft.world.item.component.TooltipDisplay display, @NotNull java.util.function.Consumer<Component> components, @NotNull TooltipFlag isAdvanced) {
+		super.appendHoverText(stack, context, display, components, isAdvanced);
 		if (this.enabledText(components)) {
 			if (isPollinated(stack)) {
-				components.add(Util.crTooltip(Util.name(stack) + ".pollinated").withStyle(ChatFormatting.YELLOW));
+				components.accept(Util.crTooltip(Util.name(stack) + ".pollinated").withStyle(ChatFormatting.YELLOW));
 			}
 		}
 	}
@@ -80,12 +80,12 @@ public class StrawBrushItem extends Item implements IConfigured {
 						stack.hurtAndBreak(
 							1,
 							player,
-							net.minecraft.world.entity.LivingEntity.getSlotForHand(context.getHand())
+							context.getHand().asEquipmentSlot()
 						);
 						player.getInventory().setChanged();
 					}
 				}
-				return InteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.SUCCESS;
 			}
 		}
 		return super.useOn(context);
@@ -112,7 +112,7 @@ public class StrawBrushItem extends Item implements IConfigured {
 				setPollinated(held, true);
 				player.getInventory().setChanged();
 			}
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return super.interactLivingEntity(stack, player, entity, hand);
 	}
@@ -123,7 +123,7 @@ public class StrawBrushItem extends Item implements IConfigured {
 
 	public static boolean isPollinated(@NotNull ItemStack stack) {
 		final CompoundTag tag = stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-		return tag.contains(POLLINATED) && tag.getBoolean(POLLINATED);
+		return tag.getBooleanOr(POLLINATED, false);
 	}
 
 	public static ItemStack getPollinatedStack() {

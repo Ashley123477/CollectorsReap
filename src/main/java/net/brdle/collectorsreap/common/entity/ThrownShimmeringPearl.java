@@ -13,25 +13,29 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 
 public class ThrownShimmeringPearl extends ThrowableItemProjectile {
+	// Projectile#hasBeenShot is private now
+	private boolean shotEventSent = false;
+
 	public ThrownShimmeringPearl(EntityType<? extends ThrownShimmeringPearl> type, Level level) {
 		super(type, level);
 	}
 
-	public ThrownShimmeringPearl(Level level, LivingEntity shooter) {
-		super(CREntities.SHIMMERING_PEARL.get(), shooter, level);
+	public ThrownShimmeringPearl(Level level, LivingEntity shooter, ItemStack stack) {
+		super(CREntities.SHIMMERING_PEARL.get(), shooter, level, stack);
 	}
 
 	@Override
@@ -87,13 +91,11 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 			this.discard();
 		} else {
 			// Projectile
-			if (!this.hasBeenShot) {
+			if (!this.shotEventSent) {
 				this.gameEvent(GameEvent.PROJECTILE_SHOOT, this.getOwner());
-				this.hasBeenShot = true;
+				this.shotEventSent = true;
 			}
-			if (!this.leftOwner) {
-				this.leftOwner = this.checkLeftOwner();
-			}
+			this.checkLeftOwner();
 
 			// Entity
 			this.baseTick();
@@ -103,7 +105,7 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 			if (hitresult.getType() != HitResult.Type.MISS && !EventHooks.onProjectileImpact(this, hitresult)) {
 				this.onHit(hitresult);
 			}
-			this.checkInsideBlocks();
+			this.applyEffectsFromBlocks();
 			Vec3 vec3 = this.getDeltaMovement();
 			double d2 = this.getX() + vec3.x;
 			double d0 = this.getY() + vec3.y;
@@ -120,13 +122,14 @@ public class ThrownShimmeringPearl extends ThrowableItemProjectile {
 		}
 	}
 
+	@Override
 	@Nullable
-	public Entity changeDimension(@NotNull DimensionTransition transition) {
+	public Entity teleport(@NotNull TeleportTransition transition) {
 		Entity entity = this.getOwner();
 		if (entity != null && entity.level().dimension() != transition.newLevel().dimension()) {
-			this.setOwner(null);
+			this.setOwner((Entity) null);
 		}
-		return super.changeDimension(transition);
+		return super.teleport(transition);
 	}
 
 	@Override

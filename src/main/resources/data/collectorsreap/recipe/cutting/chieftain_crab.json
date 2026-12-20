@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:chieftain_crab"
-    }
+    "collectorsreap:chieftain_crab"
   ],
   "result": [
     {
@@ -31,9 +29,7 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "collectorsreap:enabled",

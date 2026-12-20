@@ -12,36 +12,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    },
-    {
-      "item": "collectorsreap:lucuma"
-    }
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma",
+    "collectorsreap:lucuma"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_crate"
   }
 }

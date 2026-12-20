@@ -27,8 +27,8 @@
       "modid": "create"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "sob:roasted_peanuts"
+      "type": "neoforge:registered",
+      "value": "sob:roasted_peanuts"
     },
     {
       "type": "collectorsreap:enabled",

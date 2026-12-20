@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:lucuma_wood"
-    }
+    "collectorsreap:lucuma_wood"
   ],
   "result": [
     {
@@ -20,8 +18,8 @@
     }
   ],
   "tool": {
-    "type": "farmersdelight:item_ability",
-    "action": "axe_dig"
+    "action": "axe_dig",
+    "neoforge:ingredient_type": "farmersdelight:item_ability"
   },
   "neoforge:conditions": [
     {

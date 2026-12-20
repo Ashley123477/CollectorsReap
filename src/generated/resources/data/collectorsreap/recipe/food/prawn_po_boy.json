@@ -8,27 +8,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "tag": "c:cooked_prawn"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    }
+    "#c:foods/bread",
+    "#c:cooked_prawn",
+    "#c:eggs",
+    "#c:foods/cabbage",
+    "#c:foods/tomato",
+    "#c:foods/onion"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:prawn_po_boy"
   }
 }

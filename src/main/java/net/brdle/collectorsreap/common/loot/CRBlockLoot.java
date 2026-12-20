@@ -1,11 +1,12 @@
 package net.brdle.collectorsreap.common.loot;
 
+import net.brdle.collectorsreap.common.registry.CRRegistries;
 import net.brdle.collectorsreap.common.block.CRBlocks;
 import net.brdle.collectorsreap.common.block.LimeBushBlock;
 import net.brdle.collectorsreap.common.block.PomegranateBushBlock;
 import net.brdle.collectorsreap.common.item.CRItems;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
@@ -215,7 +216,7 @@ public class CRBlockLoot extends BlockLootSubProvider {
 			createLeavesDrops(block, CRBlocks.LUCUMA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES)
 				.withPool(
 					LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-					.when(HAS_SHEARS.or(this.hasSilkTouch()).invert())
+					.when(this.hasShears().or(this.hasSilkTouch()).invert())
 					.add(applyExplosionDecay(block, LootItem.lootTableItem(CRItems.LUCUMA.get()))
 						.when(BonusLevelTableCondition.bonusLevelFlatChance(this.registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), 0.04F, 0.05F, 0.06F, 0.07F, 0.25F))
 				)));
@@ -242,7 +243,7 @@ public class CRBlockLoot extends BlockLootSubProvider {
 	}
 
 	private void leafPile(Block block) {
-		this.add(block, b -> createMultifaceBlockDrops(b, MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))));
+		this.add(block, b -> createMultifaceBlockDrops(b, MatchTool.toolMatches(ItemPredicate.Builder.item().of(this.registries.lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), Tags.Items.TOOLS_SHEAR))));
 	}
 
 	private void bookshelf(Block block) {
@@ -251,7 +252,7 @@ public class CRBlockLoot extends BlockLootSubProvider {
 
 	@Override
 	protected @NotNull Iterable<Block> getKnownBlocks() {
-		return CRBlocks.HELPER.getDeferredRegister().getEntries()
+		return CRRegistries.BLOCKS.getEntries()
 			.stream()
 			.filter(reg -> {
 				return (

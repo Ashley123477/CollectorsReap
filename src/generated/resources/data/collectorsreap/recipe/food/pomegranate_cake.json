@@ -16,21 +16,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "e": {
-      "tag": "c:eggs"
-    },
-    "m": {
-      "tag": "c:drinks/milk"
-    },
-    "p": {
-      "item": "collectorsreap:pomegranate_slice"
-    },
-    "s": {
-      "item": "minecraft:sugar"
-    },
-    "w": {
-      "tag": "c:crops/grain"
-    }
+    "e": "#c:eggs",
+    "m": "#c:drinks/milk",
+    "p": "collectorsreap:pomegranate_slice",
+    "s": "minecraft:sugar",
+    "w": "#c:crops/grain"
   },
   "pattern": [
     "mpm",
@@ -38,7 +28,6 @@
     "wpw"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_cake"
   }
 }

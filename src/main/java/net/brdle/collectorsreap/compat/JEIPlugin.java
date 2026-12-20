@@ -15,7 +15,7 @@ import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.common.item.StrawBrushItem;
 import net.brdle.collectorsreap.proxy.CommonProxy;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 @ParametersAreNonnullByDefault
 @SuppressWarnings("unused")
 public class JEIPlugin implements IModPlugin {
-	private static final ResourceLocation ID = Util.cr("jei_plugin");
+	private static final Identifier ID = Util.cr("jei_plugin");
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
@@ -147,7 +147,7 @@ public class JEIPlugin implements IModPlugin {
 	}
 
 	@Override
-	public @NotNull ResourceLocation getPluginUid() {
+	public @NotNull Identifier getPluginUid() {
 		return ID;
 	}
 }

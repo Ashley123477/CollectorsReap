@@ -4,7 +4,7 @@ import net.brdle.collectorsreap.common.block.FruitBushBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BeeGrowFruitGoal extends Goal {

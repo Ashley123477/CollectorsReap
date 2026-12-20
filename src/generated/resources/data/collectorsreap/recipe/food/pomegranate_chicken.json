@@ -11,32 +11,18 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:crimson_fungus"
-    },
-    {
-      "item": "minecraft:warped_fungus"
-    },
-    {
-      "tag": "c:foods/tomato"
-    }
+    "#c:foods/raw_chicken",
+    "#c:foods/fruit/pomegranate",
+    "#c:foods/onion",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "#c:foods/tomato"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_chicken"
   }
 }

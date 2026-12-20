@@ -19,21 +19,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/fruit/strawberry"
-    },
-    {
-      "item": "collectorsreap:pink_dragon_fruit"
-    },
-    {
-      "tag": "c:ice_cubes"
-    }
+    "minecraft:bowl",
+    "#c:foods/fruit/strawberry",
+    "collectorsreap:pink_dragon_fruit",
+    "#c:ice_cubes"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:tropical_shaved_ice"
   }
 }

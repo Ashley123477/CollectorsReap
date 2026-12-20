@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:bulbous_rose"
-    }
+    "collectorsreap:bulbous_rose"
   ],
   "result": [
     {
@@ -19,9 +17,7 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "collectorsreap:enabled",
@@ -30,13 +26,13 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "sunflowerdelight:rosebud"
+        "type": "neoforge:registered",
+        "value": "sunflowerdelight:rosebud"
       }
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "farmersrespite:rose_hips"
+      "type": "neoforge:registered",
+      "value": "farmersrespite:rose_hips"
     }
   ]
 }

@@ -11,26 +11,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/lucuma"
-    },
-    {
-      "item": "farmersdelight:pumpkin_slice"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "tag": "c:foods/tomato"
-    }
+    "#c:foods/fruit/lucuma",
+    "farmersdelight:pumpkin_slice",
+    "#c:foods/onion",
+    "#c:foods/tomato"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lucuma_gazpacho"
   }
 }

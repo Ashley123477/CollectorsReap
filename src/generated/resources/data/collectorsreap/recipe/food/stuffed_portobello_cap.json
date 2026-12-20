@@ -15,23 +15,15 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "collectorsreap:baked_portobello_cap"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "minecraft:brown_mushroom"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "tag": "c:foods/tomato"
-    }
+    "minecraft:brown_mushroom",
+    "#c:foods/onion",
+    "#c:foods/tomato"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:stuffed_portobello_cap"
   }
 }

@@ -1,4 +1,4 @@
-// 1.21.1	2026-10-10T11:06:50.9486941	Tags for minecraft:item mod id collectorsreap
+// 26.1.2	2026-12-20T22:20:15.2353356	Tags for minecraft:item mod id collectorsreap
 ae7e08f92dd075f34544c04d30c8a274b27bd792 data/atmospheric/tags/item/aloe_leaves.json
 4e2f121cc6a788f80540f39f6cc533327d64cdc9 data/atmospheric/tags/item/cochineal_food.json
 b1c02044b6eb4060b19a0ed4f40cbeaca19822c9 data/atmospheric/tags/item/passion_fruit.json
@@ -85,7 +85,7 @@ e4bfec188fb63173110be9c4748fef5945689603 data/c/tags/item/raw_crab_meat.json
 8765d8b2d4531cc168c3782322b29819abb63ed3 data/c/tags/item/raw_fishes/platinum_bass.json
 9f6d640cfce29018d24b8ef785a147a67b747288 data/c/tags/item/raw_hoglin.json
 7450018a52eec1eb19c054cbbd14deefa0baa164 data/c/tags/item/raw_prawn.json
-b9dc730cfc134867d87a2c03d7cc56e039312556 data/c/tags/item/raw_strider.json
+d9552aee45f959c7a59354b187c6bce53586a27c data/c/tags/item/raw_strider.json
 1d1b2c8daf2a0db9e70f8811ceee739aa38f0555 data/c/tags/item/raw_urchin.json
 254b027ce405a3666350ba5ab02c9113a7321030 data/c/tags/item/roe.json
 eb28766b26f10370abf6aa0776f324a71c3cef9c data/c/tags/item/roe/fish.json
@@ -124,6 +124,7 @@ d705309dbf2cbb37c614bf9ffc40c183b1626865 data/minecraft/tags/item/boats.json
 726ab828e0367a7ec41ef8869d49275ede7e893d data/minecraft/tags/item/chest_boats.json
 831bb76b8eb6ca0f2c1d9b3f106841ebde883bd6 data/minecraft/tags/item/fence_gates.json
 4b6b1d217e1a56c89cfc7de3c092c461fc64505a data/minecraft/tags/item/fishes.json
+715da0a188cb12f1ab89eec362e00e682980cee1 data/minecraft/tags/item/flowers.json
 4b4050d8bc6c60abf24e6ea99d122fe41c8b0226 data/minecraft/tags/item/hanging_signs.json
 33e01419d794a9b7b8a4327dc82fa6537dc364b3 data/minecraft/tags/item/leaves.json
 d957b603af4233478e7339a932baa5d230fb976c data/minecraft/tags/item/logs_that_burn.json
@@ -134,7 +135,6 @@ e954d696fbb72b6c8652de4b1f17413cb6314716 data/minecraft/tags/item/planks.json
 461e5b7194fed599f65c8db456e0e887d9bf8e06 data/minecraft/tags/item/slabs.json
 2036fd7ce8695c0a44aeca19f17cae5b6371b013 data/minecraft/tags/item/small_flowers.json
 9c66ee8eeb0c17ffabd4bed3839f9fead6387d5b data/minecraft/tags/item/stairs.json
-715da0a188cb12f1ab89eec362e00e682980cee1 data/minecraft/tags/item/tall_flowers.json
 97176aeaffaff21b3bdb07b540933aaba5d7a5dd data/minecraft/tags/item/trim_materials.json
 7d41522df67a59e91f4c46fc5b09bdd8baf8eff7 data/minecraft/tags/item/walls.json
 d16d1088f3602be8afed869bb91aff3db239c6e1 data/minecraft/tags/item/wooden_buttons.json

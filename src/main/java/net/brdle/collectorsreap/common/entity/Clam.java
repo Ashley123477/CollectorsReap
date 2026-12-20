@@ -1,5 +1,7 @@
 package net.brdle.collectorsreap.common.entity;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -49,15 +51,15 @@ public class Clam extends WaterGroundCreature {
 	}
 
 	@Override
-	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
-		super.addAdditionalSaveData(compound);
-		compound.putInt("Variant", getVariant());
+	protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putInt("Variant", getVariant());
 	}
 
 	@Override
-	public void readAdditionalSaveData(@NotNull CompoundTag compound) {
-		super.readAdditionalSaveData(compound);
-		setVariant(Mth.clamp(compound.getInt("Variant"), 0, VARIANTS - 1));
+	protected void readAdditionalSaveData(@NotNull ValueInput input) {
+		super.readAdditionalSaveData(input);
+		setVariant(Mth.clamp(input.getIntOr("Variant", 0), 0, VARIANTS - 1));
 	}
 
 	@Override
@@ -71,7 +73,7 @@ public class Clam extends WaterGroundCreature {
 	public void loadFromBucketTag(CompoundTag nbt) {
 		net.minecraft.world.entity.animal.Bucketable.loadDefaultDataFromBucketTag(this, nbt);
 		if (nbt.contains("Variant")) {
-			this.setVariant(Mth.clamp(nbt.getInt("Variant"), 0, VARIANTS - 1));
+			this.setVariant(Mth.clamp(nbt.getIntOr("Variant", 0), 0, VARIANTS - 1));
 		}
 	}
 
@@ -86,7 +88,7 @@ public class Clam extends WaterGroundCreature {
 	}
 
 	@Override
-	public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+	public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
 		setVariant(getRandom().nextInt(VARIANTS));
 		this.setXRot(this.getRandom().nextFloat());
 		return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);

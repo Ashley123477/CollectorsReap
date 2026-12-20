@@ -1,5 +1,6 @@
 package net.brdle.collectorsreap;
 
+import net.brdle.collectorsreap.common.registry.CRRegistries;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.brdle.collectorsreap.common.config.CRConfig;
@@ -13,7 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -23,7 +24,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -50,19 +53,19 @@ public class Util {
 	public static final String MC = "minecraft";
 	public static final String LOADER = "c";
 
-	public static ResourceLocation rl(@NotNull String modid, @NotNull String path) {
-		return ResourceLocation.fromNamespaceAndPath(modid, path);
+	public static Identifier rl(@NotNull String modid, @NotNull String path) {
+		return Identifier.fromNamespaceAndPath(modid, path);
 	}
 
-	public static ResourceLocation rl(@NotNull Modid modid, @NotNull String path) {
+	public static Identifier rl(@NotNull Modid modid, @NotNull String path) {
 		return rl(modid.get(), path);
 	}
 
-	public static ResourceLocation rl(@NotNull String separated) {
-		return ResourceLocation.parse(separated);
+	public static Identifier rl(@NotNull String separated) {
+		return Identifier.parse(separated);
 	}
 
-	public static ResourceLocation rl(ItemLike itemLike) {
+	public static Identifier rl(ItemLike itemLike) {
 		if (itemLike instanceof Item item) {
 			Registry<Item> reg = BuiltInRegistries.ITEM;
 			if (reg.getResourceKey(item).isPresent()) return reg.getKey(item);
@@ -73,7 +76,7 @@ public class Util {
 		return rl(EMPTY_STR, EMPTY_STR);
 	}
 
-	public static ResourceLocation cr(String path) {
+	public static Identifier cr(String path) {
 		return rl(CollectorsReap.MODID, path);
 	}
 
@@ -94,7 +97,7 @@ public class Util {
 		if (tag == null) {
 			return true;
 		}
-        return BuiltInRegistries.ITEM.getTag(tag).map(set -> set.size() == 0).orElse(true);
+        return BuiltInRegistries.ITEM.get(tag).map(set -> set.size() == 0).orElse(true);
 	}
 
 	// Returns true if tag has an entry or is null
@@ -102,7 +105,7 @@ public class Util {
 		if (tag == null) {
 			return true;
 		}
-        return BuiltInRegistries.ITEM.getTag(tag).map(set -> set.size() > 0).orElse(false);
+        return BuiltInRegistries.ITEM.get(tag).map(set -> set.size() > 0).orElse(false);
 	}
 
 	public static String tagName(TagKey<?> tagKey) {
@@ -133,17 +136,17 @@ public class Util {
 		return with(before, addition, 1);
 	}
 
-	public static boolean itemExists(ResourceLocation location) {
+	public static boolean itemExists(Identifier location) {
 		return Mods.stringLoaded(location.getNamespace()) && BuiltInRegistries.ITEM.containsKey(location);
 	}
 
-	public static boolean blockExists(ResourceLocation location) {
+	public static boolean blockExists(Identifier location) {
 		return Mods.stringLoaded(location.getNamespace()) && BuiltInRegistries.BLOCK.containsKey(location);
 	}
 
 	@Nullable
-	public static Item item(ResourceLocation rl) {
-		return BuiltInRegistries.ITEM.get(rl);
+	public static Item item(Identifier rl) {
+		return BuiltInRegistries.ITEM.getValue(rl);
 	}
 
 	@Nullable
@@ -152,7 +155,7 @@ public class Util {
 	}
 
 	@NotNull
-	public static Item item(ResourceLocation location, @NotNull Item backup) {
+	public static Item item(Identifier location, @NotNull Item backup) {
 		if (itemExists(location)) {
 			Item item = item(location);
 			if (item != null) {
@@ -163,12 +166,12 @@ public class Util {
 	}
 
 	@NotNull
-	public static Item item(ResourceLocation location, @NotNull Supplier<Item> backup) {
+	public static Item item(Identifier location, @NotNull Supplier<Item> backup) {
 		return item(location, backup.get());
 	}
 
 	@NotNull
-	public static ItemStack itemStack(ResourceLocation location, @NotNull ItemStack backup) {
+	public static ItemStack itemStack(Identifier location, @NotNull ItemStack backup) {
 		if (itemExists(location)) {
 			Item returnItem = item(location);
 			if (returnItem != null) {
@@ -178,7 +181,7 @@ public class Util {
 		return backup;
 	}
 
-	public static boolean itemStackIs(ItemStack stack, ResourceLocation location) {
+	public static boolean itemStackIs(ItemStack stack, Identifier location) {
 		return itemExists(location) && stack.is(item(location));
 	}
 
@@ -193,11 +196,11 @@ public class Util {
 	}
 
 	@Nullable
-	public static Block block(ResourceLocation rl) {
-		return BuiltInRegistries.BLOCK.get(rl);
+	public static Block block(Identifier rl) {
+		return BuiltInRegistries.BLOCK.getValue(rl);
 	}
 
-	public static boolean effectExists(ResourceLocation effect) {
+	public static boolean effectExists(Identifier effect) {
 		return Mods.stringLoaded(effect.getNamespace()) && BuiltInRegistries.MOB_EFFECT.containsKey(effect);
 	}
 
@@ -211,10 +214,10 @@ public class Util {
 	}
 
 	@Nullable
-	public static Holder<MobEffect> effect(ResourceLocation effLocation, Holder<MobEffect>... backup) {
+	public static Holder<MobEffect> effect(Identifier effLocation, Holder<MobEffect>... backup) {
 		return (
 			effectExists(effLocation) ?
-			BuiltInRegistries.MOB_EFFECT.getHolder(effLocation).orElse(null) :
+			BuiltInRegistries.MOB_EFFECT.get(effLocation).<Holder<MobEffect>>map(holder -> holder).orElse(null) :
 			getBackup(backup)
 		);
 	}
@@ -237,7 +240,7 @@ public class Util {
 	public static boolean removeEffect(@NotNull LivingEntity entity, @NotNull Holder<MobEffect> effect) {
 		if (
 			entity.hasEffect(effect) &&
-			!NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, effect, null)).isCanceled() // True if event is canceled
+			!NeoForge.EVENT_BUS.post(new MobEffectEvent.Remove(entity, effect)).isCanceled() // True if event is canceled
 		) {
 			entity.removeEffect(effect);
 			return true;
@@ -263,25 +266,28 @@ public class Util {
 		for (MobEffectInstance effect : effects) entity.addEffect(new MobEffectInstance(effect));
 	}
 
-	public static @NotNull List<MobEffectInstance> getFoodEffects(@Nullable final FoodProperties food) {
-		return (
-			food == null ?
-			Collections.emptyList() :
-			food.effects().stream().map(FoodProperties.PossibleEffect::effect).map(MobEffectInstance::new).toList()
-		);
+	public static @NotNull List<MobEffectInstance> getFoodEffects(@Nullable final Consumable consumable) {
+		if (consumable == null) {
+			return Collections.emptyList();
+		}
+		final List<MobEffectInstance> effects = new ArrayList<>();
+		for (ConsumeEffect effect : consumable.onConsumeEffects()) {
+			if (effect instanceof ApplyStatusEffectsConsumeEffect statusEffects) {
+				statusEffects.effects().forEach(instance -> effects.add(new MobEffectInstance(instance)));
+			}
+		}
+		return effects;
 	}
 
-	public static void addFoodEffects(@NotNull final LivingEntity entity, @NotNull final FoodProperties food) {
-		addEffects(entity, getFoodEffects(food));
+	public static void addFoodEffects(@NotNull final LivingEntity entity, @NotNull final Consumable consumable) {
+		addEffects(entity, getFoodEffects(consumable));
 	}
 
 	public static List<Holder<MobEffect>> getCurableEffects(@NotNull final LivingEntity entity) {
 		final Collection<MobEffectInstance> active = entity.getActiveEffects();
 		return active.stream()
-			.filter(instance ->
-				instance.getEffect().value().getCategory().equals(MobEffectCategory.HARMFUL) &&
-				instance.getCures().contains(net.neoforged.neoforge.common.EffectCures.MILK)
-			)
+			// milk clears everything now, so just go by category
+			.filter(instance -> instance.getEffect().value().getCategory().equals(MobEffectCategory.HARMFUL))
 			.map(MobEffectInstance::getEffect)
 			.toList();
 	}
@@ -382,7 +388,7 @@ public class Util {
 	// Only for items, not other config variables
 	public static boolean enabled(String item) {
 		return (
-			CRItems.HELPER.getDeferredRegister().getEntries().stream()
+			CRRegistries.ITEMS.getEntries().stream()
 				.filter(reg -> reg.getId().getPath().equals(item))
 				.map(Util::enabled)
 				.findAny()

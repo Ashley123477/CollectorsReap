@@ -1,7 +1,43 @@
 {
-  "parent": "blueprint:block/tinted_leaf_pile",
-  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#all",
+          "tintindex": 0,
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#all",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0.1
+      ],
+      "to": [
+        16,
+        16,
+        0.1
+      ]
+    }
+  ],
   "textures": {
-    "all": "collectorsreap:block/lucuma_leaves"
+    "all": "collectorsreap:block/lucuma_leaves",
+    "particle": "collectorsreap:block/lucuma_leaves"
   }
 }

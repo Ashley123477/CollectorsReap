@@ -19,24 +19,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:ice_cubes"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "#c:foods/fruit/lime",
+    "#c:drinks/milk",
+    "#c:ice_cubes",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lime_ice_cream"
   }
 }

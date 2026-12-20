@@ -1,21 +1,23 @@
 package net.brdle.collectorsreap.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.brdle.collectorsreap.client.animation.ChieftainCrabAnimation;
-import net.brdle.collectorsreap.common.entity.ChieftainCrab;
-import net.minecraft.client.model.HierarchicalModel;
+import net.brdle.collectorsreap.client.renderer.state.ChieftainCrabRenderState;
+import net.minecraft.client.animation.KeyframeAnimation;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import org.jetbrains.annotations.NotNull;
 
-public class ChieftainCrabModel extends HierarchicalModel<ChieftainCrab> {
+public class ChieftainCrabModel extends EntityModel<ChieftainCrabRenderState> {
 
-	private final ModelPart Main;
+	private final KeyframeAnimation idleAnimation;
+	private final KeyframeAnimation walkAnimation;
 
 	public ChieftainCrabModel(ModelPart root) {
-		this.Main = root.getChild("Main");
+		super(root);
+		this.idleAnimation = ChieftainCrabAnimation.IDLE.bake(root);
+		this.walkAnimation = ChieftainCrabAnimation.WALK.bake(root);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -40,19 +42,9 @@ public class ChieftainCrabModel extends HierarchicalModel<ChieftainCrab> {
 	}
 
 	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-		Main.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-	}
-
-	@Override
-	public @NotNull ModelPart root() {
-		return Main;
-	}
-
-	@Override
-	public void setupAnim(@NotNull ChieftainCrab entity, float limbSwing, float limbSwingAmount, float age, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(entity.idleAnimationState, ChieftainCrabAnimation.IDLE, age);
-		this.animate(entity.movingAnimationState, ChieftainCrabAnimation.WALK, age);
+	public void setupAnim(@NotNull ChieftainCrabRenderState state) {
+		super.setupAnim(state);
+		this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
+		this.walkAnimation.apply(state.movingAnimationState, state.ageInTicks);
 	}
 }

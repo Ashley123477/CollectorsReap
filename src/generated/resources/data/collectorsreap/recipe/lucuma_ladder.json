@@ -17,12 +17,8 @@
   "category": "misc",
   "group": "wooden_ladder",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_planks"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
-    }
+    "#": "collectorsreap:lucuma_planks",
+    "S": "#c:rods/wooden"
   },
   "pattern": [
     "S S",

@@ -33,15 +33,16 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
-import java.util.UUID;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(ChieftainCrab.class, EntityDataSerializers.BOOLEAN);
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
-	private int remainingPersistentAngerTime;
-	@Nullable private UUID persistentAngerTarget;
+	private long persistentAngerEndTime = NO_ANGER_END_TIME;
+	@Nullable private EntityReference<LivingEntity> persistentAngerTarget;
 	public final AnimationState idleAnimationState = new AnimationState();
 	public final AnimationState movingAnimationState = new AnimationState();
 
@@ -60,7 +61,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 		);
 	}
 
-	public static boolean checkCrabSpawnRules(EntityType<ChieftainCrab> crab, ServerLevelAccessor level, MobSpawnType type, BlockPos pos, RandomSource rand) {
+	public static boolean checkCrabSpawnRules(EntityType<ChieftainCrab> crab, ServerLevelAccessor level, EntitySpawnReason type, BlockPos pos, RandomSource rand) {
 		return level.getBlockState(pos.below()).is(CRBlockTags.CRAB_SPAWNABLE_ON);
 	}
 
@@ -104,17 +105,17 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	}
 
 	@Override
-	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
-		super.addAdditionalSaveData(compound);
-		compound.putBoolean("FromBucket", this.fromBucket());
-		this.addPersistentAngerSaveData(compound);
+	protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putBoolean("FromBucket", this.fromBucket());
+		this.addPersistentAngerSaveData(output);
 	}
 
 	@Override
-	public void readAdditionalSaveData(@NotNull CompoundTag compound) {
-		super.readAdditionalSaveData(compound);
-		this.setFromBucket(compound.getBoolean("FromBucket"));
-		this.readPersistentAngerSaveData(this.level(), compound);
+	protected void readAdditionalSaveData(@NotNull ValueInput input) {
+		super.readAdditionalSaveData(input);
+		this.setFromBucket(input.getBooleanOr("FromBucket", false));
+		this.readPersistentAngerSaveData(this.level(), input);
 	}
 
 	@Override
@@ -178,7 +179,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	}
 
 	@Override
-	public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnDataIn) {
+	public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor worldIn, @NotNull DifficultyInstance difficultyIn, @NotNull EntitySpawnReason reason, @Nullable SpawnGroupData spawnDataIn) {
 		return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
 	}
 
@@ -189,7 +190,7 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 
 	@Override
 	public @Nullable AgeableMob getBreedOffspring(@NotNull ServerLevel level, @NotNull AgeableMob other) {
-		return CREntities.CHIEFTAIN_CRAB.get().create(level);
+		return CREntities.CHIEFTAIN_CRAB.get().create(level, EntitySpawnReason.BREEDING);
 	}
 
 	@Override
@@ -224,27 +225,27 @@ public class ChieftainCrab extends Animal implements NeutralMob, Bucketable {
 	}
 
 	@Override
-	public int getRemainingPersistentAngerTime() {
-		return this.remainingPersistentAngerTime;
+	public long getPersistentAngerEndTime() {
+		return this.persistentAngerEndTime;
 	}
 
 	@Override
-	public void setRemainingPersistentAngerTime(int time) {
-		this.remainingPersistentAngerTime = time;
+	public void setPersistentAngerEndTime(long endTime) {
+		this.persistentAngerEndTime = endTime;
 	}
 
 	@Override
-	public @Nullable UUID getPersistentAngerTarget() {
+	public @Nullable EntityReference<LivingEntity> getPersistentAngerTarget() {
 		return this.persistentAngerTarget;
 	}
 
 	@Override
-	public void setPersistentAngerTarget(@Nullable UUID target) {
+	public void setPersistentAngerTarget(@Nullable EntityReference<LivingEntity> target) {
 		this.persistentAngerTarget = target;
 	}
 
 	@Override
 	public void startPersistentAngerTimer() {
-		this.setRemainingPersistentAngerTime(PERSISTENT_ANGER_TIME.sample(this.getRandom()));
+		this.setTimeToRemainAngry(PERSISTENT_ANGER_TIME.sample(this.getRandom()));
 	}
 }

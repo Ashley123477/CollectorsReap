@@ -16,18 +16,10 @@
   "type": "farmersdelight:cooking",
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "collectorsreap:lime_slice"
-    },
-    {
-      "item": "collectorsreap:lime_slice"
-    },
-    {
-      "item": "collectorsreap:lime_slice"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    }
+    "collectorsreap:lime_slice",
+    "collectorsreap:lime_slice",
+    "collectorsreap:lime_slice",
+    "minecraft:honey_bottle"
   ],
   "result": {
     "count": 3,

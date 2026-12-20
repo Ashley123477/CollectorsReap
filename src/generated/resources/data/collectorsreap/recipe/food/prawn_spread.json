@@ -16,27 +16,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:cheese/mild/cream"
-    },
-    {
-      "tag": "c:cooked_prawn"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "tag": "c:foods/tomato"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "#c:cheese/mild/cream",
+    "#c:cooked_prawn",
+    "#c:foods/cabbage",
+    "#c:foods/tomato",
+    "#c:foods/onion",
+    "minecraft:bowl"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:prawn_spread"
   }
 }

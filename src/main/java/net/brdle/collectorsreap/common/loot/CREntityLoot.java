@@ -25,10 +25,10 @@ public class CREntityLoot extends EntityLootSubProvider {
 	public void generate() {
 		this.add(CREntities.TIGER_PRAWN.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F)).add(LootItem.lootTableItem(CRItems.TIGER_PRAWN.get())
-				.apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, net.minecraft.advancements.critereon.EntityPredicate.Builder.entity().flags(net.minecraft.advancements.critereon.EntityFlagsPredicate.Builder.flags().setOnFire(true))))))));
+				.apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, net.minecraft.advancements.criterion.EntityPredicate.Builder.entity().flags(net.minecraft.advancements.criterion.EntityFlagsPredicate.Builder.flags().setOnFire(true))))))));
 		this.add(CREntities.PLATINUM_BASS.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F)).add(LootItem.lootTableItem(CRItems.PLATINUM_BASS.get())
-				.apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, net.minecraft.advancements.critereon.EntityPredicate.Builder.entity().flags(net.minecraft.advancements.critereon.EntityFlagsPredicate.Builder.flags().setOnFire(true))))))));
+				.apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, net.minecraft.advancements.criterion.EntityPredicate.Builder.entity().flags(net.minecraft.advancements.criterion.EntityFlagsPredicate.Builder.flags().setOnFire(true))))))));
 		this.add(CREntities.URCHIN.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1F)).add(LootItem.lootTableItem(CRItems.URCHIN.get()))));
 		this.add(CREntities.CHIEFTAIN_CRAB.get(), LootTable.lootTable());

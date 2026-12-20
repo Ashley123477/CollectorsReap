@@ -32,11 +32,11 @@ public class GummyItem extends CompatConsumable {
 	}
 
 	@Override
-	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull List<Component> comps, @NotNull TooltipFlag isAdvanced) {
-		super.appendHoverText(stack, context, comps, isAdvanced);
+	public void appendHoverText(@NotNull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @NotNull net.minecraft.world.item.component.TooltipDisplay display, @NotNull java.util.function.Consumer<Component> comps, @NotNull TooltipFlag isAdvanced) {
+		super.appendHoverText(stack, context, display, comps, isAdvanced);
 		if (this.enabled() && stack.is(CRItemTags.MOB_FEEDABLE_GUMMIES)) {
-			comps.add(Component.empty());
-			comps.add(Util.crTooltip(Util.name(this) + ".when_feeding").withStyle(ChatFormatting.GRAY));
+			comps.accept(Component.empty());
+			comps.accept(Util.crTooltip(Util.name(this) + ".when_feeding").withStyle(ChatFormatting.GRAY));
 			for (MobEffectInstance effectInstance : this.getEffects(stack, null)) {
 				MutableComponent effectDescription = Component.literal(" ");
 				effectDescription.append(Component.translatable(effectInstance.getDescriptionId()));
@@ -47,13 +47,13 @@ public class GummyItem extends CompatConsumable {
 				if (effectInstance.getDuration() > 20) {
 					effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F, 20F)).append(")");
 				}
-				comps.add(effectDescription.withStyle(effect.value().getCategory().getTooltipFormatting()));
+				comps.accept(effectDescription.withStyle(effect.value().getCategory().getTooltipFormatting()));
 			}
 		}
 	}
 
 	protected List<MobEffectInstance> getEffects(@NotNull ItemStack stack, @Nullable LivingEntity consumer) {
-		return Util.getFoodEffects(stack.getFoodProperties(consumer));
+		return Util.getFoodEffects(stack.get(net.minecraft.core.component.DataComponents.CONSUMABLE));
 	}
 
 	// Applies food effects when called, used for mob_feedable interaction

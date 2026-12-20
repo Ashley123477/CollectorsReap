@@ -11,26 +11,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruit/pomegranate",
+    "#c:drinks/milk",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:pomegranate_custard"
   }
 }

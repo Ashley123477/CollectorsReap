@@ -22,8 +22,8 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "neoforge:item_exists",
-        "item": "sob:strawberry_jam"
+        "type": "neoforge:registered",
+        "value": "sob:strawberry_jam"
       }
     }
   ],

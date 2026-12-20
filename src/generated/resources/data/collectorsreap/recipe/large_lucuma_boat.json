@@ -21,19 +21,14 @@
   "category": "misc",
   "group": "large_boat",
   "key": {
-    "#": {
-      "item": "collectorsreap:lucuma_planks"
-    },
-    "B": {
-      "item": "collectorsreap:lucuma_boat"
-    }
+    "#": "collectorsreap:lucuma_planks",
+    "B": "collectorsreap:lucuma_boat"
   },
   "pattern": [
     "#B#",
     "###"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:large_lucuma_boat"
   }
 }

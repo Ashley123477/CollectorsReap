@@ -13,12 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 
 public class CRMilkshakeCauldronBlock extends LayeredCauldronBlock {
-	public CRMilkshakeCauldronBlock(CauldronInteraction.InteractionMap map) {
-		super(Biome.Precipitation.NONE, map, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).requiresCorrectToolForDrops().noOcclusion());
+	public CRMilkshakeCauldronBlock(CauldronInteraction.Dispatcher map) {
+		super(Biome.Precipitation.NONE, map, net.brdle.collectorsreap.common.registry.CRRegistries.copy(Blocks.CAULDRON).requiresCorrectToolForDrops().noOcclusion());
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
+	public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
 		return new ItemStack(Items.CAULDRON);
 	}
 }

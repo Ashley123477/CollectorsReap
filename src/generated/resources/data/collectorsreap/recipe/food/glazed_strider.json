@@ -18,26 +18,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:raw_strider"
-    },
-    {
-      "tag": "c:foods/fruit/pomegranate"
-    },
-    {
-      "item": "minecraft:crimson_fungus"
-    },
-    {
-      "item": "minecraft:crimson_roots"
-    }
+    "#c:raw_strider",
+    "#c:foods/fruit/pomegranate",
+    "minecraft:crimson_fungus",
+    "minecraft:crimson_roots"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:glazed_strider"
   }
 }

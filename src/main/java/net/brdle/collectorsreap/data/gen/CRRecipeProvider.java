@@ -1,6 +1,5 @@
 package net.brdle.collectorsreap.data.gen;
 
-import com.teamabnormals.blueprint.core.data.server.BlueprintRecipeProvider;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.block.CRBlocks;
@@ -8,39 +7,68 @@ import net.brdle.collectorsreap.common.crafting.EnabledCondition;
 import net.brdle.collectorsreap.common.item.CRItems;
 import net.brdle.collectorsreap.compat.Modid;
 import net.brdle.collectorsreap.data.CRItemTags;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.criterion.InventoryChangeTrigger;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
+import net.minecraft.data.recipes.RecipeBuilder;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
-
 import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
-import java.util.function.Consumer;
 
-public class CRRecipeProvider extends BlueprintRecipeProvider implements IConditionBuilder {
-	public CRRecipeProvider(PackOutput output, java.util.concurrent.CompletableFuture<net.minecraft.core.HolderLookup.Provider> provider) {
-		super(CollectorsReap.MODID, output, provider);
+import java.util.concurrent.CompletableFuture;
+
+import static net.neoforged.neoforge.common.conditions.NeoForgeConditions.itemRegistered;
+import static net.neoforged.neoforge.common.conditions.NeoForgeConditions.modLoaded;
+import static net.neoforged.neoforge.common.conditions.NeoForgeConditions.not;
+import static net.neoforged.neoforge.common.conditions.NeoForgeConditions.tagEmpty;
+
+public class CRRecipeProvider extends RecipeProvider {
+	public CRRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+		super(registries, output);
 	}
 
-	private static void foodSmeltingRecipes(String name, ItemLike ingredient, ItemLike result, float experience, RecipeOutput consumer) {
+	public static class Runner extends RecipeProvider.Runner {
+		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+			super(output, registries);
+		}
+
+		@Override
+		protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
+			return new CRRecipeProvider(registries, output);
+		}
+
+		@Override
+		public String getName() {
+			return "Collector's Reap recipes";
+		}
+	}
+
+	private void foodSmeltingRecipes(String name, ItemLike ingredient, ItemLike result, float experience, RecipeOutput consumer) {
 		final String namePrefix = Util.cr(name).toString();
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(ingredient), RecipeCategory.FOOD, result, experience, 200).unlockedBy(name, has(ingredient)).save(consumer);
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(ingredient), RecipeCategory.FOOD, CookingBookCategory.FOOD, result, experience, 200).unlockedBy(name, has(ingredient)).save(consumer);
 		SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ingredient), RecipeCategory.FOOD, result, experience, 600).unlockedBy(name, has(ingredient)).save(consumer, namePrefix + "_from_campfire_cooking");
 		SimpleCookingRecipeBuilder.smoking(Ingredient.of(ingredient), RecipeCategory.FOOD, result, experience, 100).unlockedBy(name, has(ingredient)).save(consumer, namePrefix + "_from_smoking");
 	}
 
 	@Override
-	public void buildRecipes(RecipeOutput finished) {
+	protected void buildRecipes() {
+		RecipeOutput finished = this.output;
 		// Smelting
 		foodSmeltingRecipes("baked_portobello_cap", CRItems.PORTOBELLO.get(), CRItems.BAKED_PORTOBELLO_CAP.get(), 0.35F, finished);
 		foodSmeltingRecipes("dried_pink_dragon_fruit", CRItems.PINK_DRAGON_FRUIT.get(), CRItems.DRIED_PINK_DRAGON_FRUIT.get(), 0.35F, finished);
@@ -53,7 +81,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PORTOBELLO_RISOTTO.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.BAKED_PORTOBELLO_CAP.get())
 				.addIngredient(CommonTags.Items.CROPS_RICE)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.addIngredient(CommonTags.Items.FOODS_ONION)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_risotto", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.BAKED_PORTOBELLO_CAP), enabled(CRItems.PORTOBELLO_RISOTTO));
@@ -75,7 +103,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.addIngredient(CommonTags.Items.FOODS_PASTA)
 				.addIngredient(Items.BROWN_MUSHROOM)
 				.addIngredient(CommonTags.Items.FOODS_ONION)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_pasta", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.BAKED_PORTOBELLO_CAP), enabled(CRItems.PORTOBELLO_PASTA));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PINK_NOODLES.get(), 1, 200, 1F, Items.BOWL)
@@ -167,7 +195,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/pomegranate_chicken", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_CHICKEN));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.POMEGRANATE_CUSTARD.get(), 1, 200, 1F, Items.GLASS_BOTTLE)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.addIngredient(Tags.Items.EGGS)
 				.addIngredient(Items.SUGAR)
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
@@ -180,7 +208,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/glazed_strider", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.GLAZED_STRIDER), not(tagEmpty(CRItemTags.RAW_STRIDER)));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.SPICY_GRENADINE_JELLY.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(Ingredient.of(CRItemTags.HOT_NETHER_FRUITS), 2)
+				.addIngredient(tag(CRItemTags.HOT_NETHER_FRUITS), 2)
 				.addIngredient(Items.MAGMA_CREAM, 2)
 				.addIngredient(CRItemTags.FRUITS_POMEGRANATE)
 				.unlockedBy("has_pomegranate_slice", has(CRItemTags.FRUITS_POMEGRANATE)),
@@ -197,24 +225,24 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.addIngredient(CRItemTags.CHEESE_MILD_CREAM)
 				.addIngredient(ModItems.TOMATO_SAUCE.get())
 				.addIngredient(CommonTags.Items.FOODS_PASTA)
-				.addIngredient(Ingredient.of(CRItemTags.COOKED_CRAB_MEAT), 2)
+				.addIngredient(tag(CRItemTags.COOKED_CRAB_MEAT), 2)
 				.unlockedBy("has_cooked_crab", has(CRItemTags.COOKED_CRAB_MEAT)),
 			"food/crab_lasagna", finished, enabled(CRItems.CRAB_LASAGNA));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CRAB_NOODLES.get(), 1, 200, 1F, Items.BOWL)
-				.addIngredient(Ingredient.of(CRItemTags.COOKED_CRAB_MEAT), 2)
+				.addIngredient(tag(CRItemTags.COOKED_CRAB_MEAT), 2)
 				.addIngredient(CommonTags.Items.FOODS_PASTA)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.addIngredient(CommonTags.Items.FOODS_TOMATO)
 				.addIngredient(CommonTags.Items.FOODS_ONION),
 			"food/crab_noodles", finished, enabled(CRItems.CRAB_NOODLES));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.BUTTERED_LEGS.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItems.CHIEFTAIN_LEG.get(), 3)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.unlockedBy("has_chieftain_leg", has(CRItems.CHIEFTAIN_LEG.get())),
 			"food/buttered_legs", finished, enabled(CRItems.BUTTERED_LEGS));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CLAM_CHOWDER.get(), 1, 200, 1F, Items.BREAD)
 				.addIngredient(CRItemTags.RAW_CLAM)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.addIngredient(CommonTags.Items.FOODS_ONION)
 				.addIngredient(Items.DRIED_KELP)
 				.unlockedBy("has_clam_meat", has(CRItems.CLAM_MEAT.get())),
@@ -222,7 +250,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CLAM_PASTA.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.RAW_CLAM)
 				.addIngredient(CommonTags.Items.FOODS_PASTA)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.addIngredient(Tags.Items.EGGS)
 				.addIngredient(CommonTags.Items.FOODS_TOMATO)
 				.addIngredient(CommonTags.Items.FOODS_ONION)
@@ -251,7 +279,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/salmon_wrapped_prawn", finished, enabled(CRItems.SALMON_WRAPPED_PRAWN), enabled(CRItems.LIME_SLICE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.PRAWN_STEW.get(), 1, 200, 1F, Items.BOWL)
 				.addIngredient(CRItemTags.COOKED_PRAWN)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.addIngredient(Tags.Items.DRINKS_MILK)
 				.addIngredient(Tags.Items.EGGS)
 				.addIngredient(Util.it("c", "crops/potato"))
 				.unlockedBy("has_cooked_prawn", has(CRItemTags.COOKED_PRAWN)),
@@ -264,8 +292,8 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_platinum_bass_head", has(CRItems.PLATINUM_BASS_HEAD.get())),
 			"food/platinum_bass_stew", finished, enabled(CRItems.PLATINUM_BASS_STEW), enabled(CRItems.LIME_SLICE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CREAM_CHEESE.get(), 1, 12000, 1F, Items.BOWL)
-				.addIngredient(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
-				.addIngredient(Ingredient.of(CRItemTags.FRUITS_LIME), 2)
+				.addIngredient(Tags.Items.DRINKS_MILK)
+				.addIngredient(tag(CRItemTags.FRUITS_LIME), 2)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/cream_cheese", finished, not(modLoaded(Modid.BC.get())), enabled(CRItems.LIME), enabled(CRItems.CREAM_CHEESE));
 		wrap(CookingPotRecipeBuilder.cookingPotRecipe(CRItems.CARBONARA_PASTA.get(), 1, 200, 1F, Items.BOWL)
@@ -448,7 +476,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
 			"food/dragons_passion", finished, enabled(CRItems.DRAGONS_PASSION), modLoaded("atmospheric"), not(tagEmpty(CRItemTags.PASSION_FRUIT)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_WRAP.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.FOODS_BREAD)
+				.requires(Tags.Items.FOODS_BREAD)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
 				.requires(CommonTags.Items.FOODS_ONION)
 				.requires(CommonTags.Items.FOODS_CABBAGE)
@@ -464,7 +492,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_baked_portobello_cap", has(CRItems.BAKED_PORTOBELLO_CAP.get())),
 			"food/portobello_wrap_from_tortilla", finished, enabled(CRItems.PORTOBELLO), enabled(CRItems.PORTOBELLO_WRAP), not(tagEmpty(CRItemTags.TORTILLA)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_BURGER.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.FOODS_BREAD)
+				.requires(Tags.Items.FOODS_BREAD)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
 				.requires(CommonTags.Items.FOODS_CABBAGE)
 				.requires(CommonTags.Items.FOODS_TOMATO)
@@ -488,36 +516,36 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_PUDDING.get())
 				.requires(CRItemTags.FRUITS_LUCUMA)
 				.requires(Items.SUGAR)
-				.requires(net.neoforged.neoforge.common.Tags.Items.EGGS)
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.EGGS)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(Items.GLASS_BOTTLE)
 				.unlockedBy("has_lucuma", has(CRItemTags.FRUITS_LUCUMA)),
 			"food/lucuma_pudding", finished, enabled(CRItems.LUCUMA), enabled(CRItems.LUCUMA_PUDDING));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIMEADE.get())
-				.requires(Ingredient.of(CRItemTags.FRUITS_LIME), 2)
+				.requires(tag(CRItemTags.FRUITS_LIME), 2)
 				.requires(Items.SUGAR)
 				.requires(Items.GLASS_BOTTLE)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/limeade", finished, enabled(CRItems.LIMEADE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.BERRY_LIMEADE.get())
 				.requires(CRItems.LIMEADE.get(), 1)
-				.requires(Ingredient.of(net.neoforged.neoforge.common.Tags.Items.FOODS_BERRY), 2)
+				.requires(tag(Tags.Items.FOODS_BERRY), 2)
 				.unlockedBy("has_limeade", has(CRItems.LIMEADE.get())),
 			"food/berry_limeade", finished, enabled(CRItems.BERRY_LIMEADE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_LIMEADE.get())
 				.requires(CRItems.LIMEADE.get(), 1)
-				.requires(Ingredient.of(CRItemTags.FRUITS_POMEGRANATE), 2)
+				.requires(tag(CRItemTags.FRUITS_POMEGRANATE), 2)
 				.unlockedBy("has_limeade", has(CRItems.LIMEADE.get())),
 			"food/pink_limeade", finished, enabled(CRItems.PINK_LIMEADE));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.MINT_LIMEADE.get())
 				.requires(CRItems.LIMEADE.get(), 1)
-				.requires(Ingredient.of(CRItemTags.MINT_LEAVES), 2)
+				.requires(tag(CRItemTags.MINT_LEAVES), 2)
 				.unlockedBy("has_limeade", has(CRItems.LIMEADE.get())),
 			"food/mint_limeade", finished, enabled(CRItems.MINT_LIMEADE), modLoaded("neapolitan"), not(tagEmpty(CRItemTags.MINT_LEAVES)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_SMOOTHIE.get())
-				.requires(Ingredient.of(CRItemTags.FRUITS_POMEGRANATE), 2)
-				.requires(Ingredient.of(CRItemTags.FRUITS_BANANA), 1)
-				.requires(Ingredient.of(CRItemTags.ICE_CUBES))
+				.requires(tag(CRItemTags.FRUITS_POMEGRANATE), 2)
+				.requires(tag(CRItemTags.FRUITS_BANANA), 1)
+				.requires(tag(CRItemTags.ICE_CUBES))
 				.requires(Items.GLASS_BOTTLE)
 				.unlockedBy("has_pomegranate", has(CRItemTags.FRUITS_POMEGRANATE)),
 			"food/pomegranate_smoothie", finished, enabled(CRItems.POMEGRANATE_SMOOTHIE), modLoaded("neapolitan"), not(tagEmpty(CRItemTags.FRUITS_BANANA)), not(tagEmpty(CRItemTags.ICE_CUBES)));
@@ -562,11 +590,11 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"food/chocolate_arils", finished, enabled(CRItems.CHOCOLATE_ARILS), not(tagEmpty(CRItemTags.CHOCOLATE_BAR)), modLoaded("neapolitan"));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.STRAWBERRY_JAM_BUN.get())
 				.requires(CommonTags.Items.FOODS_DOUGH)
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(CRItemTags.FRUITS_LIME)
-				.requires(Ingredient.of(CRItemTags.FRUITS_STRAWBERRY), 2)
+				.requires(tag(CRItemTags.FRUITS_STRAWBERRY), 2)
 				.unlockedBy("has_strawberries", has(CRItemTags.FRUITS_STRAWBERRY)),
-			"food/strawberry_jam_bun", finished, enabled(CRItems.STRAWBERRY_JAM_BUN), enabled(CRItems.LIME), not(tagEmpty(CRItemTags.FRUITS_STRAWBERRY)), modLoaded("neapolitan"), not(itemExists("sob", "strawberry_jam")));
+			"food/strawberry_jam_bun", finished, enabled(CRItems.STRAWBERRY_JAM_BUN), enabled(CRItems.LIME), not(tagEmpty(CRItemTags.FRUITS_STRAWBERRY)), modLoaded("neapolitan"), not(itemRegistered("sob", "strawberry_jam")));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.BIG_RICE_BALL.get())
 				.requires(Items.DRIED_KELP)
 				.requires(ModItems.COOKED_RICE.get(), 3)
@@ -574,7 +602,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_cooked_crab", has(CRItemTags.COOKED_CRAB_MEAT)),
 			"food/big_rice_ball", finished, enabled(CRItems.BIG_RICE_BALL));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LAND_AND_SEA_BURGER.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.FOODS_BREAD)
+				.requires(Tags.Items.FOODS_BREAD)
 				.requires(CRItems.BAKED_PORTOBELLO_CAP.get())
 				.requires(CRItems.CHIEFTAIN_CLAW.get())
 				.requires(ModItems.BEEF_PATTY.get())
@@ -592,7 +620,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_chieftain_claw", has(CRItems.CHIEFTAIN_CLAW.get())),
 			"food/land_and_sea_burger_from_bun", finished, enabled(CRItems.LAND_AND_SEA_BURGER), not(tagEmpty(CRItemTags.BURGER_BUN)));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.CLAM_ROLL.get())
-				.requires(Ingredient.of(CRItemTags.RAW_CLAM), 2)
+				.requires(tag(CRItemTags.RAW_CLAM), 2)
 				.requires(ModItems.COOKED_RICE.get())
 				.unlockedBy("has_raw_claw", has(CRItemTags.RAW_CLAM)),
 			"food/clam_roll", finished, enabled(CRItems.CLAM_ROLL));
@@ -603,12 +631,12 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_uni", has(CRItems.UNI.get())),
 			"food/uni_roll", finished, enabled(CRItems.UNI_ROLL));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PRAWN_ROLL.get())
-				.requires(Ingredient.of(CRItemTags.RAW_PRAWN), 2)
+				.requires(tag(CRItemTags.RAW_PRAWN), 2)
 				.requires(ModItems.COOKED_RICE.get())
 				.unlockedBy("has_raw_prawn", has(CRItemTags.RAW_PRAWN)),
 			"food/prawn_roll", finished, enabled(CRItems.PRAWN_ROLL));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PRAWN_PO_BOY.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.FOODS_BREAD)
+				.requires(Tags.Items.FOODS_BREAD)
 				.requires(CRItemTags.COOKED_PRAWN)
 				.requires(Tags.Items.EGGS)
 				.requires(CommonTags.Items.FOODS_CABBAGE)
@@ -636,7 +664,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.unlockedBy("has_slice", has(CRItems.PLATINUM_BASS_SLICE.get())),
 			"food/fish_mix", finished, enabled(CRItems.FISH_MIX));
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.SEA_WRAP.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.FOODS_BREAD)
+				.requires(Tags.Items.FOODS_BREAD)
 				.requires(CRItems.CHIEFTAIN_CLAW.get())
 				.requires(CRItemTags.RAW_CLAM)
 				.requires(CRItemTags.COOKED_PRAWN)
@@ -696,10 +724,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("bcn")
 				.pattern("bcn")
 				.pattern("mds")
-				.define('b', net.neoforged.neoforge.common.Tags.Items.FOODS_BERRY)
+				.define('b', Tags.Items.FOODS_BERRY)
 				.define('c', CRItemTags.FRUITS_CITRUS)
 				.define('n', CRItemTags.COOKED_NUTS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('d', CommonTags.Items.FOODS_DOUGH)
 				.define('s', Items.SUGAR)
 				.unlockedBy("has_roasted_nuts", has(CRItemTags.COOKED_NUTS)),
@@ -708,10 +736,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("bcn")
 				.pattern("bcn")
 				.pattern("mds")
-				.define('b', net.neoforged.neoforge.common.Tags.Items.FOODS_BERRY)
+				.define('b', Tags.Items.FOODS_BERRY)
 				.define('c', CRItemTags.FRUITS_CITRUS)
 				.define('n', CRItemTags.NUTS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('d', CommonTags.Items.FOODS_DOUGH)
 				.define('s', Items.SUGAR)
 				.unlockedBy("has_nuts", has(CRItemTags.NUTS)),
@@ -720,14 +748,14 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("bbb")
 				.pattern("ccc")
 				.pattern("mds")
-				.define('b', net.neoforged.neoforge.common.Tags.Items.FOODS_BERRY)
+				.define('b', Tags.Items.FOODS_BERRY)
 				.define('c', CRItemTags.FRUITS_CITRUS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('d', CommonTags.Items.FOODS_DOUGH)
 				.define('s', Items.SUGAR)
 				.unlockedBy("has_citrus", has(CRItemTags.FRUITS_CITRUS)),
 			"food/panettone_from_citrus", finished, enabled(CRItems.PANETTONE), tagEmpty(CRItemTags.NUTS));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.PANETTONE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.PANETTONE.get(), 1)
 				.requires(CRItems.PANETTONE_SLICE.get(), 4)
 				.unlockedBy("has_panettone_slice", has(CRItems.PANETTONE_SLICE.get())),
 			"food/panettone_from_slices", finished, enabled(CRItems.PANETTONE), enabled(CRItems.PANETTONE_SLICE));
@@ -737,13 +765,13 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ere")
 				.define('p', CRItemTags.MUSHROOMS_PORTOBELLO)
 				.define('o', CommonTags.Items.FOODS_ONION)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('c', CRItemTags.CHEESE)
 				.define('e', Tags.Items.EGGS)
 				.define('r', ModItems.PIE_CRUST.get())
 				.unlockedBy("has_portobello", has(CRItemTags.MUSHROOMS_PORTOBELLO)),
 			"food/portobello_quiche", finished, enabled(CRItems.PORTOBELLO_QUICHE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_QUICHE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.PORTOBELLO_QUICHE.get(), 1)
 				.requires(CRItems.PORTOBELLO_QUICHE_SLICE.get(), 4)
 				.unlockedBy("has_portobello_quiche_slice", has(CRItems.PORTOBELLO_QUICHE_SLICE.get())),
 			"food/portobello_quiche_from_slices", finished, enabled(CRItems.PORTOBELLO_QUICHE), enabled(CRItems.PORTOBELLO_QUICHE_SLICE));
@@ -753,7 +781,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("scs")
 				.define('l', CRItemTags.FRUITS_LIME)
 				.define('s', Items.SUGAR)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('c', ModItems.PIE_CRUST.get())
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/lime_pie", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_PIE));
@@ -766,11 +794,11 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.define('c', ModItems.PIE_CRUST.get())
 				.unlockedBy("has_lime_slice", has(CRItems.LIME_SLICE.get())),
 			"food/lime_pie_from_condensed_milk", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_SLICE), enabled(CRItems.LIME_PIE), not(tagEmpty(CRItemTags.CONDENSED_MILK)));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LIME_PIE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_PIE.get(), 1)
 				.requires(CRItems.LIME_PIE_SLICE.get(), 4)
 				.unlockedBy("has_lime_pie_slice", has(CRItems.LIME_PIE_SLICE.get())),
 			"food/lime_pie_from_slices", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_PIE), enabled(CRItems.LIME_PIE_SLICE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LIME_COOKIE.get(), 8)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_COOKIE.get(), 8)
 				.requires(CRItemTags.FRUITS_LIME)
 				.requires(CommonTags.Items.CROPS_GRAIN)
 				.requires(CommonTags.Items.CROPS_GRAIN)
@@ -781,13 +809,13 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wlw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('l', CRItemTags.FRUITS_LIME)
 				.define('s', Items.SUGAR)
 				.define('w', CommonTags.Items.CROPS_GRAIN)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
 			"food/lime_cake", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_CAKE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LIME_CAKE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_CAKE.get(), 1)
 				.requires(CRItems.LIME_CAKE_SLICE.get(), 7)
 				.unlockedBy("has_lime_cake_slice", has(CRItems.LIME_CAKE_SLICE.get())),
 			"food/lime_cake_from_slices", finished, enabled(CRItems.LIME), enabled(CRItems.LIME_CAKE), enabled(CRItems.LIME_CAKE_SLICE));
@@ -796,13 +824,13 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wpw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('p', CRItems.POMEGRANATE_SLICE.get())
 				.define('s', Items.SUGAR)
 				.define('w', CommonTags.Items.CROPS_GRAIN)
 				.unlockedBy("has_pomegranate", has(CRItems.POMEGRANATE_SLICE.get())),
 			"food/pomegranate_cake", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_SLICE), enabled(CRItems.POMEGRANATE_CAKE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_CAKE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_CAKE.get(), 1)
 				.requires(CRItems.POMEGRANATE_CAKE_SLICE.get(), 7)
 				.unlockedBy("has_pomegranate_cake_slice", has(CRItems.POMEGRANATE_CAKE_SLICE.get())),
 			"food/pomegranate_cake_from_slices", finished, enabled(CRItems.POMEGRANATE), enabled(CRItems.POMEGRANATE_SLICE), enabled(CRItems.POMEGRANATE_CAKE), enabled(CRItems.POMEGRANATE_CAKE_SLICE));
@@ -811,13 +839,13 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wpw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('p', CRItems.PINK_DRAGON_FRUIT.get())
 				.define('s', Items.SUGAR)
 				.define('w', CommonTags.Items.CROPS_GRAIN)
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
 			"food/pink_dragon_fruit_cake", finished, enabled(CRItems.PINK_DRAGON_FRUIT), enabled(CRItems.PINK_DRAGON_FRUIT_CAKE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_CAKE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_CAKE.get(), 1)
 				.requires(CRItems.PINK_DRAGON_FRUIT_CAKE_SLICE.get(), 7)
 				.unlockedBy("has_pink_dragon_fruit_cake_slice", has(CRItems.PINK_DRAGON_FRUIT_CAKE_SLICE.get())),
 			"food/pink_dragon_fruit_cake_from_slices", finished, enabled(CRItems.PINK_DRAGON_FRUIT), enabled(CRItems.PINK_DRAGON_FRUIT_CAKE), enabled(CRItems.PINK_DRAGON_FRUIT_CAKE_SLICE));
@@ -826,17 +854,17 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.pattern("ses")
 				.pattern("wlw")
 				.define('e', Tags.Items.EGGS)
-				.define('m', net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.define('m', Tags.Items.DRINKS_MILK)
 				.define('l', CRItemTags.FRUITS_LUCUMA)
 				.define('s', Items.SUGAR)
 				.define('w', CommonTags.Items.CROPS_GRAIN)
 				.unlockedBy("has_lucuma", has(CRItemTags.FRUITS_LUCUMA)),
 			"food/lucuma_cake", finished, enabled(CRItems.LUCUMA), enabled(CRItems.LUCUMA_CAKE));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_CAKE.get(), 1)
+		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_CAKE.get(), 1)
 				.requires(CRItems.LUCUMA_CAKE_SLICE.get(), 7)
 				.unlockedBy("has_lucuma_cake_slice", has(CRItems.LUCUMA_CAKE_SLICE.get())),
 			"food/lucuma_cake_from_slices", finished, enabled(CRItems.LUCUMA), enabled(CRItems.LUCUMA_CAKE), enabled(CRItems.LUCUMA_CAKE_SLICE));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, CRItems.URCHIN_DART.get())
+		wrap(shaped(RecipeCategory.COMBAT, CRItems.URCHIN_DART.get())
 				.pattern("n")
 				.pattern("c")
 				.pattern("f")
@@ -845,7 +873,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.define('f', Tags.Items.FEATHERS)
 				.unlockedBy("has_urchin_needle", has(CRItems.URCHIN_NEEDLE.get())),
 			"urchin_dart_from_nugget", finished, enabled(CRItems.URCHIN_DART), not(tagEmpty(CRItemTags.NUGGETS_COPPER)));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, CRItems.URCHIN_DART.get())
+		wrap(shaped(RecipeCategory.COMBAT, CRItems.URCHIN_DART.get())
 				.pattern("n")
 				.pattern("c")
 				.pattern("f")
@@ -854,66 +882,66 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.define('f', Tags.Items.FEATHERS)
 				.unlockedBy("has_urchin_needle", has(CRItems.URCHIN_NEEDLE.get())),
 			"urchin_dart", finished, enabled(CRItems.URCHIN_DART), tagEmpty(CRItemTags.NUGGETS_COPPER));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BLOCK.get().asItem())
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BLOCK.get().asItem())
 				.pattern("xxx")
 				.pattern("xxx")
 				.pattern("xxx")
 				.define('x', CRItems.URCHIN_TEST.get())
 				.unlockedBy("has_urchin_test", has(CRItems.URCHIN_TEST.get())),
 			"urchin_test_block", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BLOCK));
-		wrap(ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, CRItems.URCHIN_TEST.get(), 9)
+		wrap(shapeless(RecipeCategory.DECORATIONS, CRItems.URCHIN_TEST.get(), 9)
 				.requires(CRBlocks.URCHIN_TEST_BLOCK.get(), 1)
 				.unlockedBy("has_urchin_test_block", has(CRBlocks.URCHIN_TEST_BLOCK.get())),
 			"unpack_urchin_test_block", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BLOCK));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICKS.get(), 4)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICKS.get(), 4)
 				.pattern("xx")
 				.pattern("xx")
 				.define('x', CRBlocks.URCHIN_TEST_BLOCK.get())
 				.unlockedBy("has_urchin_test_block", has(CRBlocks.URCHIN_TEST_BLOCK.get())),
 			"urchin_test_bricks", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BRICKS));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICK_SLAB.get(), 6)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICK_SLAB.get(), 6)
 				.pattern("xxx")
 				.define('x', CRBlocks.URCHIN_TEST_BRICKS.get())
 				.unlockedBy("has_urchin_test_bricks", has(CRBlocks.URCHIN_TEST_BRICKS.get())),
 			"urchin_test_brick_slab", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BRICK_SLAB));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICK_STAIRS.get(), 4)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICK_STAIRS.get(), 4)
 				.pattern("x  ")
 				.pattern("xx ")
 				.pattern("xxx")
 				.define('x', CRBlocks.URCHIN_TEST_BRICKS.get())
 				.unlockedBy("has_urchin_test_bricks", has(CRBlocks.URCHIN_TEST_BRICKS.get())),
 			"urchin_test_brick_stairs", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BRICK_STAIRS));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICK_WALL.get(), 6)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_BRICK_WALL.get(), 6)
 				.pattern("xxx")
 				.pattern("xxx")
 				.define('x', CRBlocks.URCHIN_TEST_BRICKS.get())
 				.unlockedBy("has_urchin_test_bricks", has(CRBlocks.URCHIN_TEST_BRICKS.get())),
 			"urchin_test_brick_wall", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BRICK_WALL));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILES.get(), 4)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILES.get(), 4)
 				.pattern("xx")
 				.pattern("xx")
 				.define('x', CRBlocks.URCHIN_TEST_BRICKS.get())
 				.unlockedBy("has_urchin_test_bricks", has(CRBlocks.URCHIN_TEST_BRICKS.get())),
 			"urchin_test_tiles", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_TILES));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILE_SLAB.get(), 6)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILE_SLAB.get(), 6)
 				.pattern("xxx")
 				.define('x', CRBlocks.URCHIN_TEST_TILES.get())
 				.unlockedBy("has_urchin_test_tiles", has(CRBlocks.URCHIN_TEST_TILES.get())),
 			"urchin_test_tile_slab", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_TILE_SLAB));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILE_STAIRS.get(), 4)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILE_STAIRS.get(), 4)
 				.pattern("x  ")
 				.pattern("xx ")
 				.pattern("xxx")
 				.define('x', CRBlocks.URCHIN_TEST_TILES.get())
 				.unlockedBy("has_urchin_test_tiles", has(CRBlocks.URCHIN_TEST_TILES.get())),
 			"urchin_test_tile_stairs", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_BRICK_STAIRS));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILE_WALL.get(), 6)
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.URCHIN_TEST_TILE_WALL.get(), 6)
 				.pattern("xxx")
 				.pattern("xxx")
 				.define('x', CRBlocks.URCHIN_TEST_TILES.get())
 				.unlockedBy("has_urchin_test_tiles", has(CRBlocks.URCHIN_TEST_TILES.get())),
 			"urchin_test_tile_wall", finished, enabled(CRItems.URCHIN_TEST), enabled(CRBlocks.URCHIN_TEST_TILE_WALL));
-		wrap(ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, CRBlocks.CHISELED_URCHIN_TEST_BRICKS.get())
+		wrap(shaped(RecipeCategory.DECORATIONS, CRBlocks.CHISELED_URCHIN_TEST_BRICKS.get())
 				.pattern("x")
 				.pattern("x")
 				.define('x', CRBlocks.URCHIN_TEST_BRICK_SLAB.get())
@@ -924,7 +952,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItemTags.FRUITS_LIME)
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lime", has(CRItemTags.FRUITS_LIME)),
@@ -932,7 +960,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LIME_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.LIME_ICE_CREAM.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.unlockedBy("has_lime_ice_cream", has(CRItems.LIME_ICE_CREAM.get())),
 			"food/lime_milkshake", finished, enabled(CRItems.LIME_ICE_CREAM), enabled(CRItems.LIME_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.LIME_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -946,7 +974,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItems.POMEGRANATE_SLICE.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_pomegranate", has(CRItems.POMEGRANATE_SLICE.get())),
@@ -954,7 +982,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.POMEGRANATE_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.POMEGRANATE_ICE_CREAM.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.unlockedBy("has_pomegranate_ice_cream", has(CRItems.POMEGRANATE_ICE_CREAM.get())),
 			"food/pomegranate_milkshake", finished, enabled(CRItems.POMEGRANATE_ICE_CREAM), enabled(CRItems.POMEGRANATE_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.POMEGRANATE_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -968,7 +996,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItems.PINK_DRAGON_FRUIT.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_pink_dragon_fruit", has(CRItems.PINK_DRAGON_FRUIT.get())),
@@ -976,7 +1004,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.PINK_DRAGON_FRUIT_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.PINK_DRAGON_FRUIT_ICE_CREAM.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.unlockedBy("has_pink_dragon_fruit_ice_cream", has(CRItems.PINK_DRAGON_FRUIT_ICE_CREAM.get())),
 			"food/pink_dragon_fruit_milkshake", finished, enabled(CRItems.PINK_DRAGON_FRUIT_ICE_CREAM), enabled(CRItems.PINK_DRAGON_FRUIT_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.PINK_DRAGON_FRUIT_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -990,7 +1018,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_ICE_CREAM.get())
 				.requires(Items.BOWL)
 				.requires(CRItems.LUCUMA.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lucuma", has(CRItems.LUCUMA.get())),
@@ -998,7 +1026,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 		wrap(shapeless(RecipeCategory.FOOD, CRItems.LUCUMA_MILKSHAKE.get(), 3)
 				.requires(Items.GLASS_BOTTLE, 3)
 				.requires(CRItems.LUCUMA_ICE_CREAM.get())
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.unlockedBy("has_lucuma_ice_cream", has(CRItems.LUCUMA_ICE_CREAM.get())),
 			"food/lucuma_milkshake", finished, enabled(CRItems.LUCUMA_ICE_CREAM), enabled(CRItems.LUCUMA_MILKSHAKE), modLoaded("neapolitan"));
 		wrap(shaped(RecipeCategory.BUILDING_BLOCKS, CRBlocks.LUCUMA_ICE_CREAM_BLOCK.get().asItem(), 8)
@@ -1014,7 +1042,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 				.requires(CRItems.LUCUMA.get())
 				.requires(CRItemTags.DRIED_VANILLA_PODS)
 				.requires(CRItemTags.FRUITS_STRAWBERRY)
-				.requires(net.neoforged.neoforge.common.Tags.Items.DRINKS_MILK)
+				.requires(Tags.Items.DRINKS_MILK)
 				.requires(CRItemTags.ICE_CUBES)
 				.requires(Items.SUGAR)
 				.unlockedBy("has_lucuma", has(CRItems.LUCUMA.get())),
@@ -1130,7 +1158,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			.pattern("###")
 			.pattern("###")
 			.define('#', CRBlocks.STRIPPED_LUCUMA_LOG.get())
-			.define('X', Items.CHAIN)
+			.define('X', Items.IRON_CHAIN)
 			.unlockedBy("has_stripped_lucuma_log", has(CRBlocks.STRIPPED_LUCUMA_LOG.get()))
 			.showNotification(true)
 			.group("hanging_sign"),
@@ -1173,7 +1201,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			.pattern("###")
 			.define('#', CRBlocks.LUCUMA_PLANKS.get())
 			.define('X', Items.BOOK)
-			.unlockedBy("has_lucuma_planks_and_book", has(CRBlocks.LUCUMA_PLANKS.get(), Items.BOOK))
+			.unlockedBy("has_lucuma_planks_and_book", hasAll(CRBlocks.LUCUMA_PLANKS.get(), Items.BOOK))
 			.showNotification(true)
 			.group("wooden_bookshelf"),
 			"lucuma_bookshelf", finished, enabled(CRItems.LUCUMA), enabled(CRBlocks.LUCUMA_BOOKSHELF), modLoaded(Modid.WW.get()));
@@ -1183,7 +1211,7 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			.pattern("###")
 			.define('#', CRBlocks.LUCUMA_PLANKS.get())
 			.define('X', CRBlocks.LUCUMA_SLAB.get())
-			.unlockedBy("has_lucuma_planks_and_slab", has(CRBlocks.LUCUMA_PLANKS.get(), CRBlocks.LUCUMA_SLAB.get()))
+			.unlockedBy("has_lucuma_planks_and_slab", hasAll(CRBlocks.LUCUMA_PLANKS.get(), CRBlocks.LUCUMA_SLAB.get()))
 			.showNotification(true)
 			.group("chiseled_wooden_bookshelf"),
 			"chiseled_lucuma_bookshelf", finished, enabled(CRItems.LUCUMA), enabled(CRBlocks.CHISELED_LUCUMA_BOOKSHELF), modLoaded(Modid.WW.get()));
@@ -1212,7 +1240,10 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			"trapped_lucuma_chest", finished, enabled(CRItems.LUCUMA), enabled(CRBlocks.TRAPPED_LUCUMA_CHEST), modLoaded(Modid.WW.get()));
 		// Boats
 		RecipeOutput boats = finished.withConditions(enabled(CRItems.LUCUMA));
-		woodenBoat(boats.withConditions(enabled(CRItems.LUCUMA_BOAT)), CRItems.LUCUMA_BOAT.get(), CRBlocks.LUCUMA_PLANKS.get());
+		shaped(RecipeCategory.TRANSPORTATION, CRItems.LUCUMA_BOAT.get())
+			.define('#', CRBlocks.LUCUMA_PLANKS.get()).pattern("# #").pattern("###").group("boat")
+			.unlockedBy("in_water", insideOf(Blocks.WATER))
+			.save(boats.withConditions(enabled(CRItems.LUCUMA_BOAT)));
 		shapeless(RecipeCategory.TRANSPORTATION, CRItems.LUCUMA_CHEST_BOAT.get())
 			.requires(Tags.Items.CHESTS_WOODEN).requires(CRItems.LUCUMA_BOAT.get())
 			.group("chest_boat").unlockedBy("has_boat", has(CRItems.LUCUMA_BOAT.get()))
@@ -1228,51 +1259,24 @@ public class CRRecipeProvider extends BlueprintRecipeProvider implements ICondit
 			.save(boats.withConditions(modLoaded(Modid.BL.get()), enabled(CRItems.LARGE_LUCUMA_BOAT), enabled(CRItems.LUCUMA_BOAT)));
 	}
 
-	private static net.minecraft.advancements.Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike... items) {
+	private static Criterion<InventoryChangeTrigger.TriggerInstance> hasAll(ItemLike... items) {
 		return InventoryChangeTrigger.TriggerInstance.hasItems(items);
 	}
 
 	private void wrap(RecipeBuilder builder, String name, RecipeOutput consumer, ICondition... conds) {
-		wrap(builder, CollectorsReap.MODID, name, consumer, conds);
-	}
-
-	private void wrap(RecipeBuilder builder, String modid, String name, RecipeOutput consumer, ICondition... conds) {
-		ResourceLocation loc = Util.rl(modid, name);
-		builder.save(consumer.withConditions(conds), loc);
+		builder.save(consumer.withConditions(conds), key(name));
 	}
 
 	private void wrap(CookingPotRecipeBuilder builder, String name, RecipeOutput consumer, ICondition... conds) {
-		wrap(builder, CollectorsReap.MODID, name, consumer, conds);
+		builder.setRecipeBookTab(CookingPotRecipeBookTab.MISC);
+		builder.save(consumer.withConditions(conds), key(name));
 	}
 
-	private void wrap(CookingPotRecipeBuilder builder, String modid, String name, RecipeOutput consumer, ICondition... conds) {
-		ResourceLocation loc = Util.rl(modid, name);
-		builder.setRecipeBookTab(vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab.MISC);
-		builder.save(consumer.withConditions(conds), loc);
+	private static ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key(String name) {
+		return ResourceKey.create(Registries.RECIPE, Util.rl(CollectorsReap.MODID, name));
 	}
 
-	private ShapelessRecipeBuilder shapeless(RecipeCategory category, ItemLike returns, int... count) {
-		if (count.length > 0 && count[0] > 1) {
-			return ShapelessRecipeBuilder.shapeless(category, returns, count[0]);
-		}
-		return ShapelessRecipeBuilder.shapeless(category, returns);
-	}
-
-	private ShapelessRecipeBuilder shapeless(RecipeCategory category, Item returns, int... count) {
-		if (count.length > 0 && count[0] > 1) {
-			return ShapelessRecipeBuilder.shapeless(category, returns, count[0]);
-		}
-		return ShapelessRecipeBuilder.shapeless(category, returns);
-	}
-
-	private ShapedRecipeBuilder shaped(RecipeCategory category, ItemLike returns, int... count) {
-		if (count.length > 0 && count[0] > 1) {
-			return ShapedRecipeBuilder.shaped(category, returns, count[0]);
-		}
-		return ShapedRecipeBuilder.shaped(category, returns);
-	}
-
-	private EnabledCondition enabled(DeferredHolder<? extends ItemLike, ?> item) {
+	private static EnabledCondition enabled(DeferredHolder<? extends ItemLike, ?> item) {
 		return new EnabledCondition(Util.name(item));
 	}
 }

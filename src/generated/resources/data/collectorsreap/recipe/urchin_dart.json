@@ -12,15 +12,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "c": {
-      "tag": "c:ingots/copper"
-    },
-    "f": {
-      "tag": "c:feathers"
-    },
-    "n": {
-      "item": "collectorsreap:urchin_needle"
-    }
+    "c": "#c:ingots/copper",
+    "f": "#c:feathers",
+    "n": "collectorsreap:urchin_needle"
   },
   "pattern": [
     "n",
@@ -28,7 +22,6 @@
     "f"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:urchin_dart"
   }
 }

@@ -12,9 +12,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "collectorsreap:lucuma_crate"
-    }
+    "collectorsreap:lucuma_crate"
   ],
   "result": {
     "count": 9,

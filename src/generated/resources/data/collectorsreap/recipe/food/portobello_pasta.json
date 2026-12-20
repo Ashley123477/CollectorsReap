@@ -15,29 +15,17 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "collectorsreap:baked_portobello_cap"
-    },
-    {
-      "tag": "c:foods/pasta"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "tag": "c:drinks/milk"
-    }
+    "collectorsreap:baked_portobello_cap",
+    "#c:foods/pasta",
+    "minecraft:brown_mushroom",
+    "#c:foods/onion",
+    "#c:drinks/milk"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:portobello_pasta"
   }
 }

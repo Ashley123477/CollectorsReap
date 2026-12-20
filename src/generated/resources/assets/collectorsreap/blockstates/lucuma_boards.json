@@ -2,13 +2,15 @@
   "variants": {
     "axis=x": {
       "model": "collectorsreap:block/lucuma_boards_horizontal",
-      "y": 270
+      "x": 90,
+      "y": 90
     },
     "axis=y": {
       "model": "collectorsreap:block/lucuma_boards"
     },
     "axis=z": {
-      "model": "collectorsreap:block/lucuma_boards_horizontal"
+      "model": "collectorsreap:block/lucuma_boards_horizontal",
+      "x": 90
     }
   }
 }

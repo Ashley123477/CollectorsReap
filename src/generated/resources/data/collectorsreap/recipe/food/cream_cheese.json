@@ -18,24 +18,16 @@
   ],
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "cookingtime": 12000,
   "experience": 1.0,
   "ingredients": [
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    },
-    {
-      "tag": "c:foods/fruit/lime"
-    }
+    "#c:drinks/milk",
+    "#c:foods/fruit/lime",
+    "#c:foods/fruit/lime"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:cream_cheese"
   }
 }

@@ -20,8 +20,8 @@
   },
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "farmersrespite:coffee"
+      "type": "neoforge:registered",
+      "value": "farmersrespite:coffee"
     },
     {
       "type": "collectorsreap:enabled",

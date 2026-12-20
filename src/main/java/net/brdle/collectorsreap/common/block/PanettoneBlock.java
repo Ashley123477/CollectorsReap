@@ -1,9 +1,11 @@
 package net.brdle.collectorsreap.common.block;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.mojang.datafixers.util.Pair;
 import net.brdle.collectorsreap.common.config.CRConfig;
 import net.brdle.collectorsreap.data.CRMobEffectTags;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -27,7 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -45,7 +47,7 @@ import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings("deprecation")
 public class PanettoneBlock extends Block {
-	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
 	protected static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 10.0D, 13.0D);
 
@@ -84,9 +86,8 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
- public net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-  InteractionResult outcome = useLegacy(state, level, pos, player, hand, hit);
-  return outcome == InteractionResult.PASS ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : net.minecraft.world.ItemInteractionResult.valueOf(outcome.name());
+ public InteractionResult useItemOn(net.minecraft.world.item.ItemStack held, @NotNull BlockState state, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+  return useLegacy(state, level, pos, player, hand, hit);
  }
  @Override
  public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -120,22 +121,14 @@ public class PanettoneBlock extends Block {
 		} else {
 			ItemStack sliceStack = this.getSliceItem();
 			ItemStack sliceCopy = sliceStack.copy();
-			FoodProperties sliceFood = sliceStack.getFoodProperties(player);
+			FoodProperties sliceFood = sliceStack.get(net.minecraft.core.component.DataComponents.FOOD);
 
-			player.getFoodData().eat(sliceFood);
+			if (sliceFood != null) {
+				player.getFoodData().eat(sliceFood);
+			}
 			// Fire an event for food-tracking mods like Spice of Life, but ignore the result.
 			EventHooks.onItemUseFinish(player, sliceCopy, 0, ItemStack.EMPTY);
-			if (sliceFood != null) {
-				for (FoodProperties.PossibleEffect pair : sliceFood.effects()) {
-					if (
-						!level.isClientSide() &&
-						pair.effect() != null &&
-						level.getRandom().nextFloat() < pair.probability()
-					) {
-						player.addEffect(new MobEffectInstance(pair.effect()));
-					}
-				}
-			}
+			EffectCakeBlock.addEatEffect(sliceStack, level, player);
 
 			int bites = state.getValue(BITES);
 			if (bites < getMaxBites() - 1) {
@@ -143,7 +136,7 @@ public class PanettoneBlock extends Block {
 			} else {
 				level.removeBlock(pos, false);
 			}
-			level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
+			level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, 0.8F);
 			return InteractionResult.SUCCESS;
 		}
 	}
@@ -173,8 +166,8 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
-	public @NotNull BlockState updateShape(@NotNull BlockState stateIn, @NotNull Direction facing, @NotNull BlockState facingState, @NotNull LevelAccessor level, @NotNull BlockPos currentPos, @NotNull BlockPos facingPos) {
-		return facing == Direction.DOWN && !stateIn.canSurvive(level, currentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, facing, facingState, level, currentPos, facingPos);
+	public @NotNull BlockState updateShape(@NotNull BlockState stateIn, @NotNull LevelReader level, @NotNull ScheduledTickAccess ticks, @NotNull BlockPos currentPos, @NotNull Direction facing, @NotNull BlockPos facingPos, @NotNull BlockState facingState, @NotNull RandomSource random) {
+		return facing == Direction.DOWN && !stateIn.canSurvive(level, currentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, level, ticks, currentPos, facing, facingPos, facingState, random);
 	}
 
 	@Override
@@ -183,7 +176,7 @@ public class PanettoneBlock extends Block {
 	}
 
 	@Override
-	public int getAnalogOutputSignal(BlockState blockState, @NotNull Level level, @NotNull BlockPos pos) {
+	public int getAnalogOutputSignal(BlockState blockState, @NotNull Level level, @NotNull BlockPos pos, @NotNull Direction direction) {
 		return getMaxBites() - blockState.getValue(BITES);
 	}
 
@@ -201,7 +194,7 @@ public class PanettoneBlock extends Block {
 		if (!consumer.level().isClientSide()) {
 			final int BUFF_LENGTH = CRConfig.PANETTONE_DURATION.get(); // Length in seconds
 			if (BUFF_LENGTH > 0) {
-				final List<? extends net.minecraft.core.Holder<MobEffect>> buffs = BuiltInRegistries.MOB_EFFECT.holders()
+				final List<? extends net.minecraft.core.Holder<MobEffect>> buffs = BuiltInRegistries.MOB_EFFECT.listElements()
 					.filter(effect -> (
 						!effect.is(CRMobEffectTags.UNOBTAINABLE_FROM_PANETTONE) &&
 						!consumer.hasEffect(effect) &&

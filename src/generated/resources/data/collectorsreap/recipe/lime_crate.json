@@ -12,36 +12,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    },
-    {
-      "item": "collectorsreap:lime"
-    }
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime",
+    "collectorsreap:lime"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:lime_crate"
   }
 }

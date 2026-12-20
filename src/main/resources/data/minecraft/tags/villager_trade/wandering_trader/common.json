@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "collectorsreap:wandering_trader/brown_mushroom_portobello",
+      "required": false
+    },
+    {
+      "id": "collectorsreap:wandering_trader/emerald_lime_seeds",
+      "required": false
+    },
+    {
+      "id": "collectorsreap:wandering_trader/emerald_dragon_fruit_seeds",
+      "required": false
+    },
+    {
+      "id": "collectorsreap:wandering_trader/emerald_lucuma",
+      "required": false
+    },
+    {
+      "id": "collectorsreap:wandering_trader/emerald_gilded_lucuma",
+      "required": false
+    }
+  ]
+}

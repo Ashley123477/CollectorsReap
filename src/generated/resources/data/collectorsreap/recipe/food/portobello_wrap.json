@@ -16,24 +16,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/bread"
-    },
-    {
-      "item": "collectorsreap:baked_portobello_cap"
-    },
-    {
-      "tag": "c:foods/onion"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    },
-    {
-      "tag": "c:crops/carrot"
-    }
+    "#c:foods/bread",
+    "collectorsreap:baked_portobello_cap",
+    "#c:foods/onion",
+    "#c:foods/cabbage",
+    "#c:crops/carrot"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:portobello_wrap"
   }
 }

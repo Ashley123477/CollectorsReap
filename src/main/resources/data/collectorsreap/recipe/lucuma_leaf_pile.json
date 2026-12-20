@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "leaf_pile",
   "ingredients": [
-    {
-      "item": "collectorsreap:lucuma_leaves"
-    }
+    "collectorsreap:lucuma_leaves"
   ],
   "result": {
     "count": 4,

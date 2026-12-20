@@ -12,12 +12,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "g": {
-      "tag": "c:ingots/gold"
-    },
-    "l": {
-      "item": "collectorsreap:lucuma"
-    }
+    "g": "#c:ingots/gold",
+    "l": "collectorsreap:lucuma"
   },
   "pattern": [
     "ggg",
@@ -25,7 +21,6 @@
     "ggg"
   ],
   "result": {
-    "count": 1,
     "id": "collectorsreap:gilded_lucuma"
   }
 }

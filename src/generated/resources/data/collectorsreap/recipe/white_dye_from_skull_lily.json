@@ -9,12 +9,9 @@
   "category": "misc",
   "group": "white_dye",
   "ingredients": [
-    {
-      "item": "collectorsreap:skull_lily"
-    }
+    "collectorsreap:skull_lily"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:white_dye"
   }
 }

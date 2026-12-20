@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "collectorsreap:pink_dragon_fruit"
-    }
+    "collectorsreap:pink_dragon_fruit"
   ],
   "result": [
     {
@@ -19,9 +17,7 @@
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  },
+  "tool": "#c:tools/knife",
   "neoforge:conditions": [
     {
       "type": "collectorsreap:enabled",

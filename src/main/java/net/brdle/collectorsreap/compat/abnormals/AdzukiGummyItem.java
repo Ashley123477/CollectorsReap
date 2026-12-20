@@ -21,9 +21,9 @@ public class AdzukiGummyItem extends GummyItem {
 	@Override
 	public void affectConsumer(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity consumer) {
 		super.affectConsumer(stack, level, consumer);
-		if (this.enabled()) {
+		if (this.enabled() && level instanceof net.minecraft.server.level.ServerLevel server) {
 			final net.minecraft.core.Holder<MobEffect> vanilla = NeapolitanCompat.getVanillaScent();
-			level.getNearbyEntities(LivingEntity.class, TargetingConditions.DEFAULT.selector(near ->
+			server.getNearbyEntities(LivingEntity.class, TargetingConditions.DEFAULT.selector((near, nearLevel) ->
 					near != consumer &&
 					(near.getEffect(vanilla) == null || !near.hasEffect(NeapolitanCompat.getVanillaScent()))
 				), consumer, consumer.getBoundingBox().inflate(6D, 2D, 6D))

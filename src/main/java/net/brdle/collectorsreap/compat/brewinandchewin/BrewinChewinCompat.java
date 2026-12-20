@@ -4,13 +4,13 @@ import net.brdle.collectorsreap.Util;
 import net.brdle.collectorsreap.common.fluid.CRFluids;
 import net.brdle.collectorsreap.common.item.food.Nutrition;
 import net.brdle.collectorsreap.compat.Modid;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import java.util.function.Supplier;
 
 public class BrewinChewinCompat {
-	private static final ResourceLocation tankard = Modid.BC.rl("tankard");
+	private static final Identifier tankard = Modid.BC.rl("tankard");
 
 	public static final Supplier<Item> DEIFIC_BLOOD = () -> new CRBoozeItem(
 		CRFluids.DEIFIC_BLOOD.get(), (new Item.Properties())

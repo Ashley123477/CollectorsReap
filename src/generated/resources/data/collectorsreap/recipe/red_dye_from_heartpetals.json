@@ -9,9 +9,7 @@
   "category": "misc",
   "group": "red_dye",
   "ingredients": [
-    {
-      "item": "collectorsreap:heartpetals"
-    }
+    "collectorsreap:heartpetals"
   ],
   "result": {
     "count": 2,

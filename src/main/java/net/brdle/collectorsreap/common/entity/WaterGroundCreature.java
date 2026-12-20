@@ -4,8 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -16,7 +16,7 @@ public abstract class WaterGroundCreature extends WaterCreature {
 		super(type, level);
 	}
 
-	public static boolean checkWaterGroundSpawnRules(EntityType<? extends WaterAnimal> creature, LevelAccessor level, MobSpawnType type, BlockPos pos, RandomSource rand) {
+	public static boolean checkWaterGroundSpawnRules(EntityType<? extends WaterAnimal> creature, LevelAccessor level, EntitySpawnReason type, BlockPos pos, RandomSource rand) {
 		return (
 			level.getFluidState(pos).is(FluidTags.WATER) &&
 			level.getFluidState(pos.above()).is(FluidTags.WATER) &&
