@@ -2,6 +2,6 @@
   "values": [
     "#farmersdelight:mushroom_colony_growable_on",
     "#minecraft:overrides_mushroom_light_requirement",
-    "#minecraft:dirt"
+    "#minecraft:substrate_overworld"
   ]
 }

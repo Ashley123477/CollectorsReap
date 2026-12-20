@@ -55,9 +55,9 @@ public class CRBlockTagProvider extends BlockTagsProvider {
 		this.tag(CRBlockTags.PORTOBELLO_SPAWNABLE_ON)
 			.addTag(ModTags.Blocks.MUSHROOM_COLONY_GROWABLE_ON)
 			.addTag(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT)
-			.addTag(BlockTags.DIRT);
+			.addTag(BlockTags.SUBSTRATE_OVERWORLD);
 		this.tag(CRBlockTags.LIME_SPAWNABLE_ON)
-			.addTag(BlockTags.DIRT)
+			.addTag(BlockTags.SUBSTRATE_OVERWORLD)
 			.addTag(CRBlockTags.CROPS_PLANTABLE_ON);
 		this.tag(CRBlockTags.DRAGON_FRUIT_SPAWNABLE_ON)
 			.addTag(Tags.Blocks.SANDS_RED);

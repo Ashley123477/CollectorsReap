@@ -5,6 +5,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import net.brdle.collectorsreap.CollectorsReap;
 import net.brdle.collectorsreap.Util;
@@ -29,6 +30,11 @@ import org.jetbrains.annotations.NotNull;
 @SuppressWarnings("unused")
 public class JEIPlugin implements IModPlugin {
 	private static final Identifier ID = Util.cr("jei_plugin");
+
+	@Override
+	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		registration.registerSubtypeInterpreter(CRItems.STRAW_BRUSH.get(), (stack, context) -> StrawBrushItem.isPollinated(stack) ? "pollinated" : null);
+	}
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
