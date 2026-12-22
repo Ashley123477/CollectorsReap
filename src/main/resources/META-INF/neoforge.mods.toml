@@ -1,16 +1,16 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT License"
-issueTrackerURL="https://github.com/brnbrd/CollectorsReap/issues"
+issueTrackerURL="https://github.com/Ashley123477/CollectorsReap/issues"
 
 [[mods]]
 modId="collectorsreap"
 version="${version}"
 displayName="Collector's Reap"
-displayURL="https://www.curseforge.com/minecraft/mc-mods/collectors-reap"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/collectors-reap-neoforge-unofficial-port"
 iconFile="collectorsreap.png"
 logoBlur=false
-credits="reNIK03, brdbrn, vectorwing"
+credits="reNIK03, brdbrn, vectorwing; NeoForge 26.1.2 port by Ashley123477"
 authors="reNIK03, brdbrn"
 description="Farmer's Delight addon with foods scavenged from the wild."
 itemIcon="collectorsreap:lime_slice"
